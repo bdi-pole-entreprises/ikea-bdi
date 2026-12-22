@@ -102,6 +102,8 @@ Whoever ordered after the closing needs all of this, or two records will disagre
 3. The closing date back in the past.
 4. A new offline report, if there was one.
 
+IF IKEA IS ALREADY PAID when their money arrives, nothing of theirs is coming. Do not mark `paid` yet: tell the team, who choose between giving the money back and buying it in the store, on the trip for the plates, if everything is in stock there. Then write the choice in `"Observations"` and tell the student.
+
 ### The accounts at the end
 
 `purchase_totals` gives what was charged and the cost at IKEA prices. Compare it with the bank, the cash and the invoice. The invoice is the truth about the cost, because products can disappear between the cart and the payment.
