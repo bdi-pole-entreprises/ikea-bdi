@@ -574,7 +574,8 @@ function paintCycles() {
 /* ================================= rendering ================================= */
 const eur = n => (Number(n) || 0).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const stamp = s => s ? String(s).slice(0, 16).replace('T', ' ') : '—';
+// The database keeps UTC and the page shows Paris time. The Swedish format is 2026-12-22 23:03.
+const stamp = s => s ? new Date(s).toLocaleString('sv-SE', {timeZone: 'Europe/Paris'}).slice(0, 16) : '—';
 const yes = (b, t, f) => `<span class="chip ${b ? 'ok' : 'no'}">${b ? t : f}</span>`;
 const kpi = (l, v, s, a) => `<div class="kpi${a ? ' alert' : ''}"><span>${l}</span><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
 const sum = (r, k) => r.reduce((s, o) => s + (+o[k] || 0), 0);

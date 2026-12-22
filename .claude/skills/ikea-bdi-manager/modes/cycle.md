@@ -35,6 +35,18 @@ The person creates each account, accepts its terms and types every password. You
 
 The rest of the scripts use only what Python brings.
 
+#### Signing in to the tools
+
+The person signs in once for each tool, in a REAL terminal window and not through `!` nor through your own shell. The tools notice an assistant and refuse to ask anything. Open the window for them:
+
+```
+powershell -NoProfile -Command "Start-Process cmd -ArgumentList '/k','npx --yes supabase@2.109.1 login --agent no'"
+powershell -NoProfile -Command "Start-Process cmd -ArgumentList '/k','npx --yes netlify-cli login'"
+```
+
+They press Enter, sign in with the BDI's account in the browser and, for Supabase, copy the code back into the window. Nobody pastes a code or a token in the chat.
+The proof: `npx supabase@2.109.1 projects list` and `npx netlify-cli status`.
+
 #### The code
 
 It is at https://github.com/osmaza17/ikea-bdi, and anyone can read it. Only the people its owner invites can change it.
@@ -79,10 +91,13 @@ npx supabase@2.109.1 db push --linked --dry-run
 npx supabase@2.109.1 db push --linked
 ```
 
-The person runs `login`, which opens the browser. `link` replaces the old project of this folder.
-The push creates the tables, the rules, the products, the prices, the steps and the FAQ.
+The person runs `login`, in the window that "Signing in to the tools" explains. `link` replaces the old project of this folder.
+`link` and `db push` may ask for the database password. The person puts it in the variable `SUPABASE_DB_PASSWORD` of their terminal, never in the chat.
+The push creates the tables, the rules, the products, the prices, the steps and the FAQ, in a few seconds. The many `NOTICE ... does not exist, skipping` are normal.
 
-All of them were applied in December 2026 to an empty local database, and its products came out equal to `catalog.json`. NOT TESTED on an empty project of Supabase. If a migration fails, read which one and correct the cause with a new project, because nothing is lost yet. Do not switch off a rule to get past it.
+Tested on 22 December 2026 on a new, empty project of the free plan: every migration applied, 51 products, 13 questions of the FAQ, 5 steps, and the site CLOSED, because the date that the files bring is in the past.
+If a migration fails, read which one and correct the cause with a new project, because nothing is lost yet. Do not switch off a rule to get past it.
+The project can also be created by command: `npx supabase@2.109.1 projects create "<name>" --org-id <id> --region eu-west-3`, with the id that `orgs list` gives. The free plan allows two active projects.
 
 Then, in the SQL Editor:
 
@@ -99,12 +114,23 @@ select * from public.admins;
 
 ### 5. The sign-in codes
 
-In `Authentication` (the menus move from time to time; look for these names):
+In `Authentication`, IN THIS ORDER, because the templates and the limit of emails stay locked until the SMTP is saved:
 
-1. SMTP settings: on. Sender and user: the BDI mailbox. For Gmail, host `smtp.gmail.com`, port 465. The person pastes the app password.
-2. Email OTP length: 6.
-3. Templates "Confirm signup" and "Magic link": write `{{ .Token }}` where the code goes, in both, and take the link out. Put the code in the subject too: it shows in the phone's notification. Use simple HTML, because Outlook breaks the rest.
-4. Rate limits: raise the emails per hour, above the number of students you announce to.
+1. `Emails`, `SMTP Settings`: on. Sender and user: the BDI mailbox. For Gmail, host `smtp.gmail.com`, port 465. The person pastes the app password. A yellow notice says that Gmail is for personal mail: it is expected, and the September 2026 cycle ran that way.
+2. `Emails`, `Templates`, "Confirm sign up" AND "Magic link or OTP": subject `Ton code BDI x IKEA`, and as body the whole file `supabase/email_templates/sign_in_code.html`, the same in both. It carries `{{ .Token }}`, which is where the code goes. That file was looked at in a browser, and NOT TESTED through a real mailbox.
+3. `Rate Limits`. The SMTP alone gives 30 emails per hour, and the students of one residence can share one IP address. The values of September 2026:
+
+| Limit | Value |
+|---|---|
+| Sending emails | 300 per hour |
+| Sign-ins and token refreshes | 300 per 5 minutes |
+| Token verifications | 300 per 5 minutes |
+| Sign-ups and sign-ins (OTP, magic link) | 300 per 5 minutes |
+| Minimum interval per user | 5 seconds |
+
+4. The length of the code needs nothing. A new project sends 8 digits, and the page takes from 6 to 8. It is in `Sign In / Providers`, `Email`, `Email OTP length`. With 8 the page checks the code by itself; with fewer, the student presses the button.
+
+Without the SMTP, Supabase writes only to the members of the project and refuses the rest, so a test with a real student address needs it.
 
 ### 6. The page
 
@@ -116,6 +142,8 @@ Run `python check_catalog.py` and `status.py`. The block ACCESS must be all OK b
 ### 7. Netlify
 
 Create the account with the same mailbox. Drag `deploy/` onto the page. Change the name of the project BEFORE sharing the link.
+TURN OFF THE BADGE: a new free project shows "Powered by Netlify" over the basket of the page. `Project configuration`, `General`, `Powered by Netlify badge`. Then reload the page and see that it is gone.
+By command: `npx netlify-cli sites:create --name <name> --disable-linking`, and then "Publishing" of `website.md`.
 Put the new address in the `Site` link of `admin.html` and in the messages of `reports/build_orders_report.py`, and publish again: `website.md`, "Publishing".
 
 ### 8. The rehearsal
@@ -129,7 +157,7 @@ Put the new address in the `Site` link of `admin.html` and in the messages of `r
 - Give them the address of the repository, https://github.com/osmaza17/ikea-bdi. This skill travels inside it. The reports and the exports of each cycle are not there, because they are private: hand them over apart.
 - Revoke the access tokens of the computers that stop working on it: Supabase `Account`, `Access Tokens`; Netlify `User settings`, `Applications`.
 - Tell them what is personal data and where the archive of each cycle is.
-- The bank is the Treasurer's. Ask them for the IBAN and the exact holder.
+- The bank is the Treasurer's. The account that the page shows is the one of the BDI, the same every year.
 
 
 ## Closing and opening
@@ -161,7 +189,7 @@ ON A NEW PROJECT, IN ITS FIRST CYCLE, there is nothing to close: start at "Part 
 6. Export the table `orders` to a private CSV, and count its rows too.
 7. Edit the four values at the top of `supabase/reset_cycle.sql`: the label, the date, the cap, the fee.
    PUT A DATE IN THE PAST, for example yesterday. A future date would open the site to everybody before the rehearsal.
-8. GATE 2, the dry run. The header of the file gives one line to add before the final `end $$;`. The answer is a red error that starts with `DRY RUN:`, and it undoes everything. It must say the number of orders of gate 1, and `0 left`.
+8. GATE 2, the dry run. The header of the file gives one line to add before the final `end $$;`. That text is also inside the header itself: add the line before the LAST one of the file, or the SQL breaks. The answer is a red error that starts with `DRY RUN:`, and it undoes everything. It must say the number of orders of gate 1, and `0 left`.
 9. Tell the person how many orders move and how many accounts are deleted. The accounts do not come back. Wait for a clear yes.
 10. Take the line out and run the file ONCE.
 11. GATE 3. If it fails, touch nothing else: the orders are in `orders_archive`, in the CSV and in the report.
@@ -176,8 +204,8 @@ ON A NEW PROJECT, IN ITS FIRST CYCLE, there is nothing to close: start at "Part 
 |---|---|
 | `hero_eyebrow`, three times | `Nouveaux internationaux 2026–27`, and its English |
 | `PAY_REF_PREFIX` | `IKEA 202627`. A NEW ONE EACH CYCLE, such as `IKEA 202627S8`: it tells the transfers apart |
-| `PAY_IBAN`, `PAY_BENEFICIARY` | Confirm both with the Treasurer, every time, by a channel you trust |
-| `https://chat.whatsapp.com/...` | The invitation to the new group |
+| `PAY_IBAN`, `PAY_BENEFICIARY` | NOTHING TO CHANGE: the account of the BDI is the same every year. If someone asks you to change it, the Treasurer confirms it first, in person |
+| `https://chat.whatsapp.com/PUT_THE_NEW_GROUP_HERE` | The invitation to the new group. Gate 4 fails while the placeholder is there |
 | `MAX_PER_PERSON`, `DELIVERY_FEE_RATE` | The same as in `settings` |
 
    In `deploy/catalog.json`: a new `version`, such as `feb-2027-v1`.
@@ -193,7 +221,7 @@ Set a date one hour ahead. The site is open to everybody during that hour, so do
 
 - [ ] From a phone on mobile data, someone who has NEVER signed in receives the code, in Gmail and in Outlook.
 - [ ] They fill in the profile, make a basket and confirm it.
-- [ ] The payment screen has the right amount, IBAN, holder and reference. Read them aloud against the Treasurer's message.
+- [ ] The payment screen has the right amount, IBAN, holder and reference. Read them aloud.
 - [ ] The admin page shows the order under `Current`.
 - [ ] Mark it paid in Supabase: the student's page says so.
 - [ ] `cart_list.py` gives exactly the products of that order.
@@ -216,7 +244,7 @@ One failed line stops the opening. Correct it and repeat the whole list, not onl
 - It says that the label is already archived: the label is wrong. Do not delete the archive to get past it.
 - Orders of the old cycle are missing: they are in `orders_archive`. Moving them back is a job to plan with the person, not a quick fix.
 
-Tested in December 2026 on a local copy of the database built from the migrations, with invented people: the four checks, the dry run and the reset. On the real project, the dry run and the move of the orders of September 2026.
+Tested on 22 December 2026 on a new Supabase project with invented people, from the first migration to gate 4: the checks, the dry run and the reset, and every archived order came out identical. On the real project, the dry run and the move of the orders of September 2026.
 
 
 ## The deadline and the admins

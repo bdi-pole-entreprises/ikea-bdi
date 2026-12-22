@@ -20,7 +20,7 @@ Everything you write INTO the project (files, notes, database observations) is i
 |---|---|
 | `deploy/index.html` + `deploy/catalog.json` | The students' page and its list of products |
 | `deploy/admin.html` | The team's page: orders, pickups, figures |
-| Supabase | The database, the six-digit sign-in codes and the access rules |
+| Supabase | The database, the sign-in codes and the access rules |
 | Netlify | The host. It publishes `deploy/` and nothing else |
 | `reports/` | Builds one HTML file with all the orders, readable offline |
 

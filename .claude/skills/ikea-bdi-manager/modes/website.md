@@ -106,7 +106,7 @@ rollback;
 
 ### How an order moves
 
-1. The student types an email and receives a six-digit code. A new account gets the "Confirm signup" email, a known one the "Magic link" email.
+1. The student types an email and receives a code of 6 to 8 digits. A new account gets the "Confirm signup" email, a known one the "Magic link" email.
 2. They fill in five mandatory fields. Those identify the order, because any email address is accepted.
 3. The basket saves itself, 0.8 seconds after each change.
 4. They tick "I confirm my order". The page locks and shows the amount, the IBAN and the reference.
@@ -148,7 +148,9 @@ npx supabase@2.109.1 db query --linked -f <file.sql>
 - Put the SQL in a UTF-8 FILE, never in the command: the Windows shell breaks the accents and the euro sign.
 - The version is fixed on purpose. A newer one renames `--linked` to `--remote`.
 - It prints only the result of the LAST statement. Use one statement per file, and end an update with `returning`.
-- "Access token not provided" means that the login expired. Ask the person to run `npx supabase login`.
+- "Access token not provided" means that the login expired: `cycle.md`, "Signing in to the tools".
+- ONE COMMAND AT A TIME. Two at once stay waiting at "Initialising login role..." and never end.
+- In `projects api-keys`, the secret keys come masked. Do not ask for them.
 - "Cannot find project ref" means that the folder is not linked: `npx supabase@2.109.1 link --project-ref <ref>`.
 
 Keep these files out of the project: they hold emails. Use a temporary folder.
@@ -203,9 +205,10 @@ Only ASCII in values that the CLI sends: it breaks emoji.
 In `Authentication`:
 
 - SMTP: the mailbox that sends the codes. Without your own SMTP, Supabase writes only to the members of the project, at 2 emails per hour.
-- TEMPLATES "Confirm signup" AND "Magic link": both must contain `{{ .Token }}`, because new and known students receive different ones. They are not in any file, so copy them somewhere before you change them.
+- TEMPLATES "Confirm signup" AND "Magic link": both must contain `{{ .Token }}`, because new and known students receive different ones. Their body is `supabase/email_templates/sign_in_code.html`: change the file first, and paste it in both.
 - RATE LIMITS: with your own SMTP the default is 30 emails per hour. Raise it before the announcement. The mailbox has its own daily limit too.
-- One person can ask for one code every 60 seconds. A code lasts one hour by default. Its length must be 6.
+- By default one person can ask for one code every 60 seconds; the values that this site needs are in `cycle.md`, "The sign-in codes". A code lasts one hour. The page takes codes of 6 to 8 digits.
+- WITHOUT A SAVED SMTP the templates and the limit of emails cannot be edited: the panel shows them locked.
 
 Test with an address that has NEVER signed in, in Gmail and in Outlook. Look in the spam folder.
 
@@ -253,13 +256,13 @@ Publish only after a change inside `deploy/`. A change in Supabase is live at on
 
 BY HAND, the usual way: `https://app.netlify.com`, the project, `Deploys`, and drag the folder `deploy/` onto the box. A zip works too if `index.html` is at its root. With Claude in Chrome, make the zip in a temporary folder and upload it there.
 
-BY COMMAND, after the person has run `npx netlify-cli login` once:
+BY COMMAND, after the person has signed in once (`cycle.md`, "Signing in to the tools"):
 
 ```
 npx netlify-cli deploy --prod --no-build --dir deploy --site <site name or id> --message "<what changed>"
 ```
 
-Without `--prod` it makes a draft with its own address, which is a good rehearsal. The options were checked in the CLI help; a real deploy this way is NOT TESTED here.
+Without `--prod` it makes a draft with its own address, which is a good rehearsal. Both tested on 22 December 2026, on a new project and on the real site: seconds each.
 
 BY API, for an automation, with a personal token in a variable: `POST https://api.netlify.com/api/v1/sites/<site id>/deploys`, the zip as body and `Content-Type: application/zip`; then `GET /api/v1/deploys/<id>` until `state` is `ready`. From the official docs, NOT TESTED here.
 
@@ -271,7 +274,13 @@ Then open the live page: the products, the closing date, both languages.
 
 ### Undo
 
-In `Deploys`, open the last good deploy and press `Publish deploy`. It is immediate, it costs nothing and it does not touch the database. By API: `POST /api/v1/sites/<site id>/deploys/<deploy id>/restore`.
+In `Deploys`, open the last good deploy and press `Publish deploy`. It is immediate, it costs nothing and it does not touch the database. By command, tested:
+
+```
+npx netlify-cli api listSiteDeploys --data "{\"site_id\":\"<site id>\"}"
+npx netlify-cli api restoreSiteDeploy --data "{\"site_id\":\"<site id>\",\"deploy_id\":\"<deploy id>\"}"
+```
+
 Netlify deletes old deploys after 30 days on the free plan, so the folder on disk is the real copy.
 Then correct the files in `deploy/`, or the next deploy brings the error back.
 
@@ -279,12 +288,12 @@ Then correct the files in `deploy/`, or the next deploy brings the error back.
 
 Read in the official pages in December 2026; check them before you count on them.
 
-- 300 credits a month, and each production deploy costs 15: about 20 deploys a month. Drafts and undoing cost nothing. When the credits run out the site stops until the next month, so group your changes.
+- 300 credits a month, and each production deploy costs 15: about 20 deploys a month. Drafts and undoing cost nothing. The credits belong to the account and not to one site, so a test site spends the same ones: rehearse with drafts. Netlify writes an email at 50 %. When the credits run out the site stops until the next month, so group your changes.
 - One member only. The team shares the BDI's own account.
 
 ### The address
 
-`Project configuration`, `Change project name`. The address changes at once and the old one stops working. So choose the name BEFORE sharing the link.
+`Project configuration`, `Change project name`. The address changes at once and the old one answers 404 (seen in the test). So choose the name BEFORE sharing the link.
 After a change, correct the `Site` link in `admin.html`, the messages in `reports/build_orders_report.py`, the emails to the students and any note with the link. Then deploy and run `status.py`.
 
 
@@ -314,7 +323,10 @@ Run `status.py` first. It separates the page, the database and the published cop
 | "Not saved" in the admin page | The session ended: sign in again. Or the function refused: look at `admins` |
 | The page did not change after publishing | The deploy went to another site, or was a draft: the last block of `status.py` |
 | "Site not available" on Netlify | The credits of the month ran out: "Publishing" |
-| "Access token not provided" | The person runs `npx supabase login` in a real terminal |
+| "Access token not provided" | The login expired: `cycle.md`, "Signing in to the tools" |
+| "Cannot prompt for input" or "Cannot use automatic login flow" | The login ran inside the assistant. Open a real window: the same section |
+| A command stays at "Initialising login role..." | Two were running at once. Stop them and run one |
+| Something covers the basket, "Powered by Netlify" | The badge of Netlify: `cycle.md`, "Netlify" |
 | Broken accents after a CLI run | The SQL was in the command and not in a UTF-8 file |
 | The report stops and names an anchor | `admin.html` changed one of its five strings: `reports/ORDERS REPORT GENERATOR.md` |
 | `ikea_check.py` has no stock for anything | IKEA changed its public client id. The script says where to find it |
