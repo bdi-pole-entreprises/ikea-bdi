@@ -91,7 +91,7 @@ and nothing else, so it can be dragged to Netlify as it is, with no copying step
 
 Everything OUTSIDE `deploy/` is working material that must never be published:
 
-- `supabase/`: schema migrations (the only source of the schema), `queries.sql` (exploitation queries)
+- `supabase/`: schema migrations (the only source of the schema), `queries.sql` (exploitation queries), `email_templates/` (the email with the code)
   and `reset_cycle.sql`, the once-a-cycle script that archives the closed cycle into `orders_archive`
   and empties `orders` for the new one.
 - `reports/`: `build_orders_report.py`, which builds one self-contained interactive HTML report of
