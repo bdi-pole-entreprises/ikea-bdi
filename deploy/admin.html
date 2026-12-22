@@ -336,7 +336,7 @@ input.q:focus, select.q:focus{outline:2px solid var(--blue);outline-offset:-2px;
       <button id="g-send">Send me a code</button>
     </div>
     <div id="g-step-code" hidden>
-      <input id="g-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
+      <input id="g-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from the email">
       <button id="g-verify">Sign in</button>
       <button class="link" id="g-back">Use another address</button>
     </div>
@@ -413,7 +413,7 @@ const $ = id => document.getElementById(id);
 const gmsg = (t, cls) => { const m = $('g-msg'); m.textContent = t || ''; m.className = 'msg ' + (cls || ''); };
 
 /* ================================== the gate ================================== */
-// Identification is the same OTP flow the students already use: a six-digit code mailed to the
+// Identification is the same OTP flow the students already use: a code mailed to the
 // address, no password and no account to create. Being signed in is NOT being an admin, so the
 // answer comes from the database through is_admin(), which reads the email out of the signed token.
 let otpEmail = '';
@@ -451,7 +451,7 @@ async function afterSignIn() {
   if (!data) {
     $('g-step-email').hidden = true; $('g-step-code').hidden = true; $('g-step-denied').hidden = false;
     $('g-lead').textContent = 'This account is not an administrator of the IKEA operation.';
-    return gmsg('Ask Óscar to add your address, then sign in again.', 'bad');
+    return gmsg('Ask the BDI team that runs the IKEA order to add your address, then sign in again.', 'bad');
   }
   $('gate').hidden = true; $('app').hidden = false;
   $('whoami').textContent = otpEmail || '';

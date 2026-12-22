@@ -102,7 +102,9 @@ def ready(d, p, old):
     for key, name in (("reference", "payment reference"), ("whatsapp", "WhatsApp group")):
         same = old and old["page"][key] == p[key]
         out.append(("FAIL" if same else "OK" if old else "READ", f"{name}: {p[key]}" + (" is the one of the LAST cycle" if same else "")))
-    out.append(("READ", f"confirm with the Treasurer: {p['iban']}, {p['holder']}"))
+    if any("PUT_" in link for link in p["whatsapp"]):
+        out.append(("FAIL", "the WhatsApp link of the page is still the placeholder"))
+    out.append(("READ", f"the account of the BDI, the same every year: {p['iban']}, {p['holder']}"))
     return out
 
 
@@ -119,6 +121,7 @@ def demo():
     assert bad(after({**done, "archive": {"B": done["archive"]["B"]}, "open": True}, "B", base)) == [3, 8]
     p = dict(reference="R2", titles=["n 2027", "n 2027", "n 2027"], whatsapp=["w2"], iban="", holder="", cap=300.0, fee=0.05, version="v2")
     assert bad(ready(done, p, {"page": {"reference": "R1", "whatsapp": ["w1"]}})) == []
+    assert len(bad(ready(done, {**p, "whatsapp": ["PUT_X"]}, None))) == 1
     assert bad(ready(done, {**p, "version": "v1", "titles": ["2026", "2027", "2027"]}, {"page": p})) == [4, 5, 7, 8]
     print("demo ok")
 

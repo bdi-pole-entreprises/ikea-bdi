@@ -32,7 +32,7 @@ dependency is `supabase-js` v2 by CDN.
   Both the fee and the cap are read from the Supabase `settings` table.
 - Cart with automatic saving to Supabase, a floating mini cart always visible, a small
   red delete button per line and an empty-cart button (with a two-click confirmation).
-- Identification by a 6-digit code sent to the email (no accounts). ANY VALID ADDRESS is
+- Identification by a code of 6 to 8 digits sent to the email (no accounts). ANY VALID ADDRESS is
   accepted since 18 08 2026, which reverses the CS-only restriction of 12 07 2026: the order
   is identified by the name in the mandatory profile, not by the domain of the address. Only
   the shape of the address is checked, so the send button stays disabled until the field could

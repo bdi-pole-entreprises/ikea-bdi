@@ -459,7 +459,7 @@
       <span data-i18n="contact_sub"> Les responsables IKEA × BDI te répondent sur WhatsApp.</span>
     </div>
     <div class="contact__links">
-      <a class="clink clink--wa" href="https://chat.whatsapp.com/FFrn0C1TSL7J8H4MwYswB0" target="_blank" rel="noopener" title="WhatsApp">
+      <a class="clink clink--wa" href="https://chat.whatsapp.com/PUT_THE_NEW_GROUP_HERE" target="_blank" rel="noopener" title="WhatsApp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2 1c-.5 1.5-2 2-3.5 1.5-3-.9-5.6-3.5-6.5-6.5-.5-1.5 0-3 1.5-3.5l1 2z"/></svg><span class="clabel" data-i18n="contact_join">Rejoindre le groupe WhatsApp</span></a>
       <a class="clink clink--dev" href="https://www.linkedin.com/in/oscarmartinezzamora/" target="_blank" rel="noopener" title="LinkedIn">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.4 8.1h4.2V23H.4V8.1zM8.2 8.1h4v2h.06c.56-1 1.93-2.1 3.97-2.1 4.25 0 5.03 2.8 5.03 6.4V23h-4.2v-7.6c0-1.8-.03-4.1-2.5-4.1-2.5 0-2.9 1.95-2.9 4V23H8.2V8.1z"/></svg><span class="clabel">Developed by <b>Óscar Martínez</b></span></a>
@@ -644,7 +644,7 @@ const I18N = {
     pf_missing:"Remplis toutes les infos : prénom, nom, téléphone, chambre et date d'arrivée.",
     how_title:'Comment ça marche',
     how1_t:'Compose ton panier', how1_d:"Choisis tes articles avant la clôture. Tu peux modifier ta commande à tout moment jusqu'à cette date.",
-    how2_t:'Confirme avec ton e-mail', how2_d:'Un code à 6 chiffres reçu par e-mail, puis tes infos (chambre, téléphone). Ta commande s\'enregistre toute seule.',
+    how2_t:'Confirme avec ton e-mail', how2_d:'Un code reçu par e-mail, puis tes infos (chambre, téléphone). Ta commande s\'enregistre toute seule.',
     how3_t:'Fais le virement', how3_d:'Le montant total au BDI, avec la référence indiquée sur la page. Sans virement reçu, pas de commande.',
     how4_t:'On commande pour toi', how4_d:'Virement reçu ? Le BDI inclut tes articles dans la commande groupée IKEA.',
     how5_t:'Récupère à ton arrivée', how5_d:'Tout t\'attend à Césal, dans ta résidence.',
@@ -747,7 +747,7 @@ const I18N = {
     pf_missing:'Fill in everything: first name, last name, phone, room and arrival date.',
     how_title:'How it works',
     how1_t:'Build your basket', how1_d:'Pick your items before the deadline. You can edit your order at any time until then.',
-    how2_t:'Confirm with your email', how2_d:'A 6-digit code sent by email, then your details (room, phone). Your order saves itself.',
+    how2_t:'Confirm with your email', how2_d:'A code sent by email, then your details (room, phone). Your order saves itself.',
     how3_t:'Make the bank transfer', how3_d:'The total amount to the BDI, with the reference shown on the page. No transfer received, no order.',
     how4_t:'We order for you', how4_d:'Transfer received? The BDI includes your items in the bulk IKEA order.',
     how5_t:'Collect on arrival', how5_d:'Everything is waiting at Césal, in your residence.',
@@ -1362,8 +1362,8 @@ function renderFoot(){
   } else if(authState==='code'){
     el.innerHTML =
       `<div class="auth-status">${t.code_sent} <b>${otpEmail}</b> · ${t.check_spam}</div>
-       <input class="auth-input" id="otp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"
-              oninput="if(this.value.replace(/\\D/g,'').length===6) verifyCode()">
+       <input class="auth-input" id="otp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="12345678"
+              oninput="if(this.value.replace(/\\D/g,'').length===8) verifyCode()">
        <button class="cart__checkout" onclick="verifyCode()">${t.validate}</button>
        <div class="auth-status">
          <button class="linklike" id="resend-btn" onclick="resendCode()"></button> ·
