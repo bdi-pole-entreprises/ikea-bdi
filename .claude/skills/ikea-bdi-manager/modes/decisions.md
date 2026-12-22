@@ -55,7 +55,7 @@ In September 2026 the goods cost 4550.17 €. The fee and the rounding left 298.
 
 Calculate it each cycle, because the truck costs the same for few orders as for many:
 
-`left over = charged to the students - cost of the goods at IKEA - delivery - what the BDI already gives up`
+`left over = charged to the students - cost of the goods at IKEA - delivery`
 
 With the 5 % fee and the rounding, about 6.5 % of the goods is left. A truck of 300 € is paid from about 4600 € of goods. The February cycles are far below: with some 1600 € of goods, about 100 € are left and 200 € are missing.
 Look at IKEA's delivery price of the day first, and put these options in front of the Treasurer:
