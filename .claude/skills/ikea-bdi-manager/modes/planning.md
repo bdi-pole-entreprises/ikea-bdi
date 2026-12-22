@@ -48,7 +48,7 @@ In September 2026 the goods cost 4550.17 €. The fee and the rounding left 298.
 | Out of stock? | Refund. Only another colour at the same price is a swap | Looking for substitutes takes hours of messages |
 | Someone arrives early? | They wait. Exceptions in private | Sheets and towels can be given before |
 | Cash? | The last resort, after an intermediary | The BDI pays IKEA before it has the money |
-| Where to store? | September: the room of someone who arrives late and agrees. February: a room in Bouygues, asked to the DPIET | It must exist BEFORE the truck is ordered. The DPIET refuses vague or late requests |
+| Where to store? | September: the room of someone who arrives late and agrees. February: a room in Bouygues, asked to the DPIET. If they refuse, Césal lent a common room of Résidence 1 in February 2026: direction@cesal.fr | It must exist BEFORE the truck is ordered. The DPIET refuses vague or late requests |
 | Bags ready, or picked on the spot? | Ready, if there are people the day before | More work before, faster pickup |
 
 ## Does the fee pay the truck?
@@ -62,7 +62,7 @@ Look at IKEA's delivery price of the day first, and put these options in front o
 
 | Option | Price | Risk |
 |---|---|---|
-| The BDI pays the difference | About 200 € | None for the students. It must be approved before opening |
+| The BDI pays the difference. DECIDED for February 2027 | About 200 € | None for the students. Tell the Treasurer the amount before opening |
 | A higher fee | Some 17 % in February | The products stop being cheap, and it has to be explained |
 | Click & Collect with cars | Petrol, and half a day of two or three people | Everything has to fit, and be in stock in one store |
 
@@ -82,7 +82,7 @@ Start from the integration week (`SI` in the BDI's calendar) and go back:
 | Two or three weeks before the closing | Announcement, with the site already rehearsed |
 | A week before the announcement | Catalogue, prices and rules are final |
 
-Holidays and exams move these dates: the bank, the DPIET and the helpers do not work at Christmas. Say which step is at risk.
+Holidays and exams move these dates: the bank, the DPIET and the helpers do not work at Christmas: the school opens again on Monday 4 January 2027. Say which step is at risk.
 
 How to choose them:
 
