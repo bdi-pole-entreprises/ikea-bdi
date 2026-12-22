@@ -35,26 +35,21 @@ There is no server and no build step. The page talks to Supabase directly, so th
 
 ## Routing table
 
-Each task has its own mode, a file in `modes/`. Match what the person says with a row, READ THAT FILE, and only then act.
-One request can need two rows: "remove the lamp and publish it" is the catalogue and Netlify. Read both.
-If no row fits, read `modes/architecture.md` and say what you are going to do before you do it.
-Say in one line which mode you use, so that the person learns what they can ask for.
+Five general modes, in `modes/`. Each one holds everything about areas that go together. Match what the person says with a row, READ THAT FILE, and only then act.
 
-| Mode | It does | It starts with phrases like | It is not |
-|---|---|---|---|
-| `modes/architecture.md` | Explains how the site works; changes the page, a table or an access rule | "how does this work?", "cambia un texto de la página", "add a field to the profile", "who can see the orders?" | A text of the FAQ or of "How it works" is a cell in Supabase: `supabase.md` |
-| `modes/setup.md` | Installs everything on new accounts, connects a computer, hands over to the next team | "set this up from scratch", "conecta mi ordenador", "we have new accounts", "hand this over" | Opening a cycle on accounts that already work is `close-and-open-cycle.md` |
-| `modes/supabase.md` | Runs SQL, writes migrations, makes backups, wakes the project, changes the sign-in emails and the FAQ | "run this query", "haz una copia de seguridad", "Supabase is paused", "cambia la FAQ", "change the email with the code" | Marking payments is `orders-and-payments.md` |
-| `modes/netlify.md` | Publishes the site, undoes a publication, changes its address | "publica la página", "deploy", "vuelve a la versión anterior", "change the web address" | A price, a date or an FAQ needs no publication |
-| `modes/catalogue.md` | Adds, removes, hides or swaps products, changes prices, checks prices and stock on ikea.fr, chooses the year's catalogue | "add this product: <link>", "quita la lámpara", "IKEA ha subido el precio de la sartén", "is everything still on sale?" | The quantities to buy are `ikea-cart.md` |
-| `modes/close-and-open-cycle.md` | Closes a cycle for good and opens the next one, by gates that must pass: archive, reset, values of the year, rehearsal, opening | "cierra el ciclo", "prepare the February cycle", "abre el ciclo nuevo", "empty the orders", "vamos a hacer el ensayo" | Moving the date of a cycle in progress is `dates-and-deadline.md` |
-| `modes/decisions.md` | Helps the team choose: the calendar, the store, the storage, the truck, the fee, the rules, the pickup day and its groups. Facts, options, one recommendation | "hazme el calendario", "¿qué día repartimos?", "is a truck worth it this time?", "¿subimos la fee?", "the truck is late, what do we do?" | Carrying out what they decided is the mode of that task |
-| `modes/dates-and-deadline.md` | Sets or moves the deadline, lets a late person in, adds admins, follows the open weeks | "cierra los pedidos el domingo a las 20:00", "let this person order late", "añade a Ana como admin", "who has not confirmed?" | Correcting one order is `orders-and-payments.md` |
-| `modes/orders-and-payments.md` | Marks payments, lists who has not paid, reopens or corrects an order, refunds, closes the accounts | "these transfers arrived", "¿quién falta por pagar?", "she wants to change her order", "how much do we owe Paul?" | What the BDI pays IKEA is `ikea-cart.md` |
-| `modes/ikea-cart.md` | Takes the final quantities from Supabase, fills the IKEA cart and checks it twice: nothing missing, nothing extra, the money right | "llena el carrito de IKEA", "sácame la lista de la compra", "check that the cart is right", "do the numbers agree?" | It never pays |
-| `modes/purchase-and-delivery.md` | Channels and store, paying, the invoice, receiving the truck, claims | "what comes by truck?", "check this invoice", "prepárame la hoja para contar", "faltan cosas en la entrega" | The pickup of the students is `distribution.md` |
-| `modes/distribution.md` | The pickup day, the admin page, the offline report, late people | "hazme el informe sin conexión", "who has not collected?", "how do I tick a pickup?", "organiza los turnos" | |
-| `modes/troubleshooting.md` | Finds and repairs a failure | "no llega el código", "nobody can sign in", "the page is empty", "algo va mal" | |
+| Mode | It covers | It starts with phrases like |
+|---|---|---|
+| `modes/planning.md` | Decisions: the calendar, store, storage, truck, fee, rules, the pickup day and its groups, and what to do when a plan breaks. Facts, options, one recommendation | "hazme el calendario", "¿qué día repartimos?", "is a truck worth it this time?", "¿subimos la fee?", "the truck is late, what do we do?" |
+| `modes/cycle.md` | New accounts and computers, handing over, closing a cycle and opening the next one by gates, the rehearsal, the deadline, the admins, following the open weeks | "set this up from scratch", "conecta mi ordenador", "cierra el ciclo", "prepare the February cycle", "cierra los pedidos el domingo a las 20:00", "añade a Ana como admin" |
+| `modes/ikea.md` | The catalogue and its prices, stock on ikea.fr, the final list, the cart and its double check, the invoice, the truck, the claim | "add this lamp", "quita la sartén", "is everything still on sale?", "llena el carrito", "does the cart match?", "faltan cosas en la entrega" |
+| `modes/students.md` | Payments, who is missing, proofs, corrections, refunds, late orders, the pickup day, the admin page, the offline report, the final accounts | "han llegado estas transferencias", "who has not paid?", "how much do we owe Paul?", "hazme los grupos", "who has not collected?", "cierra las cuentas" |
+| `modes/website.md` | How the site works, changes of the page or of a table, SQL, backups, the FAQ and the emails with the code, publishing and undoing, repairs | "how does this work?", "cambia la FAQ", "how many sheets were ordered?", "publica la página", "vuelve a la versión de ayer", "no llega el código", "nobody can sign in" |
+
+THE MODES CALL EACH OTHER. Start with the one that owns what the person wants in the end, and read another as soon as the work enters its ground: "remove the lamp and publish it" starts in `ikea.md` and calls `website.md`.
+Each mode opens with the table "When to call another mode". Follow it without asking, keep the first task in mind, and come back to finish it.
+Do not read the five to be safe, and do not guess what is in one that you have not read.
+Tell the person in one short line which mode you are using, and when you call another.
+If no row fits, read `modes/website.md` and say what you are going to do before you do it.
 
 ## Scripts
 
@@ -88,7 +83,7 @@ NOTHING IS TRUE HERE UNTIL YOU HAVE SEEN IT. This rule has no exception for smal
 | Added or changed a product | `check_catalog.py`, `status.py`, and its card in both languages |
 | Marked payments | Rows changed = transfers in the list, and the sum of both |
 | Moved the deadline | `status.py` and the countdown of the page |
-| Changed an access rule | `status.py`, block ACCESS, and the test as a student of `modes/architecture.md` |
+| Changed an access rule | `status.py`, block ACCESS, and the test as a student of `website.md`, "How the site is built" |
 | Closed or opened a cycle | Every gate of its mode |
 | Filled the cart | `CHECK` says EVERYTHING AGREES, after a reload |
 | Changed the page or a script | Do in a browser what the student does; run the script and its self-check |
@@ -119,7 +114,7 @@ ASK FOR A CLEAR YES before you: delete or empty anything, run the reset, move th
 1. Prove the result, with the table above.
 2. Run `status.py` again after any change to `deploy/`, to the products, to the settings or to an access rule.
 3. Write what changed in the project's changelog, `IKEA X BDI WEB PAGE - CHANGELOG.md`, if the folder has it.
-4. Commit and push, by file name and never with `git add -A`: `modes/setup.md`, "The code". Then look at the file on GitHub. Pushing does NOT publish the site: that is `netlify.md`.
+4. Commit and push, by file name and never with `git add -A`: `cycle.md`, "The code". Then look at the file on GitHub. Pushing does NOT publish the site: that is `website.md`, "Publishing".
 5. Tell the person what you did, what you checked and what you could not check.
 
 ## Keep this skill true
@@ -127,14 +122,14 @@ ASK FOR A CLEAR YES before you: delete or empty anything, run the reset, move th
 This skill is part of the project, and a wrong instruction here is worse than none.
 In the same change that alters one of these, correct the file that describes it:
 
-- a table, a column, a view, a function, a grant or a policy: `modes/architecture.md`;
-- a constant of `index.html` or `admin.html`, or the shape of `catalog.json`: `architecture.md`, and `close-and-open-cycle.md` or `catalogue.md`;
-- a command, a screen or a limit of Supabase or Netlify: `supabase.md`, `netlify.md` or `setup.md`;
+- a table, a column, a view, a function, a grant or a policy: `modes/website.md`;
+- a constant of `index.html` or `admin.html`: `website.md`, and `cycle.md` if it changes with the year. The shape of `catalog.json`: `ikea.md`;
+- a command, a screen or a limit of Supabase or Netlify: `website.md` and `cycle.md`;
 - a rule of the operation, such as the fee, the refunds or the payment proof: the mode of that task;
-- a failure that took time to understand: a row in `troubleshooting.md`.
+- a failure that took time to understand: a row in `website.md`, "When something fails".
 
 Write the rule as it is now, without its history: history goes to the changelog.
 Lines marked NOT TESTED are honest gaps. Remove the mark only after you have done it and seen it work.
-A new task gets a row in the routing table and, if it needs more than a few lines, its own file in `modes/`.
+A new task gets a row in the routing table and a section in the mode of its area. A new mode only for an area that none of the five covers.
 Keep this file short: the detail goes in the modes.
 The notes in the folder above `<CODE>` that tell how the September 2026 cycle went are a record. Read them, and change one only when its author asks for exactly that.

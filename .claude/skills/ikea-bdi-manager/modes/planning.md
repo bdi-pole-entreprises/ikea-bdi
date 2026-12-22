@@ -18,12 +18,12 @@ Money is decided with the Treasurer, and the announcements with the VP Comm. Say
 
 | Decision | Where it goes | Mode |
 |---|---|---|
-| Products, prices | `catalog.json` and `products` | `catalogue.md` |
-| Fee, cap | `settings`, and the two values of `index.html` | `supabase.md`, `close-and-open-cycle.md` |
-| Deadline | `settings` | `dates-and-deadline.md` |
-| A rule of payment, refund or stock | The FAQ, in both languages, and the message to the students | `supabase.md` |
-| Store, truck, storage | The order at IKEA | `purchase-and-delivery.md` |
-| Day, groups, helpers | The message to the group | `distribution.md` |
+| Products, prices | `catalog.json` and `products` | `ikea.md`, "The catalogue" |
+| Fee, cap | `settings`, and the two values of `index.html` | `website.md`, "Supabase", `cycle.md`, "Closing and opening" |
+| Deadline | `settings` | `cycle.md`, "The deadline and the admins" |
+| A rule of payment, refund or stock | The FAQ, in both languages, and the message to the students | `website.md`, "Supabase" |
+| Store, truck, storage | The order at IKEA | `ikea.md`, "Buying, receiving and claiming" |
+| Day, groups, helpers | The message to the group | `students.md`, "The pickup day" |
 
 AFTER THE ANNOUNCEMENT, a change touches people who already ordered. Before you recommend one, count them, and say who has to be told, and who pays or is refunded.
 
