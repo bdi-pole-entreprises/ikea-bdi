@@ -82,7 +82,7 @@ Start from the integration week (`SI` in the BDI's calendar) and go back:
 | Two or three weeks before the closing | Announcement, with the site already rehearsed |
 | A week before the announcement | Catalogue, prices and rules are final |
 
-Holidays and exams move these dates: the bank, the DPIET and the helpers do not work at Christmas: the school opens again on Monday 4 January 2027. Say which step is at risk.
+Holidays and exams move these dates: the bank, the DPIET and the helpers do not work at Christmas, and the school opens again on Monday 4 January 2027. Say which step is at risk.
 
 How to choose them:
 
@@ -91,6 +91,7 @@ How to choose them:
 - THE CLOSING: a Sunday evening. People have time, and there are one or two days of grace before buying.
 - THE ANNOUNCEMENT: three weeks before the closing. Two are enough in February, when Christmas is in the way.
 - TWO DATES THAT DEPEND ON OTHERS and are asked for first: the storage room and the card limit.
+- THE LIST OF THE NEW STUDENTS, which the first email needs, reaches the SecGen or the President of the BDI from the international office. Ask them for it, and not the office.
 
 Give the calendar as a table with date, action and who does it, check each weekday with a real calendar, and mark the steps at risk with a second plan for each.
 

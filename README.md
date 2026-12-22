@@ -10,7 +10,7 @@ THE EASIEST WAY TO WORK ON IT is to open [Claude Code](https://claude.com/claude
 The skill in `.claude/skills/ikea-bdi-manager/` loads by itself and knows every task, from installing it on new accounts to filling the IKEA cart.
 
 THIS REPOSITORY IS PUBLIC. No personal data of a student ever enters it: no export, no report, no name.
-The documents that this file places "one level up" (`CLAUDE.md`, the changelog, the orders reports) are private and are not here.
+The documents that this file places "one level up" (the changelog, the orders reports, the notes) are private and are not here.
 A push does not publish the site.
 
 Website for the BDI's IKEA collective purchase for the new international students
@@ -109,7 +109,7 @@ Everything OUTSIDE `deploy/` is working material that must never be published:
 - `.claude/skills/ikea-bdi-manager/`: the skill with which Claude Code runs the whole operation. `SKILL.md` has
   the routing table, `modes/` five general modes that call each other, and `scripts/` six small programs. Start with
   `python .claude/skills/ikea-bdi-manager/scripts/status.py`, which checks everything and changes nothing.
-- `README.md`, `start-server.bat` and `.gitignore`.
+- `CLAUDE.md` (the reasons behind each decision, which Claude Code reads by itself), `README.md`, `start-server.bat` and `.gitignore`.
 
 UNTIL 02 08 2026 THERE WAS A SECOND COPY of `index.html`, `images/` and `assets/` at this
 folder's root, and `deploy/` was regenerated from it before each publish. It was unified
@@ -120,10 +120,10 @@ recreate that second copy. Edit `deploy/` directly.
 
 Since 08 07 2026 the Supabase database also has two admin-only views, `purchase_breakdown`
 and `purchase_totals`: the aggregated shopping list per product and the global totals, always
-current, readable only from the dashboard (details in `CLAUDE.md`).
+current, readable only from the dashboard (the reasons are in `CLAUDE.md`).
 
 Since 12 08 2026 there is a third, `purchase_cart`, which is `purchase_breakdown` filtered by
 `paid`. It is THE ONLY view the IKEA cart is built and verified from, because only paid orders
 are bought. Same revoke, same dashboard-only access.
 
-More context for working with Claude Code in `CLAUDE.md` and change history in `IKEA X BDI WEB PAGE - CHANGELOG.md`, both at the project folder root (one level up) since 16 07 2026.
+The reasons behind each decision are in `CLAUDE.md`, in this folder. The change history, `IKEA X BDI WEB PAGE - CHANGELOG.md`, is private and lives one level up.

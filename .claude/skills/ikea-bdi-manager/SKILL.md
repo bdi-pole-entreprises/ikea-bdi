@@ -31,7 +31,7 @@ There is no server and no build step. The page talks to Supabase directly, so th
 0. If `<CODE>` is a git repository, run `git status` and `git pull`, so you work on the latest version and see what someone left unfinished.
 1. Run `python .claude/skills/ikea-bdi-manager/scripts/status.py`. It needs no login and changes nothing. It tells whether the site is up, open or closed, in step with the files, and whether the data is protected.
 2. Find the task in the routing table and read its mode. Do not work from memory: several steps fail in silence, and the mode says which.
-3. If a `CLAUDE.md` exists in the folder above `<CODE>`, it holds the reasons behind each decision. Read the part you are going to change.
+3. `<CODE>/CLAUDE.md` holds the reasons behind each decision. Read the part you are going to change.
 
 ## Routing table
 
@@ -126,6 +126,7 @@ In the same change that alters one of these, correct the file that describes it:
 - a constant of `index.html` or `admin.html`: `website.md`, and `cycle.md` if it changes with the year. The shape of `catalog.json`: `ikea.md`;
 - a command, a screen or a limit of Supabase or Netlify: `website.md` and `cycle.md`;
 - a rule of the operation, such as the fee, the refunds or the payment proof: the mode of that task;
+- a decision of the design, or its reason: `<CODE>/CLAUDE.md`;
 - a failure that took time to understand: a row in `website.md`, "When something fails".
 
 Write the rule as it is now, without its history: history goes to the changelog.
