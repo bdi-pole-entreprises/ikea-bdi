@@ -1,22 +1,6 @@
-# Dates, deadline, admins, and the weeks while the orders are open
+# The deadline, the admins, and the weeks while the orders are open
 
-Closing a cycle for good and opening the next one is `close-and-open-cycle.md`.
-
-## The dates, counted backwards
-
-Start from the integration week (`SI` in the BDI's calendar) and go back:
-
-| When | What |
-|---|---|
-| Integration week, a weekday near its start | Pickup |
-| About a week before | The truck arrives, in the morning |
-| Four to six days before the truck | The order is paid at IKEA |
-| Two or three days before the order | Orders close, on a Sunday at 20:00 |
-| A week before the order | The Treasurer asks the bank for a higher card limit |
-| Two or three weeks before the closing | Announcement, with the site already rehearsed |
-| A week before the announcement | Catalogue, prices and rules are final |
-
-Holidays and exams move these dates: the bank, the DPIET and the helpers do not work at Christmas. Say which step is at risk.
+Closing a cycle for good and opening the next one is `close-and-open-cycle.md`. Choosing which dates are good ones is `decisions.md`.
 
 ## The closing date
 
