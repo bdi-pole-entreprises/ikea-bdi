@@ -1,0 +1,18 @@
+# PERSONAL DATA NEVER ENTERS THIS REPOSITORY. IT IS PUBLIC.
+*.csv
+*.xlsx
+*.eml
+*.pdf
+/reports/*.html
+*orders*report*.html
+before*.json
+cart*.json
+saved*.json
+
+# secrets and local state
+.env*
+supabase/.temp/
+.netlify/
+__pycache__/
+*.pyc
+.claude/settings.local.json

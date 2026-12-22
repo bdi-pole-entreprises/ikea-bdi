@@ -1,0 +1,24 @@
+-- 01 08 2026: Observations column of orders, free text, BDI only.
+-- It holds whatever a single row needs explaining: who pays in cash on arrival, whose order is
+-- being collected by someone else, or the bank reference of a transfer that arrived under another
+-- name (a relative paying for the student).
+--
+-- WHY THIS MIGRATION EXISTS: the column was created by hand from the Supabase dashboard and so it
+-- was in the live table but in no migration. Anyone rebuilding this database from supabase/
+-- migrations/ would have got an orders table WITHOUT it, and every query naming it would have
+-- failed with no explanation. This file closes that gap; it is written with "if not exists"
+-- because the column is already there, so the push is a no-op that only records it in the history.
+--
+-- THE CAPITAL O is part of the name, since it was created quoted. Postgres folds unquoted
+-- identifiers to lower case, so every statement touching it must write "Observations" in double
+-- quotes or it will not be found.
+--
+-- GRANTS: none is given on purpose, the same choice as with paid. INSERT and UPDATE on orders are
+-- granted column by column to authenticated (email, items, name, order_confirmed, profile,
+-- user_id), so a new column is not writable from the frontend unless it is added to that list.
+-- Reading is different: anon and authenticated hold a TABLE-LEVEL select, so this column is
+-- readable by whoever can read the row. RLS limits that to the row's own owner, which means a
+-- student can read their own observation through the API even though nothing in the site shows it.
+-- Do not write here anything that person should not read.
+
+alter table public.orders add column if not exists "Observations" text;

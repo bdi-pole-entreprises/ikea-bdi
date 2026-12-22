@@ -1,0 +1,1037 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>IKEA x BDI — admin</title>
+<!--
+  BDI x IKEA, admin page. Published at https://bdi-ikea.netlify.app/admin.html inside the same
+  Netlify site as the students' index.html, and reachable by anyone who knows the URL.
+
+  THAT IS SAFE ONLY BECAUSE THIS FILE CONTAINS NO DATA. Everything comes from Supabase after the
+  person has signed in with a code sent to their mailbox, and the database decides what to send:
+  the RLS policy orders_select_admin (migration 20260804120000) returns every order to an admin and
+  a student's own single row to anybody else. Nothing here is a security check; the anon key below
+  is public by design and anyone can edit this page or call the API by hand.
+
+  THE OFFLINE REPORT IS GENERATED FROM THIS FILE (12 08 2026). reports/build_orders_report.py reads
+  it from disk and rewrites five anchors in it: the page title, the yellow Admin tag, the constant that
+  holds the idle text of the status bar, the closing tag of the head (where it injects a stylesheet hiding
+  everything that writes), and the CDN script tag below, which is swapped for the frozen data plus a
+  stub of the Supabase client. So there is no second interface to keep in step; edit this page and
+  the next run carries the change. Rename or reword one of those five and the build STOPS with a
+  message naming it, which is the intended failure.
+
+  SO DO NOT WRITE ANY OF THOSE FIVE STRINGS IN THIS COMMENT. Spelling one out here makes it match
+  twice and stops the build, which is how this paragraph was written the first time. Run
+  `python reports/build_orders_report.py --selftest` after touching this file.
+
+  The pickup marks live in orders.collected_at since 04 08 2026 and are written ONLY through
+  set_collected(); the cash marks in cash_in_safe_at through set_cash_in_safe(); and since 31 08 2026
+  the per line problem ticks in orders.issue_ids through set_item_issue(). The report is read-only on
+  all three: its stylesheet hides every .mark control (the two buttons and the checkbox) and its
+  stub refuses every write, so no register can ever be kept in two places that disagree.
+-->
+<style>
+/* The design language is the students' site, deploy/index.html, copied on 04 08 2026 on Oscar's
+   instruction so the two pages do not look like different products. Its three rules: the IKEA
+   palette exactly as index.html declares it, SQUARE CORNERS everywhere (no border-radius), and
+   LIGHT MODE ONLY, because dark mode was added and removed there on 03 07 2026 and must not come
+   back. The signature is a 1px line box that grows a blue border and a hard 3px offset shadow on
+   hover, with headings and buttons at weight 800 and wide letter-spacing. */
+:root{
+  --blue:#0058A3; --blue-dark:#00427a; --yellow:#FFDB00;
+  --ink:#111418; --paper:#F5F3EE; --line:#D8D8D2; --white:#FFFFFF; --grey-fill:#ECEAE4;
+  --t2:#44443e; --t3:#6b6b64; --t4:#8a8a82;
+  --sel:#EDF4FA; --sel-line:#C6D9EA; --notebg:#FFF7CC;
+  --ok:#0a6d2f; --okbg:#E9F4EC; --err:#B3261E; --warn:#7a5c00;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --mono: "SFMono-Regular", ui-monospace, "Consolas", "Menlo", monospace;
+  --pad: clamp(16px, 4vw, 40px); --maxw: 1180px;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip;}
+h1,h2,h3,p{margin:0;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+img{display:block;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
+
+/* ---- top bar, the same lockup as the students' site ---- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff;border-bottom:3px solid var(--yellow);}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;}
+.lockup{display:flex;align-items:center;gap:15px;flex:0 0 auto;}
+.lockup .mk-ikea{height:30px;width:auto;}
+.lockup .mk-bdi{height:38px;width:auto;}
+.cross{color:var(--yellow);font-weight:700;font-size:17px;}
+.tag-admin{background:var(--yellow);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;padding:5px 9px;border:1px solid var(--ink);}
+/* min-width:0 and the ellipsis are what keep this bar on the screen. Measured on a 384 px viewport
+   on 04 08 2026: without them the signed-in address pushed the topbar 29 px past the right edge and
+   the whole page scrolled sideways on a phone, which is the device this page is actually used on. */
+.topbar__right{display:flex;align-items:center;gap:10px;font-size:12px;min-width:0;
+  flex:1 1 auto;justify-content:flex-end;}
+.topbar__right .who{color:#fff;opacity:.85;font-weight:700;letter-spacing:.02em;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.topbar__right button,.topbar__right a{flex:0 0 auto;border:1px solid rgba(255,255,255,.55);color:#fff;padding:7px 11px;
+  font-size:12px;font-weight:800;letter-spacing:.08em;line-height:normal;text-decoration:none;}
+.topbar__right button:hover,.topbar__right a:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow);}
+
+/* ---- sub bar: status and tabs ---- */
+.subbar{background:var(--white);border-bottom:1px solid var(--line);padding-top:14px;}
+.lead{color:var(--t3);font-size:13px;margin-bottom:8px;}
+.livebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
+.livebar span{color:var(--t3);font-size:12px;font-weight:700;}
+.livebar span.bad{color:var(--err);}
+.livebar button{border:1px solid var(--line);background:var(--white);padding:7px 12px;font-size:12px;
+  font-weight:800;letter-spacing:.02em;transition:all .12s ease;}
+.livebar button:hover{border-color:var(--ink);}
+/* The cycle tabs: same on-state as the three big tabs, so "selected" reads the same everywhere. */
+#cycles{display:flex;flex-wrap:wrap;gap:6px;}
+#cycles button.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.livebar span.note{background:var(--notebg);border:1px solid var(--ink);color:var(--ink);padding:6px 10px;}
+.livebar span:empty{display:none;}
+/* Errors go in a fixed toast, NOT only in the status bar. Found by looking at the page in a real
+   browser on 04 08 2026: the status bar scrolls away under the sticky topbar, so a failed mark
+   made from halfway down the list reported itself where nobody could see it. On a page whose job
+   is recording money and pickups, an unseen failure means the register quietly lies. */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;
+  max-width:min(560px,calc(100vw - 32px));background:var(--notebg);color:var(--ink);
+  border:2px solid var(--err);box-shadow:0 4px 0 var(--ink);padding:12px 16px;
+  font-size:13px;font-weight:700;line-height:1.4;}
+.toast b{display:block;color:var(--err);font-size:10px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:3px;}
+nav.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);border-bottom:none;background:var(--paper);
+  color:var(--t3);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:11px 18px;margin-right:-1px;white-space:nowrap;transition:all .12s ease;}
+nav.tabs button:hover{color:var(--ink);}
+nav.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+main.wrap{padding-top:34px;padding-bottom:90px;}
+.tab{display:none;} .tab.on{display:block;}
+h2{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);
+  margin:32px 0 12px;padding-bottom:10px;border-bottom:2px solid var(--ink);}
+h2:first-child{margin-top:0;}
+
+/* ---- the gate ---- */
+.gate{max-width:430px;margin:9vh auto;padding-left:var(--pad);padding-right:var(--pad);}
+.gate .box{background:var(--white);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);padding:26px 24px;}
+.gate h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px;}
+.gate p{color:var(--t2);font-size:13.5px;margin-bottom:18px;}
+.gate input{width:100%;background:var(--white);border:1px solid var(--line);color:var(--ink);
+  font:16px var(--sans);padding:12px 13px;margin-bottom:10px;}
+.gate input:focus{outline:2px solid var(--blue);outline-offset:-2px;}
+.gate button{width:100%;background:var(--blue);border:1px solid var(--blue);color:#fff;
+  font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:13px;}
+.gate button:hover{background:var(--blue-dark);border-color:var(--blue-dark);}
+.gate button:disabled{opacity:.5;cursor:default;}
+.gate .msg{font-size:13px;margin-top:12px;min-height:19px;color:var(--t2);}
+.gate .msg.bad{color:var(--err);font-weight:700;} .gate .msg.good{color:var(--ok);font-weight:700;}
+.gate .link{background:none;border:0;color:var(--blue);font-size:13px;font-weight:800;
+  text-transform:none;letter-spacing:0;padding:10px 0;width:auto;}
+.gate .link:hover{background:none;color:var(--blue-dark);}
+
+/* ---- KPI boxes ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;}
+.kpi{background:var(--white);border:1px solid var(--line);padding:14px 16px;}
+.kpi span{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--t4);margin-bottom:5px;}
+.kpi b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.kpi small{display:block;color:var(--t3);font-size:12px;margin-top:3px;line-height:1.35;}
+.kpi.alert{border-color:var(--err);} .kpi.alert b{color:var(--err);}
+
+/* ---- toolbar ---- */
+.toolbar{background:var(--white);border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;
+  display:grid;gap:12px;}
+.trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+input.q, select.q{background:var(--white);border:1px solid var(--line);color:var(--ink);
+  font:15px var(--sans);padding:11px 13px;}
+input.q{flex:1 1 280px;min-width:0;}
+select.q{flex:0 0 auto;cursor:pointer;font-size:13px;font-weight:700;padding:11px 12px;}
+input.q:focus, select.q:focus{outline:2px solid var(--blue);outline-offset:-2px;}
+/* Deliberately small (04 08 2026): there are eighteen of these, and at the students' site chip size
+   they took 124 px of vertical space before the first order, which on a phone meant scrolling past
+   a wall of filters to reach the list. This is the one place the page departs from index.html's
+   button sizing, and it departs on purpose. */
+.chips{display:flex;flex-wrap:wrap;gap:5px;}
+.chips button{border:1px solid var(--line);background:var(--white);padding:5px 10px;font-size:11.5px;
+  line-height:1.25;font-weight:800;letter-spacing:.01em;transition:all .12s ease;}
+.chips button:hover{border-color:var(--ink);}
+.chips button.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.count{color:var(--t3);font-size:13px;font-weight:700;margin-bottom:14px;}
+
+/* ---- the marking controls: two buttons and the per line problem tick ---- */
+.mark{border:1px solid var(--ink);background:var(--white);color:var(--ink);font-size:12px;
+  font-weight:800;letter-spacing:.02em;padding:8px 13px;white-space:nowrap;transition:all .12s ease;}
+.mark:hover{background:var(--yellow);}
+.mark.on{background:var(--ok);border-color:var(--ok);color:#fff;}
+.mark.on:hover{background:var(--ok);opacity:.85;}
+.mark:disabled{opacity:.45;cursor:default;}
+
+/* ---- one order = one box ---- */
+/* minmax(0,1fr), NOT the implicit auto column. A grid's auto column sizes to the widest content it
+   holds, so on a 384 px phone the unbreakable email inside an expanded card made the whole card
+   437 px wide and the page scrolled sideways. Capping the column at the container makes the
+   children shrink instead. Measured on 04 08 2026; the same applies to the products grid below. */
+.list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);}
+.oc, .pc{min-width:0;}
+.oc{background:var(--white);border:1px solid var(--line);padding:16px 18px;cursor:pointer;
+  transition:border-color .12s ease, box-shadow .12s ease;}
+.oc:hover{border-color:var(--blue);box-shadow:0 3px 0 var(--blue);}
+.oc.alert{border-left:4px solid var(--err);}
+.oc.done{background:var(--okbg);}
+.oc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.oc-id{min-width:0;}
+.oc-right{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+.oc-h h3{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;}
+.oc-sub{margin-top:4px;color:var(--t3);font-size:12.5px;}
+.oc-amt{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.oc.alert .oc-amt{color:var(--err);}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+/* The chevron is a real button, not a label, because on a phone it is the ONLY thing that opens a
+   card. Tapping the card body there used to collapse it, which made the email, phone and room
+   impossible to select and copy, which is the whole reason those fields exist. 44 px wide is a
+   comfortable thumb target. */
+.expand{border:1px solid var(--ink);background:var(--white);color:var(--ink);
+  width:46px;height:32px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:15px;line-height:1;transition:all .12s ease;}
+.expand:hover{background:var(--yellow);}
+.expand::before{content:"\25BE";}
+.oc.open .expand::before{content:"\25B4";}
+/* Only the mark buttons live here now: the chevron moved to the top right of the card. */
+.oc-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-top:13px;}
+.oc-b{margin-top:14px;padding-top:15px;border-top:1px solid var(--line);}
+
+.chip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 8px;white-space:nowrap;border:1px solid var(--ink);}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok);}
+.chip.no{background:#FBE9E7;color:var(--err);border-color:var(--err);}
+.chip.wa{background:var(--notebg);color:var(--warn);border-color:var(--ink);}
+.chip.nt{background:var(--grey-fill);color:var(--t3);border-color:var(--line);}
+
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px 16px;margin-bottom:14px;}
+/* Without min-width:0 a grid cell refuses to go narrower than its content, and the nowrap email
+   kept the detail grid 21 px wider than a 384 px phone even after the card itself was capped. */
+.det > div{min-width:0;}
+.det div span{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t4);}
+.det div b{font-weight:700;word-break:break-word;font-size:14px;}
+/* Email, phone and room are copied out and pasted into WhatsApp or a mail client, so one tap
+   selects the whole value instead of a word of it. */
+.det div b.copyable{user-select:all;-webkit-user-select:all;display:block;max-width:100%;
+  white-space:nowrap;}
+/* The address gets the WHOLE row of the grid, and wraps rather than scrolling (Óscar, 04 08 2026:
+   it must be readable in full, no clipping and no sideways scroll). At full width almost every
+   address fits on one line even on a 384 px phone; the longest ones take a second line, which is
+   the trade he asked for. Phone and room are short and stay on one line. */
+.det div.wide{grid-column:1 / -1;}
+.det div.wide b.copyable{white-space:normal;overflow-wrap:anywhere;font-size:13px;}
+/* Value and copy button share a row, the value taking the space that is left. Inline flow, so the
+   button can never sit on top of the text or of anything else. */
+.cprow{display:flex;align-items:flex-start;gap:6px;min-width:0;}
+/* The value does NOT grow, so the button hugs the end of the text instead of being pushed to the
+   far right of the row. It matters on the email, which spans the whole grid: with flex:1 the button
+   ended up a thousand pixels away from the address it copies. */
+.cprow b{flex:0 1 auto;min-width:0;}
+.copy{flex:0 0 auto;border:1px solid var(--line);background:var(--white);color:var(--t3);
+  width:26px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+  transition:all .12s ease;}
+.copy:hover{background:var(--yellow);border-color:var(--ink);color:var(--ink);}
+.copy.ok{background:var(--ok);border-color:var(--ok);color:#fff;}
+.copy.bad{background:#FBE9E7;border-color:var(--err);color:var(--err);}
+.obs{background:var(--notebg);border:1px solid var(--ink);border-left-width:4px;padding:9px 13px;
+  margin-top:11px;font-size:13px;}
+.items{border:1px solid var(--line);overflow:auto;}
+.items table{width:100%;border-collapse:collapse;font-size:13px;}
+.items th, .items td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.items th{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);
+  background:var(--grey-fill);}
+.items tbody tr:last-child td{border-bottom:0;}
+.items tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0;}
+.items a{color:var(--blue);text-decoration:none;font-weight:700;}
+.items a:hover{text-decoration:underline;}
+/* The per line problem tick. It is a .mark so the offline report hides it with the two buttons,
+   but it is a checkbox and not a button, so the .mark button box above is undone here. 22px is
+   the tap target on a phone; the row tint is what carries the state in the report, where the
+   checkbox itself is hidden. border-radius stays 0 like everything else on this page. */
+.items input.mark{width:22px;height:22px;margin:0 7px 0 0;padding:0;border:0;border-radius:0;
+  background:none;vertical-align:-4px;accent-color:var(--err);cursor:pointer;}
+.items tr.bad{background:#FBE9E7;}
+.items tr.bad td:first-child{box-shadow:inset 3px 0 0 var(--err);}
+.num{text-align:right;font-variant-numeric:tabular-nums;}
+.mono{font-family:var(--mono);}
+.dim{color:var(--t3);}
+
+/* ---- one product = one box ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(276px,100%),1fr));gap:10px;}
+.pc{background:var(--white);border:1px solid var(--line);padding:15px 17px;
+  transition:border-color .12s ease, box-shadow .12s ease;}
+.pc:hover{border-color:var(--blue);box-shadow:0 3px 0 var(--blue);}
+.pc-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.pc-h a, .pc-h b{font:800 14px/1.35 var(--mono);color:var(--blue);text-decoration:none;word-break:break-word;}
+.pc-h b{color:var(--ink);}
+.pc-u{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1;}
+.pc-cat{color:var(--t3);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 12px;}
+.pc-g{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;font-size:12.5px;border-top:1px solid var(--line);padding-top:11px;}
+.pc-g div{display:flex;justify-content:space-between;gap:8px;min-width:0;}
+/* Six fields in two columns since the IKEA cost and the margin came back, so no odd one out and
+   nothing needs a full-width row any more. */
+.pc-g span{color:var(--t3);white-space:nowrap;}
+.pc-g b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.pc-s{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--t3);
+  display:flex;justify-content:space-between;gap:8px;white-space:nowrap;}
+.pc-s b{color:var(--ink);font-weight:800;font-family:var(--mono);}
+.empty{color:var(--t3);font-style:italic;padding:26px 4px;text-align:center;}
+
+@media (max-width:700px){
+  /* The header stays a ROW on a phone, unlike before: the chevron has to keep its top-right
+     corner, so the name column shrinks and wraps instead of the block stacking. */
+  .oc-h{gap:8px;} .oc-amt{font-size:17px;} .oc-h h3{font-size:15px;}
+  .expand{width:42px;height:30px;}
+  .det{grid-template-columns:1fr 1fr;}
+  .grid{grid-template-columns:1fr;}
+  .lockup .mk-bdi{height:30px;} .lockup .mk-ikea{height:24px;}
+  /* At phone width the address truncates to a single letter, which tells nobody anything. Hidden
+     rather than shown as "o...": who is signed in is one tap away behind Sign out. */
+  .topbar__right .who{display:none;}
+  /* Smaller again on a phone, where the chips cost the most: still a comfortable tap target at
+     11 px text with this padding, but the whole set fits in a few rows. */
+  .chips{gap:4px;}
+  .chips button{padding:5px 9px;font-size:11px;}
+  .toolbar{padding:11px 12px;gap:9px;}
+  /* The order's item table FITS instead of scrolling sideways (Óscar, 04 08 2026). On desktop it
+     keeps its nowrap columns and its own overflow box; here the layout is fixed, the product id
+     wraps and the three number columns stay on one line, so the four columns share the screen
+     width. A scroll bar inside a card is exactly what he does not want on a phone. */
+  .items table{table-layout:fixed;width:100%;}
+  .items th, .items td{white-space:normal;overflow-wrap:anywhere;padding:5px 5px;font-size:11px;}
+  /* Only the VALUES stay on one line. The headers may wrap, which is what buys the width back:
+     "Unit price" on two lines costs nothing and a clipped price costs a lot. */
+  .items td.num{white-space:nowrap;}
+  .items th:first-child, .items td:first-child{width:38%;}
+  .items th:nth-child(2), .items td:nth-child(2){width:14%;}
+}
+</style></head><body>
+
+<header class="topbar"><div class="wrap topbar__inner">
+  <div class="lockup" aria-label="BDI par IKEA">
+    <img class="mk-bdi" src="assets/bdi-logo.png" alt="BDI">
+    <span class="cross" aria-hidden="true">&times;</span>
+    <img class="mk-ikea" src="assets/ikea-logo.svg" alt="IKEA">
+    <span class="tag-admin">Admin</span>
+  </div>
+  <div class="topbar__right">
+    <span class="who" id="whoami"></span>
+    <button id="signout" hidden>Sign out</button>
+    <a class="site" href="https://bdi-ikea.netlify.app/">Site</a>
+  </div>
+</div></header>
+
+<div class="gate" id="gate">
+  <div class="box">
+    <h1>IKEA &times; BDI &mdash; admin</h1>
+    <p id="g-lead">BDI only. Sign in with your CentraleSupélec address to see the orders.</p>
+    <div id="g-step-email">
+      <input id="g-email" type="email" autocomplete="email" placeholder="prenom.nom@student-cs.fr">
+      <button id="g-send">Send me a code</button>
+    </div>
+    <div id="g-step-code" hidden>
+      <input id="g-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
+      <button id="g-verify">Sign in</button>
+      <button class="link" id="g-back">Use another address</button>
+    </div>
+    <div id="g-step-denied" hidden>
+      <button class="link" id="g-out">Sign out</button>
+    </div>
+    <p class="msg" id="g-msg"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+
+<div id="app" hidden>
+<div class="subbar"><div class="wrap">
+  <div class="livebar">
+    <span id="live"></span>
+    <nav id="cycles" aria-label="Cycle" hidden></nav>
+    <span class="note" id="cyc-note" hidden></span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-t="orders" class="on">Orders</button>
+    <button data-t="products">Products</button>
+    <button data-t="summary">Summary</button>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <!-- Orders opens the page: it is the working tab, the one used while handing bundles over.
+       It merges what used to be two tabs, People and Payments, on Óscar's instruction of
+       04 08 2026, so one card carries the person, their order and their money at once. -->
+  <section class="tab on" id="orders">
+    <div class="toolbar">
+      <div class="trow">
+        <input class="q" id="q-orders" type="search" placeholder="Search a name, email, room, phone, product, observation, payment method...">
+        <select class="q" id="s-orders"></select>
+      </div>
+      <div class="chips" id="f-orders"></div>
+    </div>
+    <p class="count" id="c-orders"></p>
+    <div class="list" id="l-orders"></div>
+  </section>
+
+  <section class="tab" id="products">
+    <div class="toolbar">
+      <div class="trow">
+        <input class="q" id="q-products" type="search" placeholder="Search a product id or a category...">
+        <select class="q" id="s-products"></select>
+      </div>
+      <div class="chips" id="f-products"></div>
+    </div>
+    <p class="count" id="c-products"></p>
+    <div class="grid" id="l-products"></div>
+  </section>
+
+  <!-- Last, not first: the numbers are what you read afterwards, not what you work in. -->
+  <section class="tab" id="summary">
+    <h2>Money</h2><div class="kpis" id="k-money"></div>
+    <h2>People and units</h2><div class="kpis" id="k-people"></div>
+    <h2>Problems</h2><div class="kpis" id="k-bad"></div>
+  </section>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ================================ connection ================================ */
+// Same project and same public anon key as the students' site. Public by design: what protects the
+// data is RLS in the database, never this file.
+const SUPABASE_URL = 'https://xinswzdzrwwnuritoyor.supabase.co';
+const SUPABASE_ANON = 'sb_publishable_HkNXESLl3-kwXMiiHeQK8A_ZvKKh_C0';
+const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON) : null;
+
+const $ = id => document.getElementById(id);
+const gmsg = (t, cls) => { const m = $('g-msg'); m.textContent = t || ''; m.className = 'msg ' + (cls || ''); };
+
+/* ================================== the gate ================================== */
+// Identification is the same OTP flow the students already use: a six-digit code mailed to the
+// address, no password and no account to create. Being signed in is NOT being an admin, so the
+// answer comes from the database through is_admin(), which reads the email out of the signed token.
+let otpEmail = '';
+
+async function sendCode() {
+  if (!sb) return gmsg('No connection to the database.', 'bad');
+  const email = ($('g-email').value || '').trim();
+  if (!email) return;
+  otpEmail = email;
+  $('g-send').disabled = true;
+  gmsg('Sending the code...');
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  $('g-send').disabled = false;
+  if (error) return gmsg(error.message, 'bad');
+  $('g-step-email').hidden = true; $('g-step-code').hidden = false;
+  gmsg('Code sent to ' + email + '. Check the spam folder too.', 'good');
+  $('g-code').focus();
+}
+
+async function verifyCode() {
+  const token = ($('g-code').value || '').trim();
+  if (!token) return;
+  $('g-verify').disabled = true;
+  gmsg('Verifying...');
+  const { error } = await sb.auth.verifyOtp({ email: otpEmail, token, type: 'email' });
+  $('g-verify').disabled = false;
+  if (error) return gmsg(error.message, 'bad');
+  await afterSignIn();
+}
+
+async function afterSignIn() {
+  gmsg('Checking your access...');
+  const { data, error } = await sb.rpc('is_admin');
+  if (error) return gmsg('Could not check your access: ' + error.message, 'bad');
+  if (!data) {
+    $('g-step-email').hidden = true; $('g-step-code').hidden = true; $('g-step-denied').hidden = false;
+    $('g-lead').textContent = 'This account is not an administrator of the IKEA operation.';
+    return gmsg('Ask Óscar to add your address, then sign in again.', 'bad');
+  }
+  $('gate').hidden = true; $('app').hidden = false;
+  $('whoami').textContent = otpEmail || '';
+  $('signout').hidden = false;
+  await start();
+}
+
+async function signOut() { await sb.auth.signOut(); location.reload(); }
+
+$('g-send').onclick = sendCode;
+$('g-verify').onclick = verifyCode;
+$('g-back').onclick = () => { $('g-step-code').hidden = true; $('g-step-email').hidden = false; gmsg(''); };
+$('g-out').onclick = signOut;
+$('g-email').onkeydown = e => { if (e.key === 'Enter') sendCode(); };
+$('g-code').onkeydown = e => { if (e.key === 'Enter') verifyCode(); };
+
+/* ================================ data loading ================================ */
+let O = [], B = [], P = [], lastJson = '';
+
+// The generated report flattens the money out of `items` in SQL. Here it is done in the browser,
+// on purpose: doing it in a database view would mean a view over orders, and every such view runs
+// with its owner's privileges and bypasses RLS, which is exactly what purchase_breakdown and
+// purchase_totals had to be revoked for. Nothing new is exposed by computing it here.
+function normalise(rows) {
+  return rows.map(r => {
+    const it = r.items || {};
+    const arts = Array.isArray(it.articles) ? it.articles : [];
+    return Object.assign({}, r, {
+      observations: r.Observations,
+      has_articles: Array.isArray(it.articles),
+      units: +it.total_units || 0,
+      subtotal: +it.subtotal_charged || 0,
+      fee: +it.delivery_fee || 0,
+      total: +it.total_charged || 0,
+      ikea: +it.total_ikea || 0,
+      articles: arts
+    });
+  });
+}
+
+function buildBreakdown(orders, products) {
+  const byId = new Map();
+  orders.forEach(o => {
+    // Read off the raw column and not off decorate()'s Set, so this function keeps depending on
+    // raw columns only and can run before or after decorate(), as it always has.
+    const bad = new Set(Array.isArray(o.issue_ids) ? o.issue_ids : []);
+    (o.articles || []).forEach(a => {
+      let b = byId.get(a.id);
+      if (!b) byId.set(a.id, b = { product_id: a.id, cat: a.category || '', units: 0,
+        units_confirmed: 0, people: 0, subtotal_eur: 0, cost_ikea_eur: 0,
+        issue_units: 0, issue_people: 0 });
+      const q = +a.quantity || 0;
+      b.units += q;
+      if (o.order_confirmed) b.units_confirmed += q;
+      b.people += 1;
+      b.subtotal_eur += +a.subtotal || 0;
+      b.cost_ikea_eur += (+a.price_ikea || 0) * q;
+      if (bad.has(a.id)) { b.issue_units += q; b.issue_people += 1; }
+    });
+  });
+  const P = new Map((products || []).map(p => [p.id, p]));
+  return [...byId.values()].map(b => {
+    const p = P.get(b.product_id) || {};
+    b.charged_price = p.corrected_price != null ? p.corrected_price : p.charged_price;
+    b.ikea_url = p.ikea_url;
+    b.velizy_availability = p.velizy_availability;
+    b.thiais_availability = p.thiais_availability;
+    b.evry_availability = p.evry_availability;
+    b.hay = (b.product_id + ' ' + b.cat).toLowerCase();
+    return b;
+  });
+}
+
+// THE CYCLE ON SCREEN (20 09 2026). null is the current cycle, table `orders`; a label such as
+// '2026-27' is a closed cycle, whose rows were moved to `orders_archive`. The three tabs, the
+// figures and the three marks all follow it, because they all work off O and nothing else.
+let CYCLE = null, CYCLES = [], HAS_CURRENT = false, cycleChosen = false;
+
+async function fetchAll() {
+  // settings is no longer read: the table it fed was dropped from the Summary tab on 04 08 2026.
+  // The archive is read on the first load, for the list of cycles, and then only while a closed
+  // cycle is on screen. `orders` is read every time, so the Current tab appears by itself when the
+  // first order of a new cycle arrives.
+  // ponytail: the WHOLE archive travels on each poll of a closed cycle, and the cycle is picked
+  // in the browser. A bare select() on purpose: the stub of reports/build_orders_report.py answers
+  // select() with a Promise, so a chained .eq() would break the offline report. Fifty orders a
+  // year; move to a function that takes the cycle if it ever weighs.
+  const asked = CYCLE;
+  const [o, p, a] = await Promise.all([
+    sb.from('orders').select('*'),
+    sb.from('products').select('*'),
+    !cycleChosen || CYCLE !== null ? sb.from('orders_archive').select('*') : { data: null }
+  ]);
+  if (o.error) throw o.error;
+  if (a.error) throw a.error;
+  if (asked !== CYCLE) return null;             // the tab changed while this was in flight
+  if (a.data) CYCLES = [...new Set(a.data.map(r => r.cycle))].sort().reverse();
+  HAS_CURRENT = (o.data || []).length > 0;
+  // Opens on the most recent cycle: the current one once it holds an order, else the last closed.
+  if (!cycleChosen) { CYCLE = HAS_CURRENT || !CYCLES.length ? null : CYCLES[0]; cycleChosen = true; }
+  const rows = CYCLE === null ? o.data || [] : (a.data || []).filter(r => r.cycle === CYCLE);
+  return { orders: normalise(rows), products: p.data || [] };
+}
+
+// The cycle tabs sit in the status bar. One tab per closed cycle, newest first, and Current before them when it holds orders (or when
+// it is the one on screen, so the selected tab never vanishes). With no closed cycle there is
+// nothing to choose and the row stays hidden, which is also what keeps it out of the offline
+// report: its stub has no `orders_archive`, so it never sees a closed cycle.
+function paintCycles() {
+  const tabs = CYCLES.map(c => [c, c]);
+  if (HAS_CURRENT || CYCLE === null) tabs.unshift(['', 'Current']);
+  const nav = $('cycles'), note = $('cyc-note');
+  nav.hidden = !CYCLES.length;
+  nav.innerHTML = tabs.map(([k, l]) =>
+    `<button data-c="${esc(k)}"${k === (CYCLE || '') ? ' class="on"' : ''}>${esc(l)}</button>`).join('');
+  note.hidden = CYCLE === null;
+  note.textContent = CYCLE === null ? '' : 'Archived cycle ' + CYCLE;
+}
+
+/* ================================= rendering ================================= */
+const eur = n => (Number(n) || 0).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stamp = s => s ? String(s).slice(0, 16).replace('T', ' ') : '—';
+const yes = (b, t, f) => `<span class="chip ${b ? 'ok' : 'no'}">${b ? t : f}</span>`;
+const kpi = (l, v, s, a) => `<div class="kpi${a ? ' alert' : ''}"><span>${l}</span><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
+const sum = (r, k) => r.reduce((s, o) => s + (+o[k] || 0), 0);
+
+// Fields the card renders by hand, plus the three raw columns the page unpacks itself. Anything
+// else the table grows is listed automatically under "other database fields".
+const SHOWN = new Set(['name', 'email', 'phone', 'room', 'arrival_date', 'order_confirmed', 'paid',
+  'observations', 'Observations', 'created_at', 'updated_at', 'has_articles', 'units', 'subtotal',
+  'fee', 'total', 'ikea', 'articles', 'payment_method', 'alert', 'hay', 'channel', 'extra',
+  'collected', 'collected_at', 'in_safe', 'cash_in_safe_at', 'cash_pending',
+  'issue_ids', 'issues', 'issue_n', 'issue_units', 'issue_money',
+  'items', 'profile', 'user_id']);
+
+const METHOD = {cash: 'Cash on arrival', transfer: 'Bank transfer'};
+
+function decorate() {
+  O.forEach(o => {
+    o.alert = !o.paid || !o.order_confirmed;
+    o.collected = !!o.collected_at;
+    // `paid` says the order counts as settled, which the eight cash payers already are by Óscar's
+    // decision. This says the notes are physically in the BDI safe, which is a different day and a
+    // different fact, so it is tracked separately and never derived from `paid`.
+    o.in_safe = !!o.cash_in_safe_at;
+    o.cash_pending = o.payment_method === 'cash' && !o.in_safe;
+    // A line is a problem only while its id is STILL in the order: a basket that shrank after
+    // being marked leaves a stale id behind, and it is ignored rather than cleaned up.
+    o.issues = new Set(Array.isArray(o.issue_ids) ? o.issue_ids : []);
+    const bad = (o.articles || []).filter(a => o.issues.has(a.id));
+    o.issue_n = bad.length;
+    o.issue_units = bad.reduce((s, a) => s + (+a.quantity || 0), 0);
+    o.issue_money = bad.reduce((s, a) => s + (+a.subtotal || 0), 0);
+    o.channel = METHOD[o.payment_method] || '';
+    o.extra = Object.keys(o).filter(k => !SHOWN.has(k));
+    o.hay = [o.name, o.email, o.room, o.phone, o.observations, o.channel]
+      .concat(o.extra.map(k => o[k]))
+      .concat((o.articles || []).map(a => a.id)).join(' ').toLowerCase();
+  });
+}
+
+// Everything the two old KPI rows showed now lives here, since Payments stopped being a tab of its
+// own. The settings table was dropped on 04 08 2026: Óscar does not read it and it is one query
+// away in the dashboard.
+function paintTop() {
+  const total = sum(O, 'total'), banked = sum(O.filter(o => o.paid), 'total');
+  const pending = sum(O.filter(o => !o.paid), 'total');
+  const cashRows = O.filter(o => o.payment_method === 'cash');
+  const cash = sum(cashRows, 'total');
+  const inSafe = cashRows.filter(o => o.in_safe);
+  const done = O.filter(o => o.collected).length;
+  // The distribution's problem lines: what a student paid for and did not get.
+  const badRows = O.filter(o => o.issue_n).length;
+  const badUnits = sum(O, 'issue_units'), badMoney = sum(O, 'issue_money');
+  const badRefs = B.filter(b => b.issue_units).length;
+
+  // WHAT IKEA COST US BELONGS HERE AND IN THE PRODUCTS TAB, NOT IN THE ORDERS LIST (Óscar's
+  // instruction of 04 08 2026). The reason is what each tab is for: Orders is what you read next to
+  // a student, so it only shows what that person was charged; Summary and Products are where the
+  // operation is judged, so they compare the two sides and show the margin.
+  $('k-money').innerHTML =
+    kpi('Billed', eur(total), 'subtotal + delivery fee') +
+    kpi('Subtotal', eur(sum(O, 'subtotal'))) +
+    kpi('Delivery fees', eur(sum(O, 'fee'))) +
+    kpi('IKEA cost', eur(sum(O, 'ikea')), 'what we actually pay at the till') +
+    kpi('Margin', eur(total - sum(O, 'ikea')), 'billed minus IKEA cost') +
+    kpi('Settled', eur(banked), O.filter(o => o.paid).length + ' orders marked paid') +
+    kpi('Outstanding', eur(pending), O.filter(o => !o.paid).length + ' orders unpaid', pending > 0) +
+    kpi('Confirmed, unpaid', eur(sum(O.filter(o => o.order_confirmed && !o.paid), 'total')),
+        'the payments to chase', O.some(o => o.order_confirmed && !o.paid)) +
+    kpi('By transfer', eur(sum(O.filter(o => o.payment_method === 'transfer'), 'total')),
+        O.filter(o => o.payment_method === 'transfer').length + ' people') +
+    kpi('Cash on arrival', eur(cash), cashRows.length + ' people') +
+    kpi('Cash in the safe', eur(sum(inSafe, 'total')),
+        inSafe.length + '/' + cashRows.length + ' handed over',
+        inSafe.length < cashRows.length) +
+    kpi('Cash still to collect', eur(cash - sum(inSafe, 'total')),
+        cashRows.filter(o => !o.in_safe).length + ' people to chase on the day',
+        cashRows.some(o => !o.in_safe));
+
+  $('k-people').innerHTML =
+    kpi('Orders', O.length) +
+    kpi('Collected', done + '/' + O.length, 'bundles handed over', done < O.length) +
+    kpi('Confirmed', O.filter(o => o.order_confirmed).length + '/' + O.length, 'the student locked their basket') +
+    kpi('Paid', O.filter(o => o.paid).length + '/' + O.length, 'the BDI marked the money in') +
+    kpi('Needing attention', O.filter(o => o.alert).length, 'unpaid or unconfirmed', O.some(o => o.alert)) +
+    kpi('Empty carts', O.filter(o => !o.units).length) +
+    kpi('Units', O.reduce((s, o) => s + (+o.units || 0), 0)) +
+    kpi('Distinct products', B.length) +
+    kpi('Average basket', eur(O.length ? total / O.length : 0));
+
+  $('k-bad').innerHTML =
+    kpi('Products with a problem', badRefs, 'distinct references', badRefs > 0) +
+    kpi('Units affected', badUnits, 'not delivered, out of stock or to reorder', badUnits > 0) +
+    kpi('People affected', badRows, 'orders with at least one line marked', badRows > 0) +
+    kpi('Money affected', eur(badMoney), 'at the price those lines were charged', badMoney > 0);
+}
+
+/* ---------- generic view: search, filter chips, sort select, expandable cards ---------- */
+const REDRAW = [];
+// The emails of the cards the user has expanded, so a repaint can put them back exactly as they
+// were. Shared by every view, which is what keeps a person open in Orders while another tab redraws.
+const OPEN = new Set();
+function view(id, getRows, cfg) {
+  const st = {q: '', f: cfg.filters[0].k, sort: cfg.sorts[0].k};
+  const chips = $('f-' + id), input = $('q-' + id), sel = $('s-' + id);
+  const list = $('l-' + id), count = $('c-' + id);
+
+  chips.innerHTML = cfg.filters.map(f => `<button data-k="${f.k}"${f.k === st.f ? ' class="on"' : ''}>${f.l}</button>`).join('');
+  sel.innerHTML = cfg.sorts.map(s => `<option value="${s.k}">Sort: ${s.l}</option>`).join('');
+  chips.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    st.f = b.dataset.k; [...chips.children].forEach(c => c.classList.toggle('on', c === b)); draw(); };
+  input.oninput = () => { st.q = input.value.trim().toLowerCase(); draw(); };
+  sel.onchange = () => { st.sort = sel.value; draw(); };
+
+  function draw() {
+    const rows = getRows();
+    const chip = cfg.filters.find(x => x.k === st.f) || cfg.filters[0];
+    let r = rows.filter(chip.fn);
+    if (st.q) st.q.split(/\s+/).forEach(w => { r = r.filter(x => x.hay.includes(w)); });
+    const s = cfg.sorts.find(x => x.k === st.sort);
+    r = r.slice().sort((a, b) => { const x = s.v(a), y = s.v(b);
+      return typeof x === 'number' ? y - x : String(x).localeCompare(String(y), 'fr'); });
+    count.textContent = r.length + ' of ' + rows.length + (cfg.sum ? ' · ' + cfg.sum(r) : '');
+    list.innerHTML = r.length ? r.map((x, i) => cfg.card(x, i)).join('')
+                             : '<p class="empty">Nothing matches this search.</p>';
+
+    // WHICH CARDS ARE OPEN SURVIVES A REPAINT (Óscar, 04 08 2026). Every repaint rebuilds the whole
+    // list from innerHTML, so anything expanded used to snap shut: pressing Collected closed the
+    // card under your finger, and so did the ten-second poll while you were reading one. The open
+    // set is keyed by email, which is the identity of an order everywhere in this project.
+    if (cfg.expand) list.querySelectorAll('.oc').forEach(c => {
+      if (!OPEN.has(c.dataset.email)) return;
+      const body = c.querySelector('.oc-b');
+      body.innerHTML = cfg.expand(r[+c.dataset.i]);
+      body.hidden = false;
+      c.classList.add('open');
+    });
+    if (cfg.expand) list.onclick = e => {
+      const cp = e.target.closest('.copy');
+      if (cp) { copyToClipboard(cp.dataset.copy, cp); return; }
+      const m = e.target.closest('.mark');
+      if (m) { toggleMark(m.dataset.act, m.dataset.email, m); return; }
+
+      // THE CHEVRON IS THE ONLY THING THAT OPENS OR CLOSES A CARD, on every device (Óscar,
+      // 04 08 2026). Clicking the card itself used to toggle it on desktop, which meant selecting
+      // an email or a phone number to copy it collapsed the card mid-selection. One explicit
+      // control, no surprises.
+      if (!e.target.closest('.expand')) return;
+      const c = e.target.closest('.oc'); if (!c) return;
+
+      const body = c.querySelector('.oc-b');
+      if (c.classList.contains('open')) {
+        c.classList.remove('open'); body.hidden = true; OPEN.delete(c.dataset.email); return;
+      }
+      body.innerHTML = cfg.expand(r[+c.dataset.i]);
+      body.hidden = false; c.classList.add('open'); OPEN.add(c.dataset.email);
+    };
+  }
+  REDRAW.push(draw);
+}
+
+/* ---------- the order card ---------- */
+// The copy button sits INLINE, in the normal flow next to the value, never floating over it: it
+// must not cover or block anything (Óscar, 04 08 2026). An empty field gets no button, since there
+// would be nothing to copy.
+const COPY_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" '
+  + 'stroke-width="2.4" stroke-linecap="square"><rect x="9" y="9" width="11" height="11"/>'
+  + '<path d="M5 15V5h10"/></svg>';
+
+function copyField(label, value, cls) {
+  const v = value == null || value === '' ? '' : String(value);
+  return `<div class="${cls || ''}"><span>${label}</span><div class="cprow">`
+    + `<b class="mono copyable">${esc(v || '—')}</b>`
+    + (v ? `<button class="copy" data-copy="${esc(v)}" aria-label="Copy ${label}" title="Copy">${COPY_ICON}</button>` : '')
+    + '</div></div>';
+}
+
+function detail(o) {
+  const arts = (o.articles || []).slice().sort((a, b) => b.subtotal - a.subtotal);
+  // No observation here: the collapsed card already shows it, and repeating it on expand printed
+  // the same text twice on the screen at once (Óscar, 04 08 2026).
+  return `
+  <div class="det">
+    ${copyField('Email', o.email, 'wide')}
+    ${copyField('Phone', o.phone)}
+    ${copyField('Room', o.room)}
+    <div><span>Payment method</span><b>${esc(o.channel || '—')}</b></div>
+    <div><span>Collected</span><b class="mono">${stamp(o.collected_at)}</b></div>
+    <div><span>Cash in the safe</span><b class="mono">${o.payment_method === 'cash' ? stamp(o.cash_in_safe_at) : 'n/a'}</b></div>
+    <div><span>Subtotal</span><b>${eur(o.subtotal)}</b></div>
+    <div><span>Delivery fee</span><b>${eur(o.fee)}</b></div>
+    <div><span>Total charged</span><b>${eur(o.total)}</b></div>
+  </div>
+  ${o.extra.length ? `<div class="det"><div style="grid-column:1/-1"><span>Other database fields</span></div>` +
+    o.extra.map(k => `<div><span>${esc(k)}</span><b class="mono">${esc(o[k] === null ? '—' : o[k])}</b></div>`).join('') +
+    '</div>' : ''}
+  ${arts.length ? `<div class="items"><table>
+    <thead><tr><th>Product</th><th class="num">Units</th><th class="num">Unit price</th>
+      <th class="num">Subtotal</th></tr></thead><tbody>` +
+    arts.map(a => `<tr${o.issues.has(a.id) ? ' class="bad"' : ''}><td><input type="checkbox" class="mark"
+        data-act="issue" data-email="${esc(o.email)}" data-pid="${esc(a.id)}"${o.issues.has(a.id) ? ' checked' : ''}
+        title="Problem with this product" aria-label="Problem with ${esc(a.id)}">${
+      a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.id)}</a>` : esc(a.id)}</td>
+      <td class="num">${a.quantity}</td><td class="num">${eur(a.price_charged)}</td>
+      <td class="num">${eur(a.subtotal)}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><td>Total</td><td class="num">${o.units}</td><td></td>
+      <td class="num">${eur(o.total)}</td></tr></tfoot></table></div>`
+    : '<p class="empty">Empty cart, nothing ordered.</p>'}`;
+}
+
+const card = (o, i, sub) => `<article class="oc${o.alert ? ' alert' : ''}${o.collected ? ' done' : ''}" data-i="${i}" data-email="${esc(o.email)}">
+  <div class="oc-h">
+    <div class="oc-id"><h3>${esc(o.name || o.email)}</h3><p class="oc-sub">${sub(o)}</p></div>
+    <div class="oc-right">
+      <div class="oc-amt">${eur(o.total)}</div>
+      <button class="expand" aria-label="Show the order" title="Show the order"></button>
+    </div>
+  </div>
+  <div class="tags">
+    ${o.issue_n ? `<span class="chip no">${o.issue_n} product${o.issue_n > 1 ? 's' : ''} with a problem</span>` : ''}
+    ${yes(o.order_confirmed, 'Confirmed', 'Not confirmed')}
+    ${yes(o.paid, 'Paid', 'Unpaid')}
+    ${o.channel ? `<span class="chip wa">${esc(o.channel)}</span>` : ''}
+    ${!o.units ? '<span class="chip nt">Empty cart</span>' : ''}
+    ${o.collected ? `<span class="chip ok">Collected ${stamp(o.collected_at)}</span>` : ''}
+    ${o.in_safe ? `<span class="chip ok">Cash in the safe ${stamp(o.cash_in_safe_at)}</span>` : ''}
+    ${o.cash_pending ? '<span class="chip wa">Cash not handed over yet</span>' : ''}
+  </div>
+  ${o.observations ? `<div class="obs">${esc(o.observations)}</div>` : ''}
+  <div class="oc-foot">
+    <span class="trow">
+      ${o.payment_method === 'cash' ? `<button class="mark${o.in_safe ? ' on' : ''}" data-act="cash" data-email="${esc(o.email)}">${
+        o.in_safe ? 'Cash in the safe ✓' : 'Cash received'}</button>` : ''}
+      <button class="mark${o.collected ? ' on' : ''}" data-act="pickup" data-email="${esc(o.email)}">${
+        o.collected ? 'Collected ✓' : 'Mark as collected'}</button>
+    </span>
+  </div>
+  <div class="oc-b" hidden></div></article>`;
+
+const ORDER_SORTS = [
+  {k: 'name', l: 'name (A to Z)', v: o => (o.name || o.email).toLocaleLowerCase()},
+  {k: 'total', l: 'amount', v: o => +o.total},
+  {k: 'units', l: 'units', v: o => +o.units},
+  {k: 'room', l: 'room', v: o => o.room || 'zzz'},
+  {k: 'collected', l: 'pickup time', v: o => o.collected_at || ''},
+  {k: 'updated', l: 'last change', v: o => o.updated_at || ''}
+];
+const ORDER_SUM = r => eur(sum(r, 'total'));
+
+/* ================================== marking ================================== */
+// Both buttons write through a security definer function that re-checks is_admin() in the database.
+// The UI is not trusted to know who may write; it only reports what the call answered, and it
+// stores whatever timestamp came back rather than one it made up locally.
+const ACTS = {
+  pickup: {rpc: 'set_collected',    arg: 'p_collected', field: 'collected_at', is: o => o.collected},
+  cash:   {rpc: 'set_cash_in_safe', arg: 'p_in_safe',   field: 'cash_in_safe_at', is: o => o.in_safe},
+  // The third mark is per LINE, so it is the only one whose element carries a product id. Same
+  // table, same handler: the checkbox is a .mark like the two buttons, so the click delegation
+  // routes it with no branch of its own.
+  issue:  {rpc: 'set_item_issue',   arg: 'p_flag',      field: 'issue_ids', is: (o, pid) => o.issues.has(pid)}
+};
+
+let busy = false;
+async function toggleMark(act, email, btn) {
+  const a = ACTS[act];
+  if (busy || !email || !a) return;
+  const o = O.find(x => x.email === email);
+  if (!o) return;
+  const pid = btn.dataset.pid || null;          // only the per line mark carries one
+  busy = true; btn.disabled = true;
+  const args = { p_email: email, [a.arg]: !a.is(o, pid) };
+  if (pid) args.p_product_id = pid;
+  if (CYCLE !== null) args.p_cycle = CYCLE;     // a closed cycle: the email alone is no key there
+  const { data, error } = await sb.rpc(a.rpc, args);
+  busy = false; btn.disabled = false;
+  if (!error) o[a.field] = data;
+  // Repainted even when the call FAILED, which the two buttons never needed: a checkbox has
+  // already flipped itself under the finger by the time the answer comes, so leaving the screen
+  // alone would show a mark the database refused. The state is rebuilt from the data, as
+  // everywhere else, and a rejected tick therefore snaps back.
+  decorate(); B = buildBreakdown(O, P); paintTop(); REDRAW.forEach(f => f());
+  toast(error ? error.message : null);
+}
+
+/* ============================== live refreshing ============================== */
+// Ten-second polling instead of a Realtime subscription: fewer moving parts on the one day this has
+// to work. The repaint only happens when the data actually changed, so an order card someone has
+// open does not close under them every ten seconds.
+let timer = null;
+// TWO CHANNELS THAT NEVER SAY THE SAME THING (Óscar's instruction, 04 08 2026, after the first
+// version wrote every failure into both and he pointed out the redundancy):
+//   setLive() is the connection state, and only that: polling normally, or unreachable.
+//   toast()   is an action that did not save, and only that.
+// While all is well the status bar says NOTHING (Óscar, 20 09 2026: the line announcing the
+// refresh was noise). The page still polls every ten seconds. The constant is one of the five
+// anchors of the offline report, which writes its snapshot date into it.
+const IDLE = '';
+function setLive(text, bad) {
+  const el = $('live');
+  el.textContent = text || IDLE;
+  el.className = bad ? 'bad' : '';
+}
+
+// navigator.clipboard needs a secure context, which https and localhost both are, but the old
+// execCommand path is kept as a fallback so a copy button can never just do nothing. The button
+// itself reports the result, green or red, instead of a toast: it is a small action and the answer
+// belongs where the finger already is.
+async function copyToClipboard(text, btn) {
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    ok = true;
+  } catch (e) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e2) { ok = false; }
+  }
+  btn.classList.add(ok ? 'ok' : 'bad');
+  setTimeout(() => btn.classList.remove('ok', 'bad'), 1100);
+}
+
+let toastTimer = null;
+function toast(text) {
+  const t = $('toast');
+  clearTimeout(toastTimer);
+  if (!text) { t.hidden = true; return; }
+  t.innerHTML = '<b>Not saved</b>' + esc(text);
+  t.hidden = false;
+  toastTimer = setTimeout(() => { t.hidden = true; }, 12000);
+}
+
+async function refresh(force) {
+  try {
+    const d = await fetchAll();
+    if (!d) return;
+    paintCycles();
+    const json = JSON.stringify(d.orders);
+    if (!force && json === lastJson) return;
+    lastJson = json;
+    O = d.orders; P = d.products; B = buildBreakdown(O, P);
+    decorate(); paintTop(); REDRAW.forEach(f => f());
+    setLive();
+  } catch (e) {
+    setLive('Cannot reach the database, retrying: ' + (e.message || e), true);
+  }
+}
+
+async function start() {
+  const d = await fetchAll();
+  O = d.orders; P = d.products; B = buildBreakdown(O, P);
+  lastJson = JSON.stringify(O);
+  decorate();
+  paintCycles();
+  setLive();
+  $('cycles').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    CYCLE = b.dataset.c || null;
+    paintCycles();                              // the tab answers at once, the data follows
+    refresh(true);
+  };
+
+  const cats = [...new Set(B.map(b => b.cat).filter(Boolean))].sort();
+
+  // One tab for both, since 04 08 2026. The filters of the two old tabs are concatenated with the
+  // duplicates removed, the working ones first: on the day of the distribution what you reach for
+  // is "not collected yet" and "cash, not in the safe yet".
+  view('orders', () => O, {
+    sorts: ORDER_SORTS, sum: ORDER_SUM, expand: detail,
+    filters: [
+      {k: 'all', l: 'All', fn: () => true},
+      {k: 'ncoll', l: 'Not collected yet', fn: o => !o.collected},
+      {k: 'coll', l: 'Collected', fn: o => o.collected},
+      {k: 'issue', l: 'With problems', fn: o => o.issue_n > 0},
+      {k: 'cashpend', l: 'Cash, not in the safe yet', fn: o => o.cash_pending},
+      {k: 'cashsafe', l: 'Cash in the safe', fn: o => o.in_safe},
+      {k: 'alert', l: 'Unpaid or unconfirmed', fn: o => o.alert},
+      {k: 'chase', l: 'Confirmed but unpaid', fn: o => o.order_confirmed && !o.paid},
+      {k: 'conf', l: 'Confirmed', fn: o => o.order_confirmed},
+      {k: 'nconf', l: 'Not confirmed', fn: o => !o.order_confirmed},
+      {k: 'paid', l: 'Paid', fn: o => o.paid},
+      {k: 'unpaid', l: 'Unpaid', fn: o => !o.paid},
+      {k: 'cash', l: 'Cash on arrival', fn: o => o.payment_method === 'cash'},
+      {k: 'transfer', l: 'By transfer', fn: o => o.payment_method === 'transfer'},
+      {k: 'nomethod', l: 'Paid, method not set', fn: o => o.paid && !o.payment_method},
+      // These two read the free text of Observations, not a column: they are contexts of a
+      // payment, not ways of paying.
+      {k: 'third', l: 'Paid by a third party', fn: o => /paid by|another account/i.test(o.observations || '')},
+      {k: 'proof', l: 'Proof, not in the bank', fn: o => /whatsapp|not (visible|seen) in the bank/i.test(o.observations || '')},
+      {k: 'obs', l: 'With observations', fn: o => !!o.observations},
+      {k: 'empty', l: 'Empty cart', fn: o => !o.units}
+    ],
+    // The sub-line carries both halves of the merge: who and where from People, how they pay from
+    // Payments, so neither tab's glanceable information was lost by joining them.
+    card: (o, i) => card(o, i, x => [x.room || 'no room', x.units + ' units',
+      x.channel || 'payment method not set'].join(' · '))
+  });
+
+  view('products', () => B, {
+    sorts: [
+      {k: 'units', l: 'units', v: b => b.units},
+      {k: 'conf', l: 'confirmed units', v: b => b.units_confirmed},
+      {k: 'people', l: 'people', v: b => b.people},
+      {k: 'charged', l: 'charged', v: b => b.subtotal_eur},
+      {k: 'cost', l: 'IKEA cost', v: b => b.cost_ikea_eur},
+      {k: 'margin', l: 'margin', v: b => b.subtotal_eur - b.cost_ikea_eur},
+      {k: 'id', l: 'name', v: b => b.product_id}
+    ],
+    filters: [{k: 'all', l: 'All', fn: () => true},
+              {k: 'issue', l: 'With problems', fn: b => b.issue_units > 0}]
+      .concat(cats.map(c => ({k: c, l: c, fn: b => b.cat === c}))),
+    sum: r => r.reduce((s, b) => s + b.units, 0) + ' units · '
+      + eur(r.reduce((s, b) => s + b.subtotal_eur, 0)) + ' charged · '
+      + eur(r.reduce((s, b) => s + b.cost_ikea_eur, 0)) + ' at IKEA · '
+      + eur(r.reduce((s, b) => s + b.subtotal_eur - b.cost_ikea_eur, 0)) + ' margin',
+    card: b => `<article class="pc">
+      <div class="pc-h">${b.ikea_url ? `<a href="${esc(b.ikea_url)}" target="_blank" rel="noopener">${esc(b.product_id)}</a>`
+        : `<b>${esc(b.product_id)}</b>`}<div class="pc-u">${b.units}</div></div>
+      <p class="pc-cat">${esc(b.cat || '—')} &middot; units ordered</p>
+      ${b.issue_units ? `<div class="tags"><span class="chip no">${b.issue_units} unit${b.issue_units > 1 ? 's' : ''} with a problem</span>
+        <span class="chip no">${b.issue_people} ${b.issue_people > 1 ? 'people' : 'person'}</span></div>` : ''}
+      <div class="pc-g">
+        <div><span>Confirmed</span><b>${b.units_confirmed}</b></div>
+        <div><span>People</span><b>${b.people}</b></div>
+        <div><span>Unit price</span><b>${eur(b.charged_price)}</b></div>
+        <div><span>Charged</span><b>${eur(b.subtotal_eur)}</b></div>
+        <div><span>IKEA cost</span><b>${eur(b.cost_ikea_eur)}</b></div>
+        <div><span>Margin</span><b>${eur(b.subtotal_eur - b.cost_ikea_eur)}</b></div>
+      </div>
+      <div class="pc-s"><span>Vélizy <b>${esc(b.velizy_availability || '—')}</b></span>
+        <span>Thiais <b>${esc(b.thiais_availability || '—')}</b></span>
+        <span>Evry <b>${esc(b.evry_availability || '—')}</b></span></div></article>`
+  });
+
+  paintTop();
+  REDRAW.forEach(f => f());
+  if (timer) clearInterval(timer);
+  timer = setInterval(() => { if (!document.hidden) refresh(); }, 10000);
+}
+
+/* ================================ tabs and boot ================================ */
+$('tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.t));
+  history.replaceState(null, '', '#' + b.dataset.t);
+  window.scrollTo(0, 0);
+};
+$('signout').onclick = signOut;
+
+(async () => {
+  if (!sb) return gmsg('Could not load the database client. Check the connection.', 'bad');
+  const { data } = await sb.auth.getSession();
+  if (data && data.session) { otpEmail = data.session.user.email; await afterSignIn(); }
+})();
+</script></body></html>
