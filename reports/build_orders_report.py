@@ -43,7 +43,7 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 SUPABASE = "supabase@2.109.1"
 
 # THE SOURCE OF THE WHOLE INTERFACE. Not a template of our own: the very file published at
-# https://bdi-ikea.netlify.app/admin.html, read from disk at build time.
+# https://bdi-ikea-shop.netlify.app/admin.html, read from disk at build time.
 ADMIN_PAGE = PROJECT_DIR / "deploy" / "admin.html"
 
 # Second destination, at the project folder root, so the report is reachable from the vault and
@@ -93,7 +93,7 @@ STUB = """<script id="report-data">
    PRIVATE FILE. It embeds emails, phones, room numbers and observations. */
 const REPORT_DATA = __DATA__;
 const READONLY = 'This is an offline snapshot. To mark a pickup or the cash, open the live admin '
-  + 'page at https://bdi-ikea.netlify.app/admin.html';
+  + 'page at https://bdi-ikea-shop.netlify.app/admin.html';
 const refuse = async () => ({ data: null, error: { message: READONLY } });
 window.supabase = {
   createClient: () => ({

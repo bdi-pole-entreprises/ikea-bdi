@@ -83,6 +83,8 @@ def compare_products(rows, catalog):
 
 def netlify_line(line):
     """The lines Netlify writes by itself in a published page."""
+    if ".netlify.app" in line:  # the address of the site is ours, and an old one must show
+        return False
     return "netlify" in line.lower() or "/admin" in line or "admin.html" in line or not line.strip()
 
 
@@ -197,6 +199,7 @@ def demo():
     assert [l for l, _ in compare_products([{**row, "id": "b"}], cat)] == ["FAIL", "FAIL"]
     assert stale_lines("a\nb", "a\n<!-- Netlify -->\nb") == []
     assert stale_lines("a\nb", "a\nc") == ["-b", "+c"]
+    assert len(stale_lines("https://new.netlify.app/admin.html", "https://old.netlify.app/admin.html")) == 2
     print("demo ok")
 
 

@@ -191,7 +191,8 @@ Run `python check_catalog.py` and `status.py`. The block ACCESS must be all OK b
 ### Stage 6. Netlify
 
 Create the account with the same mailbox. Drag `deploy/` onto the page. Change the name of the project BEFORE sharing the link.
-TURN OFF THE BADGE: a new free project shows "Powered by Netlify" over the basket of the page. `Project configuration`, `General`, `Powered by Netlify badge`. Then reload the page and see that it is gone.
+MAKE IT PUBLIC: a new project is PRIVATE, and only the team sees it. `Manage`, `General`, `Project visibility`, `Edit visibility`, `Customize this project's visibility`, `Public`, `Save`. The check: `status.py` reads the live page without any session, so its last block says OK.
+THE BADGE STAYS: since December 2026 only the paid plans can hide "Powered by Netlify". It takes the last 50 px of the bottom right corner, so `index.html` keeps the basket (`.mini`) and the foot of the cart (`.cart__foot`) 62 px above the edge. Do not hide it with code. After a change of the page, look at that corner with the basket open and closed.
 By command: `npx netlify-cli sites:create --name <name> --disable-linking`, and then "Publishing" of `website.md`.
 Put the new address in the `Site` link of `admin.html` and in the messages of `reports/build_orders_report.py`, and publish again: `website.md`, "Publishing".
 

@@ -42,7 +42,8 @@
   .topbar__right .admin{padding:7px 11px;font-size:12px;line-height:normal;font-weight:800;letter-spacing:.08em;color:#fff;border:1px solid rgba(255,255,255,.55);text-decoration:none;}
   .topbar__right .admin:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow);}
   /* MINI PANIER (coin bas droite, toujours visible) */
-  .mini{position:fixed;right:16px;bottom:16px;z-index:45;width:min(290px,calc(100vw - 32px));background:var(--white);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;text-align:left;transition:border-color .12s ease, box-shadow .12s ease;}
+  /* 62px: the free plan of Netlify puts its badge in the last 50px of this corner */
+  .mini{position:fixed;right:16px;bottom:62px;z-index:45;width:min(290px,calc(100vw - 32px));background:var(--white);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;text-align:left;transition:border-color .12s ease, box-shadow .12s ease;}
   .mini:hover{border-color:var(--blue);box-shadow:0 4px 0 var(--blue);}
   .mini__head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blue);color:#fff;padding:10px 13px;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;}
   .mini__count{min-width:22px;height:22px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:800;}
@@ -205,7 +206,7 @@
   .qty span{min-width:40px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;}
   .cart__empty{padding:48px var(--pad);text-align:center;color:var(--t3);}
   .cart__empty svg{width:64px;height:64px;margin:0 auto 16px;color:var(--line);}
-  .cart__foot{border-top:2px solid var(--ink);padding:18px var(--pad) var(--pad);}
+  .cart__foot{border-top:2px solid var(--ink);padding:18px var(--pad) 62px;}
   .cart__total{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;}
   .cart__total span:first-child{font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px;}
   .cart__total span:last-child{font-family:var(--mono);font-weight:800;font-size:31px;}
@@ -343,8 +344,8 @@
     .how__step p{font-size:12px;}
     .how__n{width:28px;height:28px;font-size:14px;margin-bottom:8px;}
     /* Mini panier: barra compacta (total en la cabecera; fuera el desglose y el estado neutro) */
-    body{padding-bottom:118px;}
-    .mini{left:12px;right:12px;bottom:12px;width:auto;}
+    body{padding-bottom:168px;}
+    .mini{left:12px;right:12px;bottom:62px;width:auto;}
     .mini__items,.mini__total{display:none;}
     .mini__sum{display:inline;}
     .mini__status{display:none;}

@@ -327,7 +327,8 @@ Run `status.py` first. It separates the page, the database and the published cop
 | "Access token not provided" | The login expired: `install.md`, "Connect the accounts" |
 | "Cannot prompt for input" or "Cannot use automatic login flow" | The login ran inside the assistant. Open a real window: the same section |
 | A command stays at "Initialising login role..." | Two were running at once. Stop them and run one |
-| Something covers the basket, "Powered by Netlify" | The badge of Netlify: `install.md`, "Netlify" |
+| Something covers the basket, "Powered by Netlify" | The badge of Netlify, which the free plan cannot hide: `install.md`, "Stage 6. Netlify" |
+| The page asks for a Netlify login | The project is private: `install.md`, "Stage 6. Netlify" |
 | Broken accents after a CLI run | The SQL was in the command and not in a UTF-8 file |
 | The report stops and names an anchor | `admin.html` changed one of its five strings: `reports/ORDERS REPORT GENERATOR.md` |
 | `ikea_check.py` has no stock for anything | IKEA changed its public client id. The script says where to find it |
