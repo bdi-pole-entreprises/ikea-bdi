@@ -119,7 +119,12 @@ It is shown once. The person keeps it in the BDI's password manager and pastes i
 
 ### Stage 2. The Supabase project
 
-Create the account at https://supabase.com with that mailbox, then `New project`, in a region of western Europe.
+Create the account at https://supabase.com with that mailbox and a password, not with "Continue with GitHub", which would open the account of whoever is signed in there.
+If the browser already has a personal session of Supabase, sign out first: the sign-up page opens the dashboard of that session.
+Then an organization on the free plan, and `New project`, in a region of western Europe. Paris is `eu-west-3`.
+IN "DATA ACCESS", TICK "Enable Data API" AND "Grant API access to new tables automatically". The second one can come unticked. The migrations give no read permission of their own on `orders` and `settings`, so without it the page cannot read them.
+The orange notice about RLS is expected: the migrations turn RLS on in the seven tables.
+The check, after stage 3: `status.py`, block ACCESS, all OK.
 Keep the database password in the password manager.
 `<ref>` is the code in the address of the dashboard.
 
