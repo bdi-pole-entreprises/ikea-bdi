@@ -1,9 +1,9 @@
 # Installing, opening, running and closing a cycle
 
-The life of a cycle: the accounts and the computer, closing the old cycle, opening the new one, its deadline and its admins.
+The life of a cycle: the accounts and the computer, closing the old cycle, opening the new one, its WhatsApp group and its messages, its deadline and its admins.
 On new accounts, start at "Installing from zero" and go on to "Closing and opening", Part 2. On accounts that work, start at "Closing and opening".
 
-In this file: "Installing from zero", "Closing and opening", "The deadline and the admins".
+In this file: "Installing from zero", "Closing and opening", "The WhatsApp group and the messages", "The deadline and the admins".
 
 ## When to call another mode
 
@@ -205,7 +205,7 @@ ON A NEW PROJECT, IN ITS FIRST CYCLE, there is nothing to close: start at "Part 
 | `hero_eyebrow`, three times | `Nouveaux internationaux 2026–27`, and its English |
 | `PAY_REF_PREFIX` | `IKEA 202627`. A NEW ONE EACH CYCLE, such as `IKEA 202627S8`: it tells the transfers apart |
 | `PAY_IBAN`, `PAY_BENEFICIARY` | NOTHING TO CHANGE: the account of the BDI is the same every year. If someone asks you to change it, the Treasurer confirms it first, in person |
-| `https://chat.whatsapp.com/PUT_THE_NEW_GROUP_HERE` | The invitation to the new group. Gate 4 fails while the placeholder is there |
+| `https://chat.whatsapp.com/PUT_THE_NEW_GROUP_HERE` | The invitation to the new group, which the team creates: "The WhatsApp group and the messages". Gate 4 fails while the placeholder is there |
 | `MAX_PER_PERSON`, `DELIVERY_FEE_RATE` | The same as in `settings` |
 
    In `deploy/catalog.json`: a new `version`, such as `feb-2027-v1`.
@@ -235,7 +235,7 @@ One failed line stops the opening. Correct it and repeat the whole list, not onl
 
 1. Write the real closing date: "The closing date". THIS OPENS THE SITE.
 2. GATE 6. `status.py` says `OPEN` and the right Paris date. The page on a phone shows the same countdown.
-3. Only now, the announcement.
+3. Only now, the announcement, with the messages of "The WhatsApp group and the messages".
 4. Look at the first real order when it arrives, in the admin page: the profile is complete and the total is right.
 
 ### If something goes wrong
@@ -245,6 +245,36 @@ One failed line stops the opening. Correct it and repeat the whole list, not onl
 - Orders of the old cycle are missing: they are in `orders_archive`. Moving them back is a job to plan with the person, not a quick fix.
 
 Tested on 22 December 2026 on a new Supabase project with invented people, from the first migration to gate 4: the checks, the dry run and the reset, and every archived order came out identical. On the real project, the dry run and the move of the orders of September 2026.
+
+
+## The WhatsApp group and the messages
+
+Each cycle has its own group, so that nobody reads the dates of the previous one. A PERSON OF THE TEAM CREATES IT. You do the rest: the link on the page, and the messages for the VP Comm.
+The group comes before "Part 2. Prepare", and the messages before the announcement.
+
+### The group and its link
+
+1. Ask the person to create the group, with the cycle in its name, and to give you its invitation link: `Invite via link` in the information of the group.
+   The page is public, so anybody can read that link. Ask them to turn on the approval of new members, in the permissions of the group.
+2. Cut whatever comes after a `?` in the link. It must have the form `https://chat.whatsapp.com/<code>`.
+3. Put it in `deploy/index.html`, in the place of the old one or of `PUT_THE_NEW_GROUP_HERE`. It is there ONCE, and it serves both languages.
+4. Publish: `website.md`, "Publishing".
+5. PROVE IT on the live page, in French and in English: the button opens WhatsApp with the NAME of the new group. The name is the proof, because an old link opens too. Do not join.
+6. Ask the person to revoke the link of the group of the last cycle, with `Reset link`: the old one can still be read in the history of the repository.
+
+NOT TESTED with a real group.
+
+### The messages for the VP Comm
+
+The models are in `messages.md`, beside `SKILL.md`: the first email, the reminder, the last call, the unfinished baskets, the email to the DPIET, the short reminder and the FAQ of the group.
+
+1. READ THE FACTS, and do not remember them: the closing date and the cap from `settings`, the address of the live page, the link of the group from `deploy/index.html`. The day of the distribution, the room, the truck, and the name and phone of the VP Rel'Ent come from the person. Ask for all that is missing in one question.
+2. Write the messages with those facts. Check each weekday with a real calendar. Keep what the models say about the payment in euros, the proof in private, the fees of the bank and the pickup on campus: each line answers a mistake of an earlier cycle.
+3. Save them in a file OUTSIDE `<CODE>`, because they carry a name and a phone and the repository is public.
+4. PROVE IT: no square bracket is left except the marker `[IKEA]`, no date is of another cycle, and the closing date is the same in every message and in `status.py`. Open the two links from the text of the first email.
+5. Give them to the person with a line for each one: the day it goes out and who sends it. The emails go in blind copy. YOU SEND NOTHING.
+
+If the closing date moves, write the messages again and tell the person which ones have already gone out with the old date.
 
 
 ## The deadline and the admins

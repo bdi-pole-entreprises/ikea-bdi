@@ -40,7 +40,7 @@ Six general modes, in `modes/`. Each one holds everything about areas that go to
 | Mode | It covers | It starts with phrases like |
 |---|---|---|
 | `modes/planning.md` | Decisions: the calendar, store, storage, truck, fee, rules, the pickup day and its groups, and what to do when a plan breaks. Facts, options, one recommendation | "hazme el calendario", "¿qué día repartimos?", "is a truck worth it this time?", "¿subimos la fee?", "the truck is late, what do we do?" |
-| `modes/cycle.md` | New accounts and computers, handing over, closing a cycle and opening the next one by gates, the rehearsal, the deadline, the admins, following the open weeks | "set this up from scratch", "conecta mi ordenador", "cierra el ciclo", "prepare the February cycle", "cierra los pedidos el domingo a las 20:00", "añade a Ana como admin" |
+| `modes/cycle.md` | New accounts and computers, handing over, closing a cycle and opening the next one by gates, the rehearsal, the WhatsApp group and its link on the page, the messages for the VP Comm, the deadline, the admins, following the open weeks | "set this up from scratch", "conecta mi ordenador", "cierra el ciclo", "prepare the February cycle", "cierra los pedidos el domingo a las 20:00", "añade a Ana como admin", "this is the new WhatsApp group", "adapta los mensajes a este ciclo" |
 | `modes/catalogue.md` | What is sold and all its facts. ABOVE ALL BEFORE THE ANNOUNCEMENT, to fix the whole catalogue: check it against ikea.fr, add, remove, swap, prices, photos, stock, kits | "let's fix the catalogue", "actualiza el catálogo", "add this lamp", "quita la sartén", "is everything still on sale?", "IKEA has raised a price" |
 | `modes/ikea.md` | Buying: the final list, the cart and its double check, the invoice, the truck, the claim | "llena el carrito", "does the cart match?", "faltan cosas en la entrega" |
 | `modes/students.md` | Payments, who is missing, proofs, corrections, refunds, late orders, the pickup day, the admin page, the offline report, the final accounts | "han llegado estas transferencias", "who has not paid?", "how much do we owe Paul?", "hazme los grupos", "who has not collected?", "cierra las cuentas" |
@@ -87,6 +87,8 @@ NOTHING IS TRUE HERE UNTIL YOU HAVE SEEN IT. This rule has no exception for smal
 | Moved the deadline | `status.py` and the countdown of the page |
 | Changed an access rule | `status.py`, block ACCESS, and the test as a student of `website.md`, "How the site is built" |
 | Closed or opened a cycle | Every gate of its mode |
+| Changed the WhatsApp link | The button of the live page opens the group with the new name |
+| Adapted the messages | No square bracket left, and the closing date of `status.py` in all of them |
 | Filled the cart | `CHECK` says EVERYTHING AGREES, after a reload |
 | Changed the page or a script | Do in a browser what the student does; run the script and its self-check |
 | Helped to decide | Every figure says where it comes from, and the decision is written where it acts |
@@ -128,6 +130,7 @@ In the same change that alters one of these, correct the file that describes it:
 - a constant of `index.html` or `admin.html`: `website.md`, and `cycle.md` if it changes with the year. The shape of `catalog.json`: `catalogue.md`;
 - a command, a screen or a limit of Supabase or Netlify: `website.md` and `cycle.md`;
 - a rule of the operation, such as the fee, the refunds or the payment proof: the mode of that task;
+- a text that the BDI sends each cycle: `messages.md`, always with its blanks;
 - a decision of the design, or its reason: `<CODE>/CLAUDE.md`;
 - a failure that took time to understand: a row in `website.md`, "When something fails".
 
