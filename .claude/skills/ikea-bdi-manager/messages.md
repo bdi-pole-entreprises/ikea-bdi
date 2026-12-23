@@ -5,6 +5,8 @@ What is in capitals between square brackets changes each cycle. Never write a re
 
 ## The first email
 
+**Bcc:** [EMAIL ADDRESSES OF THE NEW STUDENTS]
+
 **Subject:** Furnish your room before you arrive: the BDI IKEA order
 
 > Dear future CentraleSupélec students,
@@ -30,6 +32,8 @@ What is in capitals between square brackets changes each cycle. Never write a re
 
 ## The reminder
 
+**Bcc:** [EMAIL ADDRESSES OF THE NEW STUDENTS]
+
 **Subject:** A quick reminder: your IKEA order for arrival
 
 > Dear future CentraleSupélec students,
@@ -49,6 +53,8 @@ What is in capitals between square brackets changes each cycle. Never write a re
 
 ## The last call
 
+**Bcc:** [EMAIL ADDRESSES OF THE NEW STUDENTS]
+
 **Subject:** Last call: IKEA orders close today at 20:00
 
 > Dear future CentraleSupélec students,
@@ -64,6 +70,8 @@ What is in capitals between square brackets changes each cycle. Never write a re
 
 ## The unfinished baskets
 
+**Bcc:** [EMAIL ADDRESSES OF THE STUDENTS WITH AN UNFINISHED BASKET]
+
 **Subject:** Your IKEA order is not finished
 
 > Hello,
@@ -78,6 +86,8 @@ What is in capitals between square brackets changes each cycle. Never write a re
 ## The email to the DPIET
 
 It is in French, because the DPIET works in French.
+
+**To:** support.dpiet@listes.centralesupelec.fr
 
 **Subject:** Demande de salle : livraison IKEA des étudiants internationaux (BDI), du [DÉBUT] au [FIN]
 
