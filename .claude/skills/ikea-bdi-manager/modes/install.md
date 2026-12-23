@@ -155,6 +155,8 @@ select * from public.admins;
 
 ### Stage 4. The sign-in codes
 
+ONLY SUPABASE IS NEEDED: it creates each code, sends it through the mailbox of stage 1 and checks it. No other service takes part.
+
 In `Authentication`, IN THIS ORDER, because the templates and the limit of emails stay locked until the SMTP is saved:
 
 1. `Emails`, `SMTP Settings`: on. Sender and user: the BDI mailbox. For Gmail, host `smtp.gmail.com`, port 465. The person pastes the app password. A yellow notice says that Gmail is for personal mail: it is expected, and the September 2026 cycle ran that way.

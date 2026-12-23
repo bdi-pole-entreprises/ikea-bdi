@@ -106,7 +106,7 @@ Everything OUTSIDE `deploy/` is working material that must never be published:
   leftovers (an old, unrelated `catalog.json`, `tools/`, the loose `q_*.sql` queries) on 22 12 2026.
 - `check_catalog.py`: checks `deploy/catalog.json` and counts its products. `start-server.bat` runs it.
 - `.claude/skills/ikea-bdi-manager/`: the skill with which Claude Code runs the whole operation. `SKILL.md` has
-  the routing table, `modes/` seven general modes that call each other, `messages.md` the models of the emails and messages of a cycle, and `scripts/` six small programs. Start with
+  the routing table, `modes/` eight general modes that call each other, `messages.md` the models of the emails and messages of a cycle, and `scripts/` six small programs. Start with
   `python .claude/skills/ikea-bdi-manager/scripts/status.py`, which checks everything and changes nothing.
 - `CLAUDE.md` (the reasons behind each decision, which Claude Code reads by itself), `README.md`, `start-server.bat` and `.gitignore`.
 

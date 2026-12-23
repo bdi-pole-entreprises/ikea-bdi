@@ -124,7 +124,7 @@ Write down everything that you leave out of the cart, with its units: the cart w
 
 The person pays, with the Treasurer beside them. Remind them:
 
-- The bank's card limit takes days to raise. Ask one week before.
+- THE CARD HAS A MONTHLY SPENDING LIMIT, and this order goes over it. The Treasurer asks the office of the bank, explicitly, to raise it, at least one week before. Tell them the total of the cart plus the delivery. In 2025 the BDI lost four days on this.
 - The exact address of the storage room, a French phone, the BDI's billing data.
 - A morning slot, about one week before the pickup day, and the room already booked.
 
@@ -133,5 +133,5 @@ THE SAME DAY, compare the confirmation email and the invoice with the cart: prod
 ### Receiving
 
 Prepare a table with reference, product, units on the truck, and an empty column to count. Leave out what comes by post or was bought in the store, so that it is not taken for a shortage.
-Count before signing, photograph every page of the delivery note, and count again calmly. The second count is the one for the claim.
+COUNT BEFORE SIGNING, also when there is a hurry: in 2025 and in 2026 the BDI signed first, and had to go to the store by car to claim. Then photograph every page of the delivery note, and count again calmly. The second count is the one for the claim.
 The claim goes to the store that sent the order, with the invoice, the delivery note and the IKEA Family code.

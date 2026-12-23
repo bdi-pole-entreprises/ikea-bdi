@@ -12,6 +12,7 @@ In this file: "Orders and payments", "The pickup day".
 | the site must open again for one person | `cycle.md`, "The closing date" |
 | an order changes after the cart was filled | `ikea.md`, "The cart" |
 | the day, the groups or the helpers are not decided | `planning.md` |
+| a reminder, or the text of another message | `comm.md` |
 | a query or the report fails | `website.md` |
 
 
@@ -55,7 +56,43 @@ When another person pays, `"Observations"` says `Paid by a relative from another
 
 ### The list for the students' group
 
-After each batch: who is confirmed, who is being checked, who is missing. Names only. No amounts, no emails, no payer's name.
+After each batch, the group receives a new and complete list, which replaces the last one. The students cannot see the bank account, so without it each of them writes to ask.
+EVERY STUDENT READS IT. Names and the condition in a parenthesis. No amounts, no emails, no payer's name.
+
+This query writes the three blocks, ready to paste. It only reads:
+
+```sql
+with o as (
+  select name, paid, order_confirmed, payment_method, cash_in_safe_at, coalesce("Observations", '') as obs
+    from public.orders where paid or order_confirmed
+), b as (
+  select case when not paid then 1 when obs ilike 'Paid according to the proof%' then 2 else 3 end as block,
+         '• ' || name || case
+           when not paid then ''
+           when obs ilike 'Paid according to the proof%' then ' (sent the proof, not seen in the bank yet)'
+           when obs ilike 'Paid by a relative%' then ' (paid by a relative)'
+           when payment_method = 'cash' and cash_in_safe_at is null then ' (pays in cash on arrival)'
+           else '' end as line, name
+    from o
+), t (block, title) as (values
+  (1, '🔺 NEITHER CONFIRMED NOR TO VERIFY 🔺'), (2, '⚠️ PAYMENTS TO VERIFY ⚠️'), (3, '🟢 CONFIRMED PAYMENTS 🟢'))
+select string_agg(title || E'\n' || lines, E'\n\n' order by block) as message from (
+  select t.block, t.title, coalesce(string_agg(b.line, E'\n' order by lower(b.name)), '• Nobody') as lines
+    from t left join b using (block) group by t.block, t.title) x;
+```
+
+| Block | It means | The student has to |
+|---|---|---|
+| 🔺 NEITHER CONFIRMED NOR TO VERIFY 🔺 | Order confirmed, with no transfer and no proof | Pay, or send the proof |
+| ⚠️ PAYMENTS TO VERIFY ⚠️ | There is a proof, and the money is not in the account yet | Wait |
+| 🟢 CONFIRMED PAYMENTS 🟢 | Done. Whoever pays in cash on arrival is here too, and the list says so | Nothing |
+
+1. Mark the whole batch first: the list only knows what is in the database.
+2. Put the three blocks inside the model of `messages.md`, "The list of payments for the WhatsApp group", with the date.
+3. PROVE IT: the names of the list are as many as `select count(*) from public.orders where paid or order_confirmed;`, and there is no figure and no payer in it.
+4. Give it as plain text, in one block to copy. The person sends it.
+
+A basket that is not confirmed is not in the list. That person receives a reminder: `comm.md`, "The reminders".
 
 ### Reopening one order
 
@@ -145,11 +182,12 @@ It is a photograph: run it again after any change. `--selftest` checks the scrip
 
 ### Before
 
+- [ ] AT LEAST THREE OR FOUR HELPERS, confirmed by name before the week starts: one takes the money, one ticks, the others look for the products. With fewer, the queue gets very long, above all behind those who ordered a lot.
 - [ ] Each helper is in `admins` and has signed in on their own phone, one or two days before.
 - [ ] A new report on two phones, in case the wifi fails.
 - [ ] Bags with a name, or the products sorted by category.
 - [ ] The list of who still owes money, and of who is owed. Change for 50 and 100 € notes.
-- [ ] The groups by time: paid orders only, as many people per half hour as the team can serve. Write the message for WhatsApp with names and hours, and nothing else.
+- [ ] The groups by time: paid orders only, as many people per half hour as the team can serve. Write "The message of the pickup" of `messages.md`, with names and hours, and no other data.
 - [ ] For the storage, who arrives when: `select name, room, arrival_date from public.orders order by arrival_date;`. That column is text.
 
 ```sql

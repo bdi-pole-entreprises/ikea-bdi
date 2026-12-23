@@ -1,6 +1,6 @@
 # The messages of a cycle
 
-Models only. `modes/cycle.md`, "The WhatsApp group and the messages", says how to fill them and how to check them.
+Models only. `modes/comm.md` says how to fill them, how to check them and when each one goes out. The two about payments and pickup are of `modes/students.md`.
 What is in capitals between square brackets changes each cycle. Never write a real date, name, phone or link in this file: the repository is public.
 
 ## The first email
@@ -127,3 +127,35 @@ It is in French, because the DPIET works in French.
 > **I have paid and I am not on the list.** We check the account in batches. It can take some days.
 > **When do I collect?** On campus, on [DAY OF THE DISTRIBUTION].
 > **Until when can I change my order?** [CLOSING DATE] at 20:00.
+
+## The list of payments for the WhatsApp group
+
+`modes/students.md`, "The list for the students' group", writes it from the database. Three blocks, always in this order, and no amount.
+
+> **[IKEA] List of payments, [DATE]**
+>
+> Look for your name. If it is missing or in the wrong block, write to us in private.
+>
+> 🔺 NEITHER CONFIRMED NOR TO VERIFY 🔺
+> • [NAME]
+>
+> ⚠️ PAYMENTS TO VERIFY ⚠️
+> • [NAME] (sent the proof, not seen in the bank yet)
+>
+> 🟢 CONFIRMED PAYMENTS 🟢
+> • [NAME]
+> • [NAME] (paid by a relative)
+> • [NAME] (pays in cash on arrival)
+>
+> First block: we have your order, but no transfer and no proof. Pay, or send us the proof. Second block: you only have to wait.
+
+## The message of the pickup
+
+> **[IKEA] Your order is here**
+>
+> Come and collect it on [DAY OF THE DISTRIBUTION], in [PLACE], at the time of your group:
+>
+> [HOUR]: [NAMES]
+>
+> If you pay in cash, bring the exact amount. You pay first, and then you collect.
+> If you cannot come, write to us in private BEFORE that day.

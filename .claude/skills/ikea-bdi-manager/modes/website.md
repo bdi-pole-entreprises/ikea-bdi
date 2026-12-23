@@ -11,6 +11,7 @@ In this file: "How the site is built", "Supabase", "Publishing", "When something
 |---|---|
 | a product or a price is what changes | `catalogue.md`. It comes back here to publish |
 | the change is the deadline, an admin, or something of the year | `cycle.md` |
+| the WhatsApp group, an email or a reminder | `comm.md` |
 | the failure is one student's order or payment | `students.md` |
 | the accounts do not exist yet | `install.md` |
 

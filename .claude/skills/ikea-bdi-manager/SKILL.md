@@ -1,6 +1,6 @@
 ---
 name: ikea-bdi-manager
-description: "Runs the BDI's IKEA order site from end to end: Supabase (database, sign-in codes, admins), Netlify (publishing, rollback), the catalogue (fix it before the announcement, add, remove or swap products, check prices and stock on ikea.fr), opening, closing or resetting a cycle, payments, the shopping list and the IKEA cart, the distribution and its offline report, helping the team decide (dates, storage, truck, fee, rules, logistics), installing the programs that a computer lacks and the whole system on new accounts, and repairs. Use it for ANY request about the IKEA order, the IKEA x BDI website, its admin page or its database, in any language and even when no tool is named: 'add a product', 'quita este producto del catálogo', 'abre el pedido hasta el domingo', 'who has not paid?', 'mark these people as paid', 'sácame la lista de la compra', 'publica la página', 'the code does not arrive', 'install everything I need', 'nobody can sign in', 'prepare the February cycle', 'hand this over to the next team'."
+description: "Runs the BDI's IKEA order site from end to end: Supabase (database, sign-in codes, admins), Netlify (publishing, rollback), the catalogue (fix it before the announcement, add, remove or swap products, check prices and stock on ikea.fr), opening, closing or resetting a cycle, the WhatsApp group, the emails and the reminders to the students, payments, the shopping list and the IKEA cart, the distribution and its offline report, helping the team decide (dates, storage, truck, fee, rules, logistics), installing the programs that a computer lacks and the whole system on new accounts, and repairs. Use it for ANY request about the IKEA order, the IKEA x BDI website, its admin page or its database, in any language and even when no tool is named: 'add a product', 'quita este producto del catálogo', 'abre el pedido hasta el domingo', 'who has not paid?', 'mark these people as paid', 'sácame la lista de la compra', 'publica la página', 'the code does not arrive', 'install everything I need', 'nobody can sign in', 'prepare the February cycle', 'hand this over to the next team'."
 ---
 
 # IKEA x BDI manager
@@ -35,16 +35,17 @@ There is no server and no build step. The page talks to Supabase directly, so th
 
 ## Routing table
 
-Seven general modes, in `modes/`. Each one holds everything about areas that go together. Match what the person says with a row, READ THAT FILE, and only then act.
+Eight general modes, in `modes/`. Each one holds everything about areas that go together. Match what the person says with a row, READ THAT FILE, and only then act.
 
 | Mode | It covers | It starts with phrases like |
 |---|---|---|
 | `modes/planning.md` | Decisions: the calendar, store, storage, truck, fee, rules, the pickup day and its groups, and what to do when a plan breaks. Facts, options, one recommendation | "hazme el calendario", "¿qué día repartimos?", "is a truck worth it this time?", "¿subimos la fee?", "the truck is late, what do we do?" |
 | `modes/install.md` | The programs that a computer lacks, the code, the connection with the accounts; the whole system from zero on new accounts; handing over to the next team | "install everything I need", "no sé programar, prepárame el ordenador", "conecta mi ordenador", "set this up from scratch", "hand this over to the next team" |
-| `modes/cycle.md` | Closing a cycle and opening the next one by gates, the rehearsal, the WhatsApp group and its link on the page, the messages for the VP Comm, the deadline, the admins, following the open weeks | "cierra el ciclo", "prepare the February cycle", "cierra los pedidos el domingo a las 20:00", "añade a Ana como admin", "this is the new WhatsApp group", "adapta los mensajes a este ciclo" |
+| `modes/cycle.md` | Closing a cycle and opening the next one by gates, the rehearsal, the deadline, the admins, following the open weeks | "cierra el ciclo", "prepare the February cycle", "cierra los pedidos el domingo a las 20:00", "añade a Ana como admin" |
+| `modes/comm.md` | What the BDI tells the students: the WhatsApp group and its link on the page, the emails for the VP Comm, the reminders and the unfinished baskets, the FAQ of the group | "this is the new WhatsApp group", "adapta los mensajes a este ciclo", "prepare the reminders", "¿quién tiene el carrito a medias?" |
 | `modes/catalogue.md` | What is sold and all its facts. ABOVE ALL BEFORE THE ANNOUNCEMENT, to fix the whole catalogue: check it against ikea.fr, add, remove, swap, prices, photos, stock, kits | "let's fix the catalogue", "actualiza el catálogo", "add this lamp", "quita la sartén", "is everything still on sale?", "IKEA has raised a price" |
 | `modes/ikea.md` | Buying: the final list, the cart and its double check, the invoice, the truck, the claim | "llena el carrito", "does the cart match?", "faltan cosas en la entrega" |
-| `modes/students.md` | Payments, who is missing, proofs, corrections, refunds, late orders, the pickup day, the admin page, the offline report, the final accounts | "han llegado estas transferencias", "who has not paid?", "how much do we owe Paul?", "hazme los grupos", "who has not collected?", "cierra las cuentas" |
+| `modes/students.md` | Payments and their list for the WhatsApp group, who is missing, proofs, corrections, refunds, late orders, the pickup day, the admin page, the offline report, the final accounts | "han llegado estas transferencias", "who has not paid?", "escribe la lista de pagos para el grupo", "how much do we owe Paul?", "hazme los grupos", "who has not collected?", "cierra las cuentas" |
 | `modes/website.md` | How the site works, changes of the page or of a table, SQL, backups, the FAQ and the emails with the code, publishing and undoing, repairs | "how does this work?", "cambia la FAQ", "how many sheets were ordered?", "publica la página", "vuelve a la versión de ayer", "no llega el código", "nobody can sign in" |
 
 THE MODES CALL EACH OTHER. Start with the one that owns what the person wants in the end, and read another as soon as the work enters its ground: "remove the lamp and publish it" starts in `catalogue.md` and calls `website.md`.
@@ -92,6 +93,7 @@ NOTHING IS TRUE HERE UNTIL YOU HAVE SEEN IT. This rule has no exception for smal
 | Closed or opened a cycle | Every gate of its mode |
 | Changed the WhatsApp link | The button of the live page opens the group with the new name |
 | Adapted the messages | No square bracket left, and the closing date of `status.py` in all of them |
+| Wrote the list of payments | Its names = the confirmed or paid orders, and no amount in it |
 | Filled the cart | `CHECK` says EVERYTHING AGREES, after a reload |
 | Changed the page or a script | Do in a browser what the student does; run the script and its self-check |
 | Helped to decide | Every figure says where it comes from, and the decision is written where it acts |
@@ -132,12 +134,12 @@ In the same change that alters one of these, correct the file that describes it:
 - a constant of `index.html` or `admin.html`: `website.md`, and `cycle.md` if it changes with the year. The shape of `catalog.json`: `catalogue.md`;
 - a command, a screen or a limit of Supabase or Netlify: `website.md` and `install.md`. A program or its version: `install.md`;
 - a rule of the operation, such as the fee, the refunds or the payment proof: the mode of that task;
-- a text that the BDI sends each cycle: `messages.md`, always with its blanks;
+- a text that the BDI sends each cycle: `messages.md`, always with its blanks. When and to whom it goes: `comm.md`;
 - a decision of the design, or its reason: `<CODE>/CLAUDE.md`;
 - a failure that took time to understand: a row in `website.md`, "When something fails".
 
 Write the rule as it is now, without its history: history goes to the message of the commit.
 Lines marked NOT TESTED are honest gaps. Remove the mark only after you have done it and seen it work.
-A new task gets a row in the routing table and a section in the mode of its area. A new mode only for an area that none of the seven covers.
+A new task gets a row in the routing table and a section in the mode of its area. A new mode only for an area that none of the eight covers.
 Keep this file short: the detail goes in the modes.
 The notes in the folder above `<CODE>` that tell how the September 2026 cycle went are a record. Read them, and change one only when its author asks for exactly that.

@@ -24,6 +24,7 @@ Money is decided with the Treasurer, and the announcements with the VP Comm. Say
 | A rule of payment, refund or stock | The FAQ, in both languages, and the message to the students | `website.md`, "Supabase" |
 | Store, truck, storage | The order at IKEA | `ikea.md`, "Buying, receiving and claiming" |
 | Day, groups, helpers | The message to the group | `students.md`, "The pickup day" |
+| Dates of the emails and the reminders | The messages for the VP Comm | `comm.md` |
 
 AFTER THE ANNOUNCEMENT, a change touches people who already ordered. Before you recommend one, count them, and say who has to be told, and who pays or is refunded.
 
@@ -96,6 +97,8 @@ How to choose them:
 Give the calendar as a table with date, action and who does it, check each weekday with a real calendar, and mark the steps at risk with a second plan for each.
 
 ## The groups of the pickup
+
+NEVER WITH FEWER THAN THREE OR FOUR HELPERS. If the team does not have them, that is the first thing to solve, before the hour and the place.
 
 `people per half hour = helpers at the table x 30 / minutes per person`
 
