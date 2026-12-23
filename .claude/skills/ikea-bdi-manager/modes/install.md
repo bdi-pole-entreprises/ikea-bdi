@@ -115,6 +115,7 @@ There are seven stages, the same ones as in the handover report. "The computer" 
 ### Stage 1. The mailbox
 
 A mailbox of the BDI, with two-step verification on. In Gmail, create an app password at https://myaccount.google.com/apppasswords.
+FIX THE PASSWORD OF THE MAILBOX FIRST: changing it later revokes every app password, and the codes stop. It happened on 24 12 2026. The way out is a new app password, pasted in `SMTP Settings`.
 It is shown once. The person keeps it in the BDI's password manager and pastes it in Supabase in stage 4.
 
 ### Stage 2. The Supabase project

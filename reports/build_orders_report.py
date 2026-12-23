@@ -148,17 +148,14 @@ def sub(html, old, new, times=1):
 
 
 def embed_assets(html):
-    """Inline every src="assets/..." as a data: URI, so the file needs nothing next to it."""
-    # ponytail: the BDI logo is a 476 KB png shown 38 px tall, so the report carries ~650 KB of
-    # base64 for it. Fine for a file opened by double-click; if it ever matters, resize the source
-    # asset rather than adding an image dependency here.
+    """Inline every src or href to assets/ as a data: URI, so the file needs nothing next to it."""
     def one(m):
-        p = ADMIN_PAGE.parent / m.group(1)
-        assert p.is_file(), f"{ADMIN_PAGE.name} references {m.group(1)}, which does not exist"
+        p = ADMIN_PAGE.parent / m.group(2)
+        assert p.is_file(), f"{ADMIN_PAGE.name} references {m.group(2)}, which does not exist"
         mime = mimetypes.guess_type(p.name)[0] or "application/octet-stream"
-        return 'src="data:%s;base64,%s"' % (mime, base64.b64encode(p.read_bytes()).decode())
+        return '%s="data:%s;base64,%s"' % (m.group(1), mime, base64.b64encode(p.read_bytes()).decode())
 
-    html, n = re.subn(r'src="(assets/[^"]+)"', one, html)
+    html, n = re.subn(r'(src|href)="(assets/[^"]+)"', one, html)
     assert n, f"no assets/ reference found in {ADMIN_PAGE.name}; check embed_assets()"
     return html
 
@@ -296,7 +293,7 @@ def selftest():
         "unescaped </ in data"
     # SELF-CONTAINED, which is the whole point of the file: no CDN, no assets folder, no fetch.
     assert "cdn.jsdelivr.net" not in html, "the report must not depend on a CDN"
-    assert 'src="assets/' not in html, "an asset was left as a relative path"
+    assert '="assets/' not in html, "an asset was left as a relative path"
     # The report never keeps state of its own; it is a snapshot and goes stale on purpose. Usage,
     # not the word: the admin page may well mention localStorage in a comment one day.
     assert "localStorage.setItem" not in html, "the report must not keep state of its own"

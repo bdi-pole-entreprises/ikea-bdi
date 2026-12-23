@@ -306,7 +306,7 @@ Run `status.py` first. It separates the page, the database and the published cop
 |---|---|
 | Products are there, no closing date, nobody can sign in | Supabase is paused: "A paused project" |
 | No product at all, and an error in the grid | `catalog.json` is broken or missing: `python check_catalog.py`, correct, publish. To gain time, undo the deploy |
-| The code does not arrive, to anybody | SMTP: the app password was revoked, or the mailbox reached its daily limit. `Authentication`, `Logs` |
+| The code does not arrive, to anybody, or the page says "Error sending confirmation email" | SMTP: the app password was revoked, which a change of the mailbox's password does by itself (paste a new one: `install.md`, stage 1), or the mailbox reached its daily limit. `Authentication`, `Logs` |
 | The code does not arrive, only on the busy day | The emails per hour in `Rate Limits` |
 | The code does not arrive, to one person | Spam, a typing error in the address, or two requests in less than 60 seconds |
 | The email arrives with a link and no code | `{{ .Token }}` is missing in ONE of the two templates |

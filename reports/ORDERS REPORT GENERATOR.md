@@ -112,7 +112,7 @@ IF NO CHROME IS FOUND the render half prints `render check SKIPPED` and returns 
 ## Gotchas
 
 - The script runs `npx`, so the first run of a session downloads the CLI and takes a while. Later runs are fast. The version is PINNED to `2.109.1` on purpose; the CLI will keep announcing a newer one, which is not a reason to bump it.
-- THE FILE IS ABOUT 930 KB, up from 233 KB (927 267 bytes on 12 08 2026; it moves a little with the data). About 650 KB of that is the base64 of `assets/bdi-logo.png`, a 476 KB image displayed 38 px tall. It opens instantly from disk, so it was left alone and marked in the code; if it ever matters, resize the source asset rather than adding an image dependency to this script.
+- THE TWO LOGOS AND THE ICON OF THE TAB ARE INSIDE THE FILE, as base64. Keep `assets/bdi-logo.png` small (256 px and 73 KB since 24 12 2026; it was 476 KB), because the report carries it twice.
 - If the CLI answers with an authentication error, the account token expired: Óscar has to run `npx supabase login` in a REAL terminal, since the interactive flow needs a TTY that Claude Code does not provide.
 - The Supabase free project PAUSES after inactivity between the year's two cycles. A paused project makes the query fail; it is resumed from the dashboard.
 - THERE IS STILL NO PAYMENT DATE COLUMN. The nearest thing is `updated_at`, the last change to the ROW, which the page labels "Last change" for that reason. It is also not a reliable trace on the paid rows since the `payment_method` backfill of 03 08 2026 overwrote it; see `CLAUDE.md`, section "the `orders_touch` trap".
