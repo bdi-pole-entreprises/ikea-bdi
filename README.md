@@ -1,9 +1,9 @@
 # BDI IKEA purchase: cart website
 
-Repository: https://github.com/osmaza17/ikea-bdi
+Repository: https://github.com/bdi-pole-entreprises/ikea-bdi
 
 ```
-git clone https://github.com/osmaza17/ikea-bdi.git
+git clone https://github.com/bdi-pole-entreprises/ikea-bdi.git
 ```
 
 THE EASIEST WAY TO WORK ON IT is to open [Claude Code](https://claude.com/claude-code) in this folder and ask in plain words.

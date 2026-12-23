@@ -17,7 +17,7 @@ In this file: "The computer", "The accounts and the page, from zero", "Handing o
 ## The computer
 
 Each person who manages the site does this once on their computer. It takes no knowledge: you run the commands, and they accept the windows.
-This skill travels inside the code, so whoever only has Claude Code asks it first: "Install Git and download https://github.com/osmaza17/ikea-bdi".
+This skill travels inside the code, so whoever only has Claude Code asks it first: "Install Git and download https://github.com/bdi-pole-entreprises/ikea-bdi".
 
 ### 1. See what is missing
 
@@ -49,14 +49,13 @@ The commands for Mac are NOT TESTED. The packages of `winget` exist, and the scr
 
 ### 3. Download the code
 
-It is at https://github.com/osmaza17/ikea-bdi, and anyone can read it. Only the people its owner invites can change it.
+It is at https://github.com/bdi-pole-entreprises/ikea-bdi, and anyone can read it. Only the people its owner invites can change it.
 
 ```
-git clone https://github.com/osmaza17/ikea-bdi.git
+git clone https://github.com/bdi-pole-entreprises/ikea-bdi.git
 ```
 
-A new team that wants its own copy presses `Fork` on that page, with the BDI's GitHub account, and clones the fork. Everything comes with it, this skill included.
-To write in the original instead, its owner adds them in `Settings`, `Collaborators`.
+It belongs to the GitHub account of the BDI, so whoever signs in with that account can save changes. To let a personal account do it, add it in `Settings`, `Collaborators`, and accept the invitation that arrives by email.
 
 To save a change:
 
@@ -208,7 +207,7 @@ The site is not ready until a code has reached an address that had never signed 
 
 The page works without them, so they can wait. The person types the passwords and the codes, solves the CAPTCHA and accepts the terms. Claude fills in the rest.
 
-- GITHUB: https://github.com/signup, with the same mailbox. Reloading the form empties it. Sign out of a personal account first.
+- GITHUB: https://github.com/signup, with the same mailbox. Reloading the form empties it. Sign out of a personal account first. A repository moves from one account to another in `Settings`, `Transfer ownership`: the new account accepts it from an email, within a day, and the old address keeps working.
 - IKEA FAMILY: a private account on ikea.com/fr, first name `BDI`, last name `CentraleSupélec`, address 1 rue Joliot-Curie, 91190 Gif-sur-Yvette, store Vélizy. No phone is needed. It has no password: IKEA sends a code to the mailbox, and it lasts 5 minutes.
 
 
@@ -216,7 +215,7 @@ The page works without them, so they can wait. The person types the passwords an
 
 - Give them the accounts through the password manager, never through a chat. They change the passwords and the recovery phone.
 - Add their emails to `admins`, let them sign in, and only then delete those who leave.
-- Give them the address of the repository, https://github.com/osmaza17/ikea-bdi. This skill travels inside it. The reports and the exports of each cycle are not there, because they are private: hand them over apart.
+- Give them the address of the repository, https://github.com/bdi-pole-entreprises/ikea-bdi. This skill travels inside it. The reports and the exports of each cycle are not there, because they are private: hand them over apart.
 - Revoke the access tokens of the computers that stop working on it: Supabase `Account`, `Access Tokens`; Netlify `User settings`, `Applications`.
 - Tell them what is personal data and where the archive of each cycle is.
 - The bank is the Treasurer's. The account that the page shows is the one of the BDI, the same every year.
