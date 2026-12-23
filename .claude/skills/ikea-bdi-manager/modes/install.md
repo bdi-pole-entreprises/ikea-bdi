@@ -137,7 +137,8 @@ npx supabase@2.109.1 db push --linked --dry-run
 npx supabase@2.109.1 db push --linked
 ```
 
-The person runs `login`, in the window that "Connect the accounts" explains. `link` replaces the old project of this folder.
+The person runs `login`, in the window that "Connect the accounts" explains. `link` does not replace an old project of this folder: with version 2.109.1 it stops with `AlreadyExists ... supabase/.temp`, and THE FOLDER STAYS LINKED TO THE OLD ONE. Move `supabase/.temp` out of the folder and link again.
+Before the push, read `supabase/.temp/project-ref`: it must be the `<ref>` of the new project.
 `link` and `db push` may ask for the database password. The person puts it in the variable `SUPABASE_DB_PASSWORD` of their terminal, never in the chat.
 The push creates the tables, the rules, the products, the prices, the steps and the FAQ, in a few seconds. The many `NOTICE ... does not exist, skipping` are normal.
 
