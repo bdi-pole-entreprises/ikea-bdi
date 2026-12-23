@@ -10,12 +10,11 @@ THE EASIEST WAY TO WORK ON IT is to open [Claude Code](https://claude.com/claude
 The skill in `.claude/skills/ikea-bdi-manager/` loads by itself and knows every task, from installing it on new accounts to filling the IKEA cart.
 
 THIS REPOSITORY IS PUBLIC. No personal data of a student ever enters it: no export, no report, no name.
-The documents that this file places "one level up" (the changelog, the orders reports, the notes) are private and are not here.
+The documents that this file places "one level up" (the orders reports, the notes) are private and are not here.
 A push does not publish the site.
 
 Website for the BDI's IKEA collective purchase for the new international students
-2026-27. It replaces last year's Google Form. Published on Netlify (state and pending
-steps in the project folder's `IKEA X BDI WEB PAGE - CHANGELOG.md` and in the Plan note, one level up).
+2026-27. It replaces last year's Google Form. Published on Netlify.
 
 The frontend is `index.html` (inline CSS and JS, no build or frameworks), which reads the products
 from `catalog.json`. It is connected to Supabase for OTP-code authentication and order saving. The only
@@ -107,7 +106,7 @@ Everything OUTSIDE `deploy/` is working material that must never be published:
   leftovers (an old, unrelated `catalog.json`, `tools/`, the loose `q_*.sql` queries) on 22 12 2026.
 - `check_catalog.py`: checks `deploy/catalog.json` and counts its products. `start-server.bat` runs it.
 - `.claude/skills/ikea-bdi-manager/`: the skill with which Claude Code runs the whole operation. `SKILL.md` has
-  the routing table, `modes/` six general modes that call each other, `messages.md` the models of the emails and messages of a cycle, and `scripts/` six small programs. Start with
+  the routing table, `modes/` seven general modes that call each other, `messages.md` the models of the emails and messages of a cycle, and `scripts/` six small programs. Start with
   `python .claude/skills/ikea-bdi-manager/scripts/status.py`, which checks everything and changes nothing.
 - `CLAUDE.md` (the reasons behind each decision, which Claude Code reads by itself), `README.md`, `start-server.bat` and `.gitignore`.
 
@@ -126,4 +125,4 @@ Since 12 08 2026 there is a third, `purchase_cart`, which is `purchase_breakdown
 `paid`. It is THE ONLY view the IKEA cart is built and verified from, because only paid orders
 are bought. Same revoke, same dashboard-only access.
 
-The reasons behind each decision are in `CLAUDE.md`, in this folder. The change history, `IKEA X BDI WEB PAGE - CHANGELOG.md`, is private and lives one level up.
+The reasons behind each decision are in `CLAUDE.md`, in this folder. The change history is the one of the commits.

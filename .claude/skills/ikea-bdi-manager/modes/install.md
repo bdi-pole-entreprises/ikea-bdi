@@ -1,0 +1,202 @@
+# Installing: the computer, the accounts and the page
+
+From a computer with nothing on it to a site that works, for a person who has never programmed.
+IT INSTALLS ONLY WHAT IS MISSING. Check first, say what is there and what is not, and touch nothing that works.
+
+In this file: "The computer", "The accounts and the page, from zero", "Handing over to the next team".
+
+## When to call another mode
+
+| If | Read also |
+|---|---|
+| everything is installed, and the cycle has to be prepared or rehearsed | `cycle.md` |
+| something has to be published, or a command of Supabase fails | `website.md` |
+| the person asks what the pieces are for | `website.md`, "How the site is built" |
+
+
+## The computer
+
+Each person who manages the site does this once on their computer. It takes no knowledge: you run the commands, and they accept the windows.
+This skill travels inside the code, so whoever only has Claude Code asks it first: "Install Git and download https://github.com/osmaza17/ikea-bdi".
+
+### 1. See what is missing
+
+Run every check of the table and show the result as a list: installed, with its version, or missing.
+
+| Program | For | Check | Windows | Mac |
+|---|---|---|---|---|
+| Git, required | Downloading the code and saving each change | `git --version` | `winget install -e --id Git.Git` | `xcode-select --install` |
+| Python 3.14, required. From 3.11 on, it works | The checks, the local page, the report | `python --version` | `winget install -e --id Python.Python.3.14` | `brew install python@3.14` |
+| Node.js, the LTS version, required | `npx`, which runs the Supabase and Netlify tools | `node --version`, 20 or later | `winget install -e --id OpenJS.NodeJS.LTS` | `brew install node` |
+| Google Chrome, required | The dashboards, the IKEA cart and the report's own test | Below | `winget install -e --id Google.Chrome` | `brew install --cask google-chrome` |
+| Claude in Chrome, the extension, required | Working in those pages for the person, above all in the IKEA cart | Below | The person adds it: https://claude.com/chrome | The same |
+| Pillow, only for new photos | `product_photo.py` | `python -c "import PIL"` | `python -m pip install pillow` | `python3 -m pip install pillow` |
+
+- CHROME on Windows: `powershell -NoProfile -Command "(Get-Item 'C:\Program Files\Google\Chrome\Application\chrome.exe').VersionInfo.ProductVersion"`. On a Mac: `ls /Applications | grep Chrome`.
+- THE EXTENSION: ask your browser tools for the open tabs. If you have no browser tools, the person writes `/chrome` in Claude Code, which shows the state of the connection, or starts it again with `claude --chrome`. It needs a paid plan of Claude, and the same account in the extension and in Claude Code.
+- On Windows, `python` may open the Microsoft Store instead of answering. That means that Python is missing.
+- On a Mac, the command of Python is `python3`. If `brew` is missing, give the person the installers of https://www.python.org/downloads/ and https://nodejs.org, instead of installing Homebrew for this.
+- No `winget`: the installers are at https://git-scm.com/downloads/win, https://www.python.org/downloads/, https://nodejs.org and https://www.google.com/chrome/.
+
+### 2. Install it
+
+1. Say what you are going to install and from where, and ask for ONE yes for the whole list.
+2. Install one program at a time. Windows may open a window that asks for permission: the person accepts it.
+3. A program that was just installed is not found by a terminal that was already open. Close Claude Code, open it again in the same folder, and go on.
+4. PROVE IT: run every check again. The list has to be complete before you go on.
+
+The commands for Mac are NOT TESTED. The packages of `winget` exist, and the scripts of this project were run with Python 3.11 and 3.14.
+
+### 3. Download the code
+
+It is at https://github.com/osmaza17/ikea-bdi, and anyone can read it. Only the people its owner invites can change it.
+
+```
+git clone https://github.com/osmaza17/ikea-bdi.git
+```
+
+A new team that wants its own copy presses `Fork` on that page, with the BDI's GitHub account, and clones the fork. Everything comes with it, this skill included.
+To write in the original instead, its owner adds them in `Settings`, `Collaborators`.
+
+To save a change:
+
+```
+git pull
+git add <file> <file>
+git diff --staged
+git commit -m "<what changed>"
+git push
+```
+
+`.gitignore` keeps exports and reports out, and it is only a net: `git diff --staged` is the check, because the repository is public.
+The repository and the site are two different things. A push does not publish, and a publication does not push.
+
+If the person has the code as a loose folder, without `.git`, clone the repository beside it and work in the clone. Ask before you delete the old one.
+
+### 4. Connect the accounts
+
+The person signs in once for each tool, in a REAL terminal window and not through `!` nor through your own shell. The tools notice an assistant and refuse to ask anything. Open the window for them:
+
+```
+powershell -NoProfile -Command "Start-Process cmd -ArgumentList '/k','npx --yes supabase@2.109.1 login --agent no'"
+powershell -NoProfile -Command "Start-Process cmd -ArgumentList '/k','npx --yes netlify-cli login'"
+```
+
+They press Enter, sign in with the BDI's account in the browser and, for Supabase, copy the code back into the window. Nobody pastes a code or a token in the chat.
+The proof: `npx supabase@2.109.1 projects list` and `npx netlify-cli status`.
+
+Then link this folder with the database, and look at it:
+
+```
+npx supabase@2.109.1 link --project-ref <ref>
+```
+
+`<ref>` is the code of letters in the address of the project in Supabase.
+
+### 5. The proof
+
+The computer is ready when all of this is true. Show it to the person line by line:
+
+- every check of the table answers;
+- `git remote -v` shows the repository, and `git status` is clean;
+- `projects list` and `netlify-cli status` show the accounts of the BDI, and not personal ones;
+- `status.py` ends without a `FAIL`;
+- you have opened the live page in Chrome with your browser tools.
+
+
+## The accounts and the page, from zero
+
+For a new team, a new account or a lost project. Do it with days to spare, never in the week of the announcement.
+The accounts belong to the BDI and not to a person. Nothing is transferred from a personal account.
+
+The person creates each account, accepts its terms and types every password. You guide, and you do the rest.
+There are seven stages, the same ones as in the handover report. "The computer" comes before them. Look first at which stages are already done, and start at the first one that is not. Finish and prove each one before the next.
+
+### Stage 1. The mailbox
+
+A mailbox of the BDI, with two-step verification on. In Gmail, create an app password at https://myaccount.google.com/apppasswords.
+It is shown once. The person keeps it in the BDI's password manager and pastes it in Supabase in stage 4.
+
+### Stage 2. The Supabase project
+
+Create the account at https://supabase.com with that mailbox, then `New project`, in a region of western Europe.
+Keep the database password in the password manager.
+`<ref>` is the code in the address of the dashboard.
+
+### Stage 3. The database
+
+```
+npx supabase@2.109.1 login
+npx supabase@2.109.1 link --project-ref <ref>
+npx supabase@2.109.1 db push --linked --dry-run
+npx supabase@2.109.1 db push --linked
+```
+
+The person runs `login`, in the window that "Connect the accounts" explains. `link` replaces the old project of this folder.
+`link` and `db push` may ask for the database password. The person puts it in the variable `SUPABASE_DB_PASSWORD` of their terminal, never in the chat.
+The push creates the tables, the rules, the products, the prices, the steps and the FAQ, in a few seconds. The many `NOTICE ... does not exist, skipping` are normal.
+
+Tested on 22 December 2026 on a new, empty project of the free plan: every migration applied, 51 products, 13 questions of the FAQ, 5 steps, and the site CLOSED, because the date that the files bring is in the past.
+If a migration fails, read which one and correct the cause with a new project, because nothing is lost yet. Do not switch off a rule to get past it.
+The project can also be created by command: `npx supabase@2.109.1 projects create "<name>" --org-id <id> --region eu-west-3`, with the id that `orgs list` gives. The free plan allows two active projects.
+
+Then, in the SQL Editor:
+
+```sql
+-- the migrations bring an invented address as a placeholder
+delete from public.admins;
+insert into public.admins (email) values ('<first admin>'), ('<second admin>');
+-- closed until the rehearsal is done: a date in the past
+update public.settings
+   set deadline = now() - interval '1 day',
+       max_per_person = 300, delivery_fee_rate = 0.05;
+select * from public.admins;
+```
+
+### Stage 4. The sign-in codes
+
+In `Authentication`, IN THIS ORDER, because the templates and the limit of emails stay locked until the SMTP is saved:
+
+1. `Emails`, `SMTP Settings`: on. Sender and user: the BDI mailbox. For Gmail, host `smtp.gmail.com`, port 465. The person pastes the app password. A yellow notice says that Gmail is for personal mail: it is expected, and the September 2026 cycle ran that way.
+2. `Emails`, `Templates`, "Confirm sign up" AND "Magic link or OTP": subject `Ton code BDI x IKEA`, and as body the whole file `supabase/email_templates/sign_in_code.html`, the same in both. It carries `{{ .Token }}`, which is where the code goes. That file was looked at in a browser, and NOT TESTED through a real mailbox.
+3. `Rate Limits`. The SMTP alone gives 30 emails per hour, and the students of one residence can share one IP address. The values of September 2026:
+
+| Limit | Value |
+|---|---|
+| Sending emails | 300 per hour |
+| Sign-ins and token refreshes | 300 per 5 minutes |
+| Token verifications | 300 per 5 minutes |
+| Sign-ups and sign-ins (OTP, magic link) | 300 per 5 minutes |
+| Minimum interval per user | 5 seconds |
+
+4. The length of the code needs nothing. A new project sends 8 digits, and the page takes from 6 to 8. It is in `Sign In / Providers`, `Email`, `Email OTP length`. With 8 the page checks the code by itself; with fewer, the student presses the button.
+
+Without the SMTP, Supabase writes only to the members of the project and refuses the rest, so a test with a real student address needs it.
+
+### Stage 5. The page
+
+In the dashboard, copy the project URL and the PUBLISHABLE key. Paste them in `SUPABASE_URL` and `SUPABASE_ANON`, in `deploy/index.html` AND in `deploy/admin.html`.
+Then change the values of the cycle: `cycle.md`, "Part 2. Prepare, with the site closed".
+
+Run `python check_catalog.py` and `status.py`. The block ACCESS must be all OK before anybody receives the link.
+
+### Stage 6. Netlify
+
+Create the account with the same mailbox. Drag `deploy/` onto the page. Change the name of the project BEFORE sharing the link.
+TURN OFF THE BADGE: a new free project shows "Powered by Netlify" over the basket of the page. `Project configuration`, `General`, `Powered by Netlify badge`. Then reload the page and see that it is gone.
+By command: `npx netlify-cli sites:create --name <name> --disable-linking`, and then "Publishing" of `website.md`.
+Put the new address in the `Site` link of `admin.html` and in the messages of `reports/build_orders_report.py`, and publish again: `website.md`, "Publishing".
+
+### Stage 7. The rehearsal
+
+`cycle.md`, "Part 3. Rehearse". The site is not ready until a code has reached an address that had never signed in.
+
+
+## Handing over to the next team
+
+- Give them the accounts through the password manager, never through a chat. They change the passwords and the recovery phone.
+- Add their emails to `admins`, let them sign in, and only then delete those who leave.
+- Give them the address of the repository, https://github.com/osmaza17/ikea-bdi. This skill travels inside it. The reports and the exports of each cycle are not there, because they are private: hand them over apart.
+- Revoke the access tokens of the computers that stop working on it: Supabase `Account`, `Access Tokens`; Netlify `User settings`, `Applications`.
+- Tell them what is personal data and where the archive of each cycle is.
+- The bank is the Treasurer's. The account that the page shows is the one of the BDI, the same every year.

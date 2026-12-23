@@ -12,7 +12,7 @@ In this file: "How the site is built", "Supabase", "Publishing", "When something
 | a product or a price is what changes | `catalogue.md`. It comes back here to publish |
 | the change is the deadline, an admin, or something of the year | `cycle.md` |
 | the failure is one student's order or payment | `students.md` |
-| the accounts do not exist yet | `cycle.md`, "Installing from zero" |
+| the accounts do not exist yet | `install.md` |
 
 
 ## How the site is built
@@ -148,7 +148,7 @@ npx supabase@2.109.1 db query --linked -f <file.sql>
 - Put the SQL in a UTF-8 FILE, never in the command: the Windows shell breaks the accents and the euro sign.
 - The version is fixed on purpose. A newer one renames `--linked` to `--remote`.
 - It prints only the result of the LAST statement. Use one statement per file, and end an update with `returning`.
-- "Access token not provided" means that the login expired: `cycle.md`, "Signing in to the tools".
+- "Access token not provided" means that the login expired: `install.md`, "Connect the accounts".
 - ONE COMMAND AT A TIME. Two at once stay waiting at "Initialising login role..." and never end.
 - In `projects api-keys`, the secret keys come masked. Do not ask for them.
 - "Cannot find project ref" means that the folder is not linked: `npx supabase@2.109.1 link --project-ref <ref>`.
@@ -207,7 +207,7 @@ In `Authentication`:
 - SMTP: the mailbox that sends the codes. Without your own SMTP, Supabase writes only to the members of the project, at 2 emails per hour.
 - TEMPLATES "Confirm signup" AND "Magic link": both must contain `{{ .Token }}`, because new and known students receive different ones. Their body is `supabase/email_templates/sign_in_code.html`: change the file first, and paste it in both.
 - RATE LIMITS: with your own SMTP the default is 30 emails per hour. Raise it before the announcement. The mailbox has its own daily limit too.
-- By default one person can ask for one code every 60 seconds; the values that this site needs are in `cycle.md`, "The sign-in codes". A code lasts one hour. The page takes codes of 6 to 8 digits.
+- By default one person can ask for one code every 60 seconds; the values that this site needs are in `install.md`, "The sign-in codes". A code lasts one hour. The page takes codes of 6 to 8 digits.
 - WITHOUT A SAVED SMTP the templates and the limit of emails cannot be edited: the panel shows them locked.
 
 Test with an address that has NEVER signed in, in Gmail and in Outlook. Look in the spam folder.
@@ -256,7 +256,7 @@ Publish only after a change inside `deploy/`. A change in Supabase is live at on
 
 BY HAND, the usual way: `https://app.netlify.com`, the project, `Deploys`, and drag the folder `deploy/` onto the box. A zip works too if `index.html` is at its root. With Claude in Chrome, make the zip in a temporary folder and upload it there.
 
-BY COMMAND, after the person has signed in once (`cycle.md`, "Signing in to the tools"):
+BY COMMAND, after the person has signed in once (`install.md`, "Connect the accounts"):
 
 ```
 npx netlify-cli deploy --prod --no-build --dir deploy --site <site name or id> --message "<what changed>"
@@ -323,10 +323,10 @@ Run `status.py` first. It separates the page, the database and the published cop
 | "Not saved" in the admin page | The session ended: sign in again. Or the function refused: look at `admins` |
 | The page did not change after publishing | The deploy went to another site, or was a draft: the last block of `status.py` |
 | "Site not available" on Netlify | The credits of the month ran out: "Publishing" |
-| "Access token not provided" | The login expired: `cycle.md`, "Signing in to the tools" |
+| "Access token not provided" | The login expired: `install.md`, "Connect the accounts" |
 | "Cannot prompt for input" or "Cannot use automatic login flow" | The login ran inside the assistant. Open a real window: the same section |
 | A command stays at "Initialising login role..." | Two were running at once. Stop them and run one |
-| Something covers the basket, "Powered by Netlify" | The badge of Netlify: `cycle.md`, "Netlify" |
+| Something covers the basket, "Powered by Netlify" | The badge of Netlify: `install.md`, "Netlify" |
 | Broken accents after a CLI run | The SQL was in the command and not in a UTF-8 file |
 | The report stops and names an anchor | `admin.html` changed one of its five strings: `reports/ORDERS REPORT GENERATOR.md` |
 | `ikea_check.py` has no stock for anything | IKEA changed its public client id. The script says where to find it |

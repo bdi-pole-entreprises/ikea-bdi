@@ -1,163 +1,19 @@
-# Installing, opening, running and closing a cycle
+# Opening, running and closing a cycle
 
-The life of a cycle: the accounts and the computer, closing the old cycle, opening the new one, its WhatsApp group and its messages, its deadline and its admins.
-On new accounts, start at "Installing from zero" and go on to "Closing and opening", Part 2. On accounts that work, start at "Closing and opening".
+The life of a cycle: closing the old cycle, opening the new one, its WhatsApp group and its messages, its deadline and its admins.
+On accounts that work, start at "Closing and opening". On new accounts, `install.md` comes first, and then "Closing and opening", Part 2.
 
-In this file: "Installing from zero", "Closing and opening", "The WhatsApp group and the messages", "The deadline and the admins".
+In this file: "Closing and opening", "The WhatsApp group and the messages", "The deadline and the admins".
 
 ## When to call another mode
 
 | If | Read also |
 |---|---|
+| a program or an account is missing on this computer | `install.md` |
 | a date is not chosen yet | `planning.md`. Never invent it to go on |
 | the catalogue of the year has to be fixed, always before the announcement | `catalogue.md` |
 | something has to be published, or a command of Supabase fails | `website.md` |
 | a payment or a refund of the cycle that ends is still open | `students.md`, before you close |
-
-
-## Installing from zero
-
-For a new team, a new account or a lost project. Do it with days to spare, never in the week of the announcement.
-The accounts belong to the BDI and not to a person. Nothing is transferred from a personal account.
-
-The person creates each account, accepts its terms and types every password. You guide, and you do the rest.
-
-### 1. The computer
-
-| Program | For | Check |
-|---|---|---|
-| Python 3.11 or later | The checks, the local page, the report | `python --version` |
-| Git | Downloading the code and saving each change | `git --version` |
-| Node.js 20 or later | `npx`, which runs the Supabase and Netlify tools | `node --version` |
-| Google Chrome | The dashboards, and the report's own test | |
-| Claude in Chrome | Filling the IKEA cart | The extension is connected |
-| Pillow, only for new photos | `product_photo.py` | `python -m pip install pillow` |
-
-The rest of the scripts use only what Python brings.
-
-#### Signing in to the tools
-
-The person signs in once for each tool, in a REAL terminal window and not through `!` nor through your own shell. The tools notice an assistant and refuse to ask anything. Open the window for them:
-
-```
-powershell -NoProfile -Command "Start-Process cmd -ArgumentList '/k','npx --yes supabase@2.109.1 login --agent no'"
-powershell -NoProfile -Command "Start-Process cmd -ArgumentList '/k','npx --yes netlify-cli login'"
-```
-
-They press Enter, sign in with the BDI's account in the browser and, for Supabase, copy the code back into the window. Nobody pastes a code or a token in the chat.
-The proof: `npx supabase@2.109.1 projects list` and `npx netlify-cli status`.
-
-#### The code
-
-It is at https://github.com/osmaza17/ikea-bdi, and anyone can read it. Only the people its owner invites can change it.
-
-```
-git clone https://github.com/osmaza17/ikea-bdi.git
-```
-
-A new team that wants its own copy presses `Fork` on that page, with the BDI's GitHub account, and clones the fork. Everything comes with it, this skill included.
-To write in the original instead, its owner adds them in `Settings`, `Collaborators`.
-
-To save a change:
-
-```
-git pull
-git add <file> <file>
-git diff --staged
-git commit -m "<what changed>"
-git push
-```
-
-`.gitignore` keeps exports and reports out, and it is only a net: `git diff --staged` is the check, because the repository is public.
-The repository and the site are two different things. A push does not publish, and a publication does not push.
-
-### 2. The mailbox
-
-A mailbox of the BDI, with two-step verification on. In Gmail, create an app password at https://myaccount.google.com/apppasswords.
-It is shown once. The person keeps it in the BDI's password manager and pastes it in Supabase in step 5.
-
-### 3. The Supabase project
-
-Create the account at https://supabase.com with that mailbox, then `New project`, in a region of western Europe.
-Keep the database password in the password manager.
-`<ref>` is the code in the address of the dashboard.
-
-### 4. The database
-
-```
-npx supabase@2.109.1 login
-npx supabase@2.109.1 link --project-ref <ref>
-npx supabase@2.109.1 db push --linked --dry-run
-npx supabase@2.109.1 db push --linked
-```
-
-The person runs `login`, in the window that "Signing in to the tools" explains. `link` replaces the old project of this folder.
-`link` and `db push` may ask for the database password. The person puts it in the variable `SUPABASE_DB_PASSWORD` of their terminal, never in the chat.
-The push creates the tables, the rules, the products, the prices, the steps and the FAQ, in a few seconds. The many `NOTICE ... does not exist, skipping` are normal.
-
-Tested on 22 December 2026 on a new, empty project of the free plan: every migration applied, 51 products, 13 questions of the FAQ, 5 steps, and the site CLOSED, because the date that the files bring is in the past.
-If a migration fails, read which one and correct the cause with a new project, because nothing is lost yet. Do not switch off a rule to get past it.
-The project can also be created by command: `npx supabase@2.109.1 projects create "<name>" --org-id <id> --region eu-west-3`, with the id that `orgs list` gives. The free plan allows two active projects.
-
-Then, in the SQL Editor:
-
-```sql
--- the migrations bring an invented address as a placeholder
-delete from public.admins;
-insert into public.admins (email) values ('<first admin>'), ('<second admin>');
--- closed until the rehearsal is done; the date is Paris time
-update public.settings
-   set deadline = timestamp '2027-01-01 20:00' at time zone 'Europe/Paris',
-       max_per_person = 300, delivery_fee_rate = 0.05;
-select * from public.admins;
-```
-
-### 5. The sign-in codes
-
-In `Authentication`, IN THIS ORDER, because the templates and the limit of emails stay locked until the SMTP is saved:
-
-1. `Emails`, `SMTP Settings`: on. Sender and user: the BDI mailbox. For Gmail, host `smtp.gmail.com`, port 465. The person pastes the app password. A yellow notice says that Gmail is for personal mail: it is expected, and the September 2026 cycle ran that way.
-2. `Emails`, `Templates`, "Confirm sign up" AND "Magic link or OTP": subject `Ton code BDI x IKEA`, and as body the whole file `supabase/email_templates/sign_in_code.html`, the same in both. It carries `{{ .Token }}`, which is where the code goes. That file was looked at in a browser, and NOT TESTED through a real mailbox.
-3. `Rate Limits`. The SMTP alone gives 30 emails per hour, and the students of one residence can share one IP address. The values of September 2026:
-
-| Limit | Value |
-|---|---|
-| Sending emails | 300 per hour |
-| Sign-ins and token refreshes | 300 per 5 minutes |
-| Token verifications | 300 per 5 minutes |
-| Sign-ups and sign-ins (OTP, magic link) | 300 per 5 minutes |
-| Minimum interval per user | 5 seconds |
-
-4. The length of the code needs nothing. A new project sends 8 digits, and the page takes from 6 to 8. It is in `Sign In / Providers`, `Email`, `Email OTP length`. With 8 the page checks the code by itself; with fewer, the student presses the button.
-
-Without the SMTP, Supabase writes only to the members of the project and refuses the rest, so a test with a real student address needs it.
-
-### 6. The page
-
-In the dashboard, copy the project URL and the PUBLISHABLE key. Paste them in `SUPABASE_URL` and `SUPABASE_ANON`, in `deploy/index.html` AND in `deploy/admin.html`.
-Then change the values of the cycle: "Part 2. Prepare, with the site closed".
-
-Run `python check_catalog.py` and `status.py`. The block ACCESS must be all OK before anybody receives the link.
-
-### 7. Netlify
-
-Create the account with the same mailbox. Drag `deploy/` onto the page. Change the name of the project BEFORE sharing the link.
-TURN OFF THE BADGE: a new free project shows "Powered by Netlify" over the basket of the page. `Project configuration`, `General`, `Powered by Netlify badge`. Then reload the page and see that it is gone.
-By command: `npx netlify-cli sites:create --name <name> --disable-linking`, and then "Publishing" of `website.md`.
-Put the new address in the `Site` link of `admin.html` and in the messages of `reports/build_orders_report.py`, and publish again: `website.md`, "Publishing".
-
-### 8. The rehearsal
-
-"Part 3. Rehearse". The site is not ready until a code has reached an address that had never signed in.
-
-### Handing over to the next team
-
-- Give them the accounts through the password manager, never through a chat. They change the passwords and the recovery phone.
-- Add their emails to `admins`, let them sign in, and only then delete those who leave.
-- Give them the address of the repository, https://github.com/osmaza17/ikea-bdi. This skill travels inside it. The reports and the exports of each cycle are not there, because they are private: hand them over apart.
-- Revoke the access tokens of the computers that stop working on it: Supabase `Account`, `Access Tokens`; Netlify `User settings`, `Applications`.
-- Tell them what is personal data and where the archive of each cycle is.
-- The bank is the Treasurer's. The account that the page shows is the one of the BDI, the same every year.
 
 
 ## Closing and opening
