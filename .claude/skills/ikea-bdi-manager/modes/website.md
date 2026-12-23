@@ -218,7 +218,7 @@ Test with an address that has NEVER signed in, in Gmail and in Outlook. Look in 
 The free plan promises no backup. Before a reset, a bulk change or a handover, export:
 
 - one table: Table Editor, the table, `Export`, CSV;
-- everything: `npx supabase@2.109.1 db dump --linked --data-only -f <private folder>/data.sql`. It may ask for the database password and for Docker. NOT TESTED here.
+- everything: `npx supabase@2.109.1 db dump --linked --data-only -f <private folder>/data.sql`. IT NEEDS DOCKER RUNNING: without it, it fails with `failed to connect to the docker API` and leaves an empty file (seen on 24 December 2026). Without Docker, export the tables with the queries above.
 
 An export holds personal data. Keep it private and delete it when it stops being useful.
 
