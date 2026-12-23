@@ -10,7 +10,7 @@ In this file: "Installing from zero", "Closing and opening", "The deadline and t
 | If | Read also |
 |---|---|
 | a date is not chosen yet | `planning.md`. Never invent it to go on |
-| the catalogue of the year has to be reviewed | `ikea.md`, "The catalogue" |
+| the catalogue of the year has to be fixed, always before the announcement | `catalogue.md` |
 | something has to be published, or a command of Supabase fails | `website.md` |
 | a payment or a refund of the cycle that ends is still open | `students.md`, before you close |
 
@@ -197,7 +197,7 @@ ON A NEW PROJECT, IN ITS FIRST CYCLE, there is nothing to close: start at "Part 
 
 ### Part 2. Prepare, with the site closed
 
-1. Catalogue and prices: `ikea.md`, "The catalogue".
+1. THE WHOLE CATALOGUE, fixed: `catalogue.md`, "Fixing the catalogue before the announcement", up to its gate. Without it there is no rehearsal and no announcement.
 2. The values of the cycle. In `deploy/index.html`:
 
 | Name | Example |

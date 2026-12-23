@@ -1,6 +1,6 @@
 ---
 name: ikea-bdi-manager
-description: "Runs the BDI's IKEA order site from end to end: Supabase (database, sign-in codes, admins), Netlify (publishing, rollback), the catalogue (add, remove or swap products, check prices and stock on ikea.fr), opening, closing or resetting a cycle, payments, the shopping list and the IKEA cart, the distribution and its offline report, helping the team decide (dates, storage, truck, fee, rules, logistics), installing everything from scratch on new accounts, and repairs. Use it for ANY request about the IKEA order, the IKEA x BDI website, its admin page or its database, in any language and even when no tool is named: 'add a product', 'quita este producto del catálogo', 'abre el pedido hasta el domingo', 'who has not paid?', 'mark these people as paid', 'sácame la lista de la compra', 'publica la página', 'the code does not arrive', 'nobody can sign in', 'prepare the February cycle', 'hand this over to the next team'."
+description: "Runs the BDI's IKEA order site from end to end: Supabase (database, sign-in codes, admins), Netlify (publishing, rollback), the catalogue (fix it before the announcement, add, remove or swap products, check prices and stock on ikea.fr), opening, closing or resetting a cycle, payments, the shopping list and the IKEA cart, the distribution and its offline report, helping the team decide (dates, storage, truck, fee, rules, logistics), installing everything from scratch on new accounts, and repairs. Use it for ANY request about the IKEA order, the IKEA x BDI website, its admin page or its database, in any language and even when no tool is named: 'add a product', 'quita este producto del catálogo', 'abre el pedido hasta el domingo', 'who has not paid?', 'mark these people as paid', 'sácame la lista de la compra', 'publica la página', 'the code does not arrive', 'nobody can sign in', 'prepare the February cycle', 'hand this over to the next team'."
 ---
 
 # IKEA x BDI manager
@@ -35,19 +35,20 @@ There is no server and no build step. The page talks to Supabase directly, so th
 
 ## Routing table
 
-Five general modes, in `modes/`. Each one holds everything about areas that go together. Match what the person says with a row, READ THAT FILE, and only then act.
+Six general modes, in `modes/`. Each one holds everything about areas that go together. Match what the person says with a row, READ THAT FILE, and only then act.
 
 | Mode | It covers | It starts with phrases like |
 |---|---|---|
 | `modes/planning.md` | Decisions: the calendar, store, storage, truck, fee, rules, the pickup day and its groups, and what to do when a plan breaks. Facts, options, one recommendation | "hazme el calendario", "¿qué día repartimos?", "is a truck worth it this time?", "¿subimos la fee?", "the truck is late, what do we do?" |
 | `modes/cycle.md` | New accounts and computers, handing over, closing a cycle and opening the next one by gates, the rehearsal, the deadline, the admins, following the open weeks | "set this up from scratch", "conecta mi ordenador", "cierra el ciclo", "prepare the February cycle", "cierra los pedidos el domingo a las 20:00", "añade a Ana como admin" |
-| `modes/ikea.md` | The catalogue and its prices, stock on ikea.fr, the final list, the cart and its double check, the invoice, the truck, the claim | "add this lamp", "quita la sartén", "is everything still on sale?", "llena el carrito", "does the cart match?", "faltan cosas en la entrega" |
+| `modes/catalogue.md` | What is sold and all its facts. ABOVE ALL BEFORE THE ANNOUNCEMENT, to fix the whole catalogue: check it against ikea.fr, add, remove, swap, prices, photos, stock, kits | "let's fix the catalogue", "actualiza el catálogo", "add this lamp", "quita la sartén", "is everything still on sale?", "IKEA has raised a price" |
+| `modes/ikea.md` | Buying: the final list, the cart and its double check, the invoice, the truck, the claim | "llena el carrito", "does the cart match?", "faltan cosas en la entrega" |
 | `modes/students.md` | Payments, who is missing, proofs, corrections, refunds, late orders, the pickup day, the admin page, the offline report, the final accounts | "han llegado estas transferencias", "who has not paid?", "how much do we owe Paul?", "hazme los grupos", "who has not collected?", "cierra las cuentas" |
 | `modes/website.md` | How the site works, changes of the page or of a table, SQL, backups, the FAQ and the emails with the code, publishing and undoing, repairs | "how does this work?", "cambia la FAQ", "how many sheets were ordered?", "publica la página", "vuelve a la versión de ayer", "no llega el código", "nobody can sign in" |
 
-THE MODES CALL EACH OTHER. Start with the one that owns what the person wants in the end, and read another as soon as the work enters its ground: "remove the lamp and publish it" starts in `ikea.md` and calls `website.md`.
+THE MODES CALL EACH OTHER. Start with the one that owns what the person wants in the end, and read another as soon as the work enters its ground: "remove the lamp and publish it" starts in `catalogue.md` and calls `website.md`.
 Each mode opens with the table "When to call another mode". Follow it without asking, keep the first task in mind, and come back to finish it.
-Do not read the five to be safe, and do not guess what is in one that you have not read.
+Do not read the six to be safe, and do not guess what is in one that you have not read.
 Tell the person in one short line which mode you are using, and when you call another.
 If no row fits, read `modes/website.md` and say what you are going to do before you do it.
 
@@ -80,6 +81,7 @@ NOTHING IS TRUE HERE UNTIL YOU HAVE SEEN IT. This rule has no exception for smal
 |---|---|
 | Changed a row | Read it again with a `select`, and look at the page that shows it |
 | Published | `status.py`, last block, and the live page open in a browser |
+| Fixed the catalogue | The gate of `catalogue.md`, line by line |
 | Added or changed a product | `check_catalog.py`, `status.py`, and its card in both languages |
 | Marked payments | Rows changed = transfers in the list, and the sum of both |
 | Moved the deadline | `status.py` and the countdown of the page |
@@ -123,7 +125,7 @@ This skill is part of the project, and a wrong instruction here is worse than no
 In the same change that alters one of these, correct the file that describes it:
 
 - a table, a column, a view, a function, a grant or a policy: `modes/website.md`;
-- a constant of `index.html` or `admin.html`: `website.md`, and `cycle.md` if it changes with the year. The shape of `catalog.json`: `ikea.md`;
+- a constant of `index.html` or `admin.html`: `website.md`, and `cycle.md` if it changes with the year. The shape of `catalog.json`: `catalogue.md`;
 - a command, a screen or a limit of Supabase or Netlify: `website.md` and `cycle.md`;
 - a rule of the operation, such as the fee, the refunds or the payment proof: the mode of that task;
 - a decision of the design, or its reason: `<CODE>/CLAUDE.md`;
@@ -131,6 +133,6 @@ In the same change that alters one of these, correct the file that describes it:
 
 Write the rule as it is now, without its history: history goes to the changelog.
 Lines marked NOT TESTED are honest gaps. Remove the mark only after you have done it and seen it work.
-A new task gets a row in the routing table and a section in the mode of its area. A new mode only for an area that none of the five covers.
+A new task gets a row in the routing table and a section in the mode of its area. A new mode only for an area that none of the six covers.
 Keep this file short: the detail goes in the modes.
 The notes in the folder above `<CODE>` that tell how the September 2026 cycle went are a record. Read them, and change one only when its author asks for exactly that.

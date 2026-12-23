@@ -18,7 +18,7 @@ Money is decided with the Treasurer, and the announcements with the VP Comm. Say
 
 | Decision | Where it goes | Mode |
 |---|---|---|
-| Products, prices | `catalog.json` and `products` | `ikea.md`, "The catalogue" |
+| Products, prices | `catalog.json` and `products` | `catalogue.md` |
 | Fee, cap | `settings`, and the two values of `index.html` | `website.md`, "Supabase", `cycle.md`, "Closing and opening" |
 | Deadline | `settings` | `cycle.md`, "The deadline and the admins" |
 | A rule of payment, refund or stock | The FAQ, in both languages, and the message to the students | `website.md`, "Supabase" |

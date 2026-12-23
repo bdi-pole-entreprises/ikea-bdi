@@ -9,7 +9,7 @@ In this file: "How the site is built", "Supabase", "Publishing", "When something
 
 | If | Read also |
 |---|---|
-| a product or a price is what changes | `ikea.md`, "The catalogue". It comes back here to publish |
+| a product or a price is what changes | `catalogue.md`. It comes back here to publish |
 | the change is the deadline, an admin, or something of the year | `cycle.md` |
 | the failure is one student's order or payment | `students.md` |
 | the accounts do not exist yet | `cycle.md`, "Installing from zero" |
@@ -314,7 +314,7 @@ Run `status.py` first. It separates the page, the database and the published cop
 | The countdown is wrong on one computer | The clock of that computer |
 | An admin sees "not authorised" | Their email in `admins`: another address, or a typing error |
 | An admin sees no orders | The tab of the cycle. After the reset, `Current` is hidden until the first order |
-| A price is not the one of the JSON | It is not an error: the table wins. `ikea.md`, "Prices" |
+| A price is not the one of the JSON | It is not an error: the table wins. `catalogue.md`, "Prices" |
 | A product is not on the page | `active` in the table, or its block in the JSON |
 | A student cannot edit | They confirmed the order, or the site is closed |
 | A basket lost a product | It was hidden or removed from the catalogue |
