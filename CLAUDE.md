@@ -94,5 +94,6 @@ IKEA blue `#0058A3`, yellow `#FFDB00`, ink `#111418`, paper `#F5F3EE`. Square co
 - `start-server.bat` opens the page on this computer. It does not load from a double click on the HTML file. Close the server afterwards: an old one that stays alive answers with an old page.
 - After every edit of the catalogue, `python check_catalog.py`. `catalog.json` holds 52 entries and 51 products: the extra one is the "No glasses" card.
 - Netlify rewrites a link and adds some tags to the published pages, so they are never identical to the files. The skill's `status.py` knows the difference.
+- `page_test.py`, of the skill, tests the pages with a simulated database, and `supabase/test_rules.sql` tests the rules on the real one and undoes itself. They are two because the page cannot prove a rule, and the database cannot prove a screen.
 - A push does not publish the site.
 - A change is finished when the skill, this file and `README.md` say the same as the code.

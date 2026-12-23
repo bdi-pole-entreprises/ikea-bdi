@@ -1132,7 +1132,7 @@ function changeQty(id, delta){
   refreshItem(id);
 }
 /* Retirer un seul article du panier (croix rouge dans le panneau latéral). */
-function removeItem(id){ if(CLOSED) return; delete cart[id]; refresh(); }
+function removeItem(id){ if(isLocked()) return; delete cart[id]; refresh(); }
 /* Vider le panier : bouton en deux temps (1er clic arme, 2e clic confirme), sans dialog du navigateur. */
 function clearCart(){ Object.keys(cart).forEach(k=>delete cart[k]); refresh(); }
 function requestClearCart(btn){

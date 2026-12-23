@@ -66,9 +66,10 @@ None of them writes in the database or publishes anything.
 | `scripts/product_photo.py` | Saves the photo of a product, in the format of the others |
 | `scripts/cart_list.py` | The final shopping list of the paid orders, with IKEA's money and the students' money kept apart |
 | `scripts/cycle_check.py` | The gates of closing a cycle and opening the next one |
+| `scripts/page_test.py` | The whole path of an order on the real pages with a simulated database: several students, prices, catalogue, marks and closing |
 | `scripts/ikea_cart.js` | Runs in the IKEA cart page: adds, reads, corrects and checks |
 
-Beside them: `python check_catalog.py` (the catalogue has no error), `python reports/build_orders_report.py` (the offline report), `start-server.bat` (the page on this computer).
+Beside them: `python check_catalog.py` (the catalogue has no error), `python reports/build_orders_report.py` (the offline report), `start-server.bat` (the page on this computer), and `supabase/test_rules.sql` (the access rules and the figures on the real database, in one statement that undoes itself).
 
 ## Prove it, every time
 
@@ -89,13 +90,13 @@ NOTHING IS TRUE HERE UNTIL YOU HAVE SEEN IT. This rule has no exception for smal
 | Added or changed a product | `check_catalog.py`, `status.py`, and its card in both languages |
 | Marked payments | Rows changed = transfers in the list, and the sum of both |
 | Moved the deadline | `status.py` and the countdown of the page |
-| Changed an access rule | `status.py`, block ACCESS, and the test as a student of `website.md`, "How the site is built" |
+| Changed an access rule | `status.py`, block ACCESS, and `supabase/test_rules.sql`, or the test as a student of `website.md`, "How the site is built", if there are orders |
 | Closed or opened a cycle | Every gate of its mode |
 | Changed the WhatsApp link | The button of the live page opens the group with the new name |
 | Adapted the messages | No square bracket left, and the closing date of `status.py` in all of them |
 | Wrote the list of payments | Its names = the confirmed or paid orders, and no amount in it |
 | Filled the cart | `CHECK` says EVERYTHING AGREES, after a reload |
-| Changed the page or a script | Do in a browser what the student does; run the script and its self-check |
+| Changed the page or a script | `page_test.py` ends with `FAILS: 0`; do in a browser what the student does; run the script and its self-check |
 | Helped to decide | Every figure says where it comes from, and the decision is written where it acts |
 | Repaired a failure | Make it fail first, then see the same steps work |
 

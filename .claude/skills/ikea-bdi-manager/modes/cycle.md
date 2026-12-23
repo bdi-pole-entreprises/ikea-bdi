@@ -74,7 +74,9 @@ ON A NEW PROJECT, IN ITS FIRST CYCLE, there is nothing to close: start at "Part 
 
 ### Part 3. Rehearse
 
-Set a date one hour ahead. The site is open to everybody during that hour, so do not share the link yet.
+Before you open anything, run `page_test.py` and `supabase/test_rules.sql`. They find most failures without a person, and the second one refuses to run once there are orders.
+
+Then set a date one hour ahead. The site is open to everybody during that hour, so do not share the link yet. The person types the codes, never Claude.
 
 - [ ] From a phone on mobile data, someone who has NEVER signed in receives the code, in Gmail and in Outlook.
 - [ ] They fill in the profile, make a basket and confirm it.

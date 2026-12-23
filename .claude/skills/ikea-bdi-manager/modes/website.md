@@ -247,7 +247,7 @@ Publish only after a change inside `deploy/`. A change in Supabase is live at on
 ### Before
 
 1. `python check_catalog.py` must say OK. With a broken `catalog.json` the page shows no product and nobody can sign in.
-2. If you changed `admin.html`: `python reports/build_orders_report.py --selftest`.
+2. If you changed `index.html` or `admin.html`: `python .claude/skills/ikea-bdi-manager/scripts/page_test.py`, which must end with `FAILS: 0`. If you changed `admin.html`, also `python reports/build_orders_report.py --selftest`.
 3. Look at the page on this computer: `start-server.bat`, or `python -m http.server 8791` INSIDE `deploy/`, then http://127.0.0.1:8791/. Opening the file directly does not work, because the catalogue does not load. Stop the server afterwards.
 4. `python .claude/skills/ikea-bdi-manager/scripts/status.py --offline` must say that `deploy/` holds only the files of the site.
 
@@ -255,7 +255,7 @@ Publish only after a change inside `deploy/`. A change in Supabase is live at on
 
 ### Publish
 
-BY HAND, the usual way: `https://app.netlify.com`, the project, `Deploys`, and drag the folder `deploy/` onto the box. A zip works too if `index.html` is at its root. With Claude in Chrome, make the zip in a temporary folder and upload it there.
+BY HAND, the usual way: `https://app.netlify.com`, the project, and drag the folder `deploy/` onto the box `Drop files to deploy`, at the left. A window shows what is going to be published: press `Publish new version`, because NOTHING IS PUBLISHED UNTIL THEN. A zip works too if `index.html` is at its root. With Claude in Chrome, make the zip in a temporary folder and upload it there.
 
 BY COMMAND, after the person has signed in once (`install.md`, "Connect the accounts"):
 

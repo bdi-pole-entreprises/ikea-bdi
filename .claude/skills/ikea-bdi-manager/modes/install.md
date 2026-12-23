@@ -114,7 +114,7 @@ There are seven stages, the same ones as in the handover report. "The computer" 
 
 ### Stage 1. The mailbox
 
-A mailbox of the BDI, with two-step verification on. In Gmail, create an app password at https://myaccount.google.com/apppasswords.
+A mailbox of the BDI, with two-step verification on. The person saves its backup codes, and the recovery email and phone are those of somebody who stays in the BDI. In Gmail, create an app password at https://myaccount.google.com/apppasswords.
 FIX THE PASSWORD OF THE MAILBOX FIRST: changing it later revokes every app password, and the codes stop. It happened on 24 12 2026. The way out is a new app password, pasted in `SMTP Settings`.
 It is shown once. The person keeps it in the BDI's password manager and pastes it in Supabase in stage 4.
 
@@ -167,7 +167,7 @@ ONLY SUPABASE IS NEEDED: it creates each code, sends it through the mailbox of s
 In `Authentication`, IN THIS ORDER, because the templates and the limit of emails stay locked until the SMTP is saved:
 
 1. `Emails`, `SMTP Settings`: on. Sender and user: the BDI mailbox. For Gmail, host `smtp.gmail.com`, port 465. The person pastes the app password. A yellow notice says that Gmail is for personal mail: it is expected, and the September 2026 cycle ran that way.
-2. `Emails`, `Templates`, "Confirm sign up" AND "Magic link or OTP": subject `Ton code BDI x IKEA`, and as body the whole file `supabase/email_templates/sign_in_code.html`, the same in both. It carries `{{ .Token }}`, which is where the code goes. That file was looked at in a browser, and NOT TESTED through a real mailbox.
+2. `Emails`, `Templates`, "Confirm sign up" AND "Magic link or OTP": subject `Ton code BDI x IKEA`, and as body the whole file `supabase/email_templates/sign_in_code.html`, the same in both. It carries `{{ .Token }}`, which is where the code goes. Tested on 24 December 2026 through a real mailbox: the code reached Gmail and an Outlook address of the school in seconds, in the inbox and not in spam.
 3. `Rate Limits`. The SMTP alone gives 30 emails per hour, and the students of one residence can share one IP address. The values of September 2026:
 
 | Limit | Value |
@@ -191,15 +191,25 @@ Run `python check_catalog.py` and `status.py`. The block ACCESS must be all OK b
 
 ### Stage 6. Netlify
 
-Create the account with the same mailbox. Drag `deploy/` onto the page. Change the name of the project BEFORE sharing the link.
+Create the account with the same mailbox. If the browser has a personal session of Netlify, sign out first. Drag `deploy/` onto the page, or a zip with `index.html` at its root. Change the name of the project BEFORE sharing the link.
 MAKE IT PUBLIC: a new project is PRIVATE, and only the team sees it. `Manage`, `General`, `Project visibility`, `Edit visibility`, `Customize this project's visibility`, `Public`, `Save`. The check: `status.py` reads the live page without any session, so its last block says OK.
 THE BADGE STAYS: since December 2026 only the paid plans can hide "Powered by Netlify". It takes the last 50 px of the bottom right corner, so `index.html` keeps the basket (`.mini`) and the foot of the cart (`.cart__foot`) 62 px above the edge. Do not hide it with code. After a change of the page, look at that corner with the basket open and closed.
 By command: `npx netlify-cli sites:create --name <name> --disable-linking`, and then "Publishing" of `website.md`.
 Put the new address in the `Site` link of `admin.html` and in the messages of `reports/build_orders_report.py`, and publish again: `website.md`, "Publishing".
 
-### Stage 7. The rehearsal
+### Stage 7. The tests and the rehearsal
 
-`cycle.md`, "Part 3. Rehearse". The site is not ready until a code has reached an address that had never signed in.
+1. `page_test.py` must end with `FAILS: 0`, and `supabase/test_rules.sql` must give the figure between brackets in each line. Both leave everything as it was.
+2. `cycle.md`, "Part 3. Rehearse", with a real person. THE PERSON TYPES THE SIGN-IN CODE: it is a key, and Claude does not type it, even when it can see it in the mailbox. So agree on a moment when they are there.
+
+The site is not ready until a code has reached an address that had never signed in.
+
+### The other two accounts
+
+The page works without them, so they can wait. The person types the passwords and the codes, solves the CAPTCHA and accepts the terms. Claude fills in the rest.
+
+- GITHUB: https://github.com/signup, with the same mailbox. Reloading the form empties it. Sign out of a personal account first.
+- IKEA FAMILY: a private account on ikea.com/fr, first name `BDI`, last name `CentraleSupélec`, address 1 rue Joliot-Curie, 91190 Gif-sur-Yvette, store Vélizy. No phone is needed. It has no password: IKEA sends a code to the mailbox, and it lasts 5 minutes.
 
 
 ## Handing over to the next team

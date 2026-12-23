@@ -91,6 +91,7 @@ and nothing else, so it can be dragged to Netlify as it is, with no copying step
 Everything OUTSIDE `deploy/` is working material that must never be published:
 
 - `supabase/`: schema migrations (the only source of the schema), `queries.sql` (exploitation queries), `email_templates/` (the email with the code)
+  `test_rules.sql`, which tests the access rules and the figures and undoes itself,
   and `reset_cycle.sql`, the once-a-cycle script that archives the closed cycle into `orders_archive`
   and empties `orders` for the new one.
 - `reports/`: `build_orders_report.py`, which builds one self-contained interactive HTML report of
@@ -106,7 +107,7 @@ Everything OUTSIDE `deploy/` is working material that must never be published:
   leftovers (an old, unrelated `catalog.json`, `tools/`, the loose `q_*.sql` queries) on 22 12 2026.
 - `check_catalog.py`: checks `deploy/catalog.json` and counts its products. `start-server.bat` runs it.
 - `.claude/skills/ikea-bdi-manager/`: the skill with which Claude Code runs the whole operation. `SKILL.md` has
-  the routing table, `modes/` eight general modes that call each other, `messages.md` the models of the emails and messages of a cycle, and `scripts/` six small programs. Start with
+  the routing table, `modes/` eight general modes that call each other, `messages.md` the models of the emails and messages of a cycle, and `scripts/` seven small programs. Start with
   `python .claude/skills/ikea-bdi-manager/scripts/status.py`, which checks everything and changes nothing.
 - `CLAUDE.md` (the reasons behind each decision, which Claude Code reads by itself), `README.md`, `start-server.bat` and `.gitignore`.
 
