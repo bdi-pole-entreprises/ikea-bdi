@@ -135,6 +135,7 @@ insert into public.admins (email) values ('...') on conflict do nothing;
 delete from public.admins where email = '...';
 ```
 
+Add everybody who may help on the day of the distribution, or at least the essential people. Remove those who leave.
 It works at once. An admin sees the email, the phone and the room of every student: tell them.
 
 ### While the orders are open
