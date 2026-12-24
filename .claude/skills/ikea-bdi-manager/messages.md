@@ -23,7 +23,7 @@ What is in capitals between square brackets changes each cycle. Never write a re
 > - Send the proof of the transfer, as a PDF of your bank, in a private message to the VP Rel'Ent: [NAME AND PHONE]. If your bank gives no PDF, send a screenshot.
 > - If your bank charges you a fee, or does not let you send the transfer, write to us BEFORE you send it.
 > - The maximum is [CAP] € per person.
-> - The IKEA slot in the programme of integration week is a pickup on campus, and not a trip to the store.
+> - You collect your order on [DAY AND TIME OF THE DISTRIBUTION], at [PLACE]. The IKEA slot in the programme of integration week is this pickup on campus, and not a trip to the store. If you arrive later, we give it to you later.
 >
 > Any question? Join our WhatsApp group: [LINK OF THE GROUP]
 >
@@ -98,6 +98,8 @@ It is in French, because the DPIET works in French.
 > Pour la semaine d'intégration de [MOIS], nous aurions besoin de la salle de musique du bâtiment Bouygues (E.009, la deuxième depuis l'entrée), du [DÉBUT] au [FIN], pour stocker la commande.
 >
 > La livraison par camion est prévue le [JOUR DU CAMION] au matin. Le camion déchargera à l'entrée du bâtiment Bouygues, 1 rue Joliot-Curie.
+>
+> La distribution aura lieu le [JOUR DE LA DISTRIBUTION], de [HEURE] à [HEURE], devant la salle. Les nouveaux étudiants n'auront pas encore leur carte : pourriez-vous autoriser leur accès au bâtiment ce jour-là, et le nôtre à partir de [HEURE] ?
 >
 > La commande représente environ [NOMBRE] cartons. Nous rendrons la salle vide et propre.
 >
