@@ -49,7 +49,7 @@ In September 2026 the goods cost 4550.17 €. The fee and the rounding left 298.
 | Out of stock? | Refund. Only another colour at the same price is a swap | Looking for substitutes takes hours of messages |
 | Someone arrives early? | They wait. Exceptions in private | Sheets and towels can be given before |
 | Cash? | The last resort, after an intermediary | The BDI pays IKEA before it has the money |
-| Where to store? | September: the room of someone who arrives late and agrees. February: the music room of Bouygues, near the entrance (E.008 or E.009, the DPIET confirms the number), asked to the DPIET, with the distribution right in front of it, beside the museum. If they refuse, Césal lent a common room of Résidence 1 in February 2026: direction@cesal.fr | It must exist BEFORE the truck is ordered. The DPIET refuses vague or late requests |
+| Where to store? | September: the room of someone who arrives late and agrees. February: the music room of Bouygues, E.009, the second one from the entrance, asked to the DPIET (the truck unloads at the entrance of Bouygues, 1 rue Joliot-Curie), with the distribution right in front of it, beside the museum. If they refuse, Césal lent a common room of Résidence 1 in February 2026: direction@cesal.fr | It must exist BEFORE the truck is ordered. The DPIET refuses vague or late requests |
 | Bags ready, or picked on the spot? | Ready, if there are people the day before | More work before, faster pickup |
 
 ## Does the fee pay the truck?
