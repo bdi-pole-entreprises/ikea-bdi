@@ -95,7 +95,7 @@ It is in French, because the DPIET works in French.
 >
 > Nous sommes le Bureau de l'International (BDI) de CentraleSupélec. Deux fois par an, nous organisons une commande groupée chez IKEA pour les nouveaux étudiants internationaux, afin qu'ils trouvent à leur arrivée des draps, des serviettes et du matériel de cuisine.
 >
-> Pour la semaine d'intégration de [MOIS], nous aurions besoin de la salle de musique du bâtiment Bouygues, du [DÉBUT] au [FIN], pour stocker la commande.
+> Pour la semaine d'intégration de [MOIS], nous aurions besoin de la salle de musique du bâtiment Bouygues proche de l'entrée (E.008 ou E.009, sauf erreur), du [DÉBUT] au [FIN], pour stocker la commande.
 >
 > La livraison par camion est prévue le [JOUR DU CAMION] au matin. Pourriez-vous nous confirmer l'adresse exacte à donner au transporteur et l'entrée à utiliser ?
 >
