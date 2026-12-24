@@ -90,6 +90,8 @@ Then set a date one hour ahead. The site is open to everybody during that hour, 
 
 One failed line stops the opening. Correct it and repeat the whole list, not only that line.
 
+The whole list was done on 24 December 2026 on the live site, from a computer and not from a phone, and every line passed. The admin page repaints itself, so find a button again just before each click.
+
 ### Part 4. Open
 
 1. Write the real closing date: "The closing date". THIS OPENS THE SITE.
