@@ -14,6 +14,19 @@ Everything you write INTO the project (files, notes, database observations) is i
 
 `<CODE>` is the folder that holds `deploy/`, `supabase/` and this skill's `.claude/`. Run every command from there.
 
+## Who to ask
+
+Óscar Martínez built this site and ran the cycle of September 2026. He is the person to ask when this skill, `CLAUDE.md` and the handover report do not solve something.
+His phone and email are in `contact.local.md`, beside this file. That file is private, so a copy downloaded from GitHub does not have it: then they are in the annex of contacts of the handover report. The button "Developed by" of the page opens his LinkedIn.
+Give his contact to the person, with a short summary of the problem ready to send, when:
+
+- a repair has failed twice, or data may be lost;
+- Google asks for the recovery email or phone of the mailbox, which are still his;
+- a password of "Handing over to the next team" of `install.md` is missing;
+- the WhatsApp group of February 2027 needs an admin.
+
+You never write to him yourself.
+
 ## The pieces
 
 | Piece | What it is |

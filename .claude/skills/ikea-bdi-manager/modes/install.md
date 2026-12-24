@@ -213,7 +213,10 @@ The page works without them, so they can wait. The person types the passwords an
 
 ## Handing over to the next team
 
-- Give them the accounts through the password manager, never through a chat. They change the passwords and the recovery phone.
+- Give them these six things, through the password manager and never through a chat, and check them one by one: the password of the mailbox; its backup codes; the password of the Supabase account; the password of the database, which is another one; the password of Netlify; the password of GitHub. IKEA Family has none, and the app password is already in Supabase. For February 2027 Óscar gives them together with the handover report.
+- They may change them, but A NEW PASSWORD OF THE MAILBOX revokes the app password, and the codes stop: stage 1.
+- The recovery email and phone of the mailbox are still Óscar's, by his decision of 24 December 2026. When somebody of the BDI takes them, correct this line and "Who to ask" of `SKILL.md`.
+- Make them admins of the WhatsApp group of the cycle. Óscar created the one of February 2027, so he does it.
 - Add their emails to `admins`, let them sign in, and only then delete those who leave.
 - Give them the address of the repository, https://github.com/bdi-pole-entreprises/ikea-bdi. This skill travels inside it. The reports and the exports of each cycle are not there, because they are private: hand them over apart.
 - Revoke the access tokens of the computers that stop working on it: Supabase `Account`, `Access Tokens`; Netlify `User settings`, `Applications`.

@@ -27,7 +27,7 @@ Each cycle has its own group, so that nobody reads the dates of the previous one
 5. PROVE IT on the live page, in French and in English: the button opens WhatsApp with the NAME of the new group. The name is the proof, because an old link opens too. Do not join.
 6. Ask the person to revoke the link of the group of the last cycle, with `Reset link`: the old one can still be read in the history of the repository.
 
-Done on 24 December 2026 with the group of February 2027: the button of the live page opens it by its name. Nobody has asked to join yet, so the approval of a new member is NOT TESTED.
+Done on 24 December 2026 with the group of February 2027: the button of the live page opens it by its name. Its first admin is Óscar, who makes the next team admins. The link of September 2026 was revoked the same day. Nobody has asked to join yet, so the approval of a new member is NOT TESTED.
 
 
 ## The messages for the VP Comm
