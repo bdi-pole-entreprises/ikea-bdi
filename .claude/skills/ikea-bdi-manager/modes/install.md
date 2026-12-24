@@ -217,8 +217,8 @@ The page works without them, so they can wait. The person types the passwords an
 - They may change them, but A NEW PASSWORD OF THE MAILBOX revokes the app password, and the codes stop: stage 1.
 - The recovery email and phone of the mailbox are still Óscar's, by his decision of 24 December 2026. When somebody of the BDI takes them, correct this line and "Who to ask" of `SKILL.md`.
 - Make them admins of the WhatsApp group of the cycle. Óscar created the one of February 2027, so he does it.
-- Add their emails to `admins`, let them sign in, and only then delete those who leave.
-- Give them the address of the repository, https://github.com/bdi-pole-entreprises/ikea-bdi. This skill travels inside it. The reports and the exports of each cycle are not there, because they are private: hand them over apart.
+- Add their emails to `admins`, let them sign in, and only then delete those who leave. Since 24 December 2026 Óscar is the only one there; stage 3 of the report lists the 44 members of 2026.
+- Give them the address of the repository, https://github.com/bdi-pole-entreprises/ikea-bdi. This skill travels inside it. The handover report is there too, in PDF. The reports of the orders and the exports of each cycle are not there, because they are private: hand them over apart.
 - Revoke the access tokens of the computers that stop working on it: Supabase `Account`, `Access Tokens`; Netlify `User settings`, `Applications`.
 - Tell them what is personal data and where the archive of each cycle is.
 - The bank is the Treasurer's. The account that the page shows is the one of the BDI, the same every year.

@@ -10,6 +10,7 @@ THE EASIEST WAY TO WORK ON IT is to open [Claude Code](https://claude.com/claude
 The skill in `.claude/skills/ikea-bdi-manager/` loads by itself and knows every task, from installing it on new accounts to filling the IKEA cart.
 
 THIS REPOSITORY IS PUBLIC. No personal data of a student ever enters it: no export, no report, no name.
+THE HANDOVER REPORT, which explains the whole operation, is `BDI-IKEA-Order-Handover-Report.pdf`, in this folder. It is generated outside the repository, so do not edit it here.
 The documents that this file places "one level up" (the orders reports, the notes) are private and are not here.
 A push does not publish the site.
 

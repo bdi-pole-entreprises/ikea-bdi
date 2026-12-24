@@ -3,6 +3,8 @@
 *.xlsx
 *.eml
 *.pdf
+# the handover report, public by decision of Óscar on 24 12 2026
+!/BDI-IKEA-Order-Handover-Report.pdf
 /reports/*.html
 *orders*report*.html
 before*.json

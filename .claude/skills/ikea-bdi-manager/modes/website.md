@@ -218,7 +218,14 @@ Test with an address that has NEVER signed in, in Gmail and in Outlook. Look in 
 The free plan promises no backup. Before a reset, a bulk change or a handover, export:
 
 - one table: Table Editor, the table, `Export`, CSV;
-- everything: `npx supabase@2.109.1 db dump --linked --data-only -f <private folder>/data.sql`. IT NEEDS DOCKER RUNNING: without it, it fails with `failed to connect to the docker API` and leaves an empty file (seen on 24 December 2026). Without Docker, export each table as CSV, or put `select jsonb_agg(to_jsonb(t)) from public.<table> t;` in a file and run `npx supabase@2.109.1 db query --linked -o json -f <file>`, tested with `products`.
+- everything: with Docker Desktop running, `npx supabase@2.109.1 db dump --linked --data-only --use-copy -f <private folder>/data.sql`. The first time it downloads an image of 3 GB and takes about a minute. Without Docker it fails with `failed to connect to the docker API` and leaves an empty file, so open the file and look for its `COPY "public"` blocks. Without Docker, export each table as CSV, or put `select jsonb_agg(to_jsonb(t)) from public.<table> t;` in a file and run `npx supabase@2.109.1 db query --linked -o json -f <file>`.
+
+TO RESTORE, tested on 24 December 2026 in an empty local database: the same rows, rules and permissions as the live one, and `test_rules.sql` right.
+
+1. THE STRUCTURE COMES FROM THE MIGRATIONS, NEVER FROM A DUMP OF THE SCHEMA. Restoring that dump let a student change `collected_at`, `payment_method`, `issue_ids` and `Observations`, because Supabase adds its default permissions and the dump does not take them away.
+2. Create a new project with "Grant API access to new tables automatically" ticked, and run `npx supabase@2.109.1 db push`. In a local database, `auto_expose_new_tables = true` in `config.toml` is that box.
+3. Load only the `COPY "public"...` blocks of `data.sql`, in one transaction, after `SET session_replication_role = replica;` and a `TRUNCATE` of those tables, because the migrations already bring products and texts. If there are orders, the blocks `auth.users` and `auth.identities` come first. A restore with real orders is NOT TESTED.
+4. Run `supabase/test_rules.sql`: no `FAIL`. It only runs while `orders` is empty.
 
 An export holds personal data. Keep it private and delete it when it stops being useful.
 
