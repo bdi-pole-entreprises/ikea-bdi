@@ -411,7 +411,7 @@
 <section class="hero">
   <div class="wrap hero__inner">
     <div>
-      <p class="eyebrow" data-i18n="hero_eyebrow">BDI × IKEA · Nouveaux internationaux 2026–27</p>
+      <p class="eyebrow" data-i18n="hero_eyebrow">BDI × IKEA · Nouveaux internationaux 2027–28</p>
       <h1 data-i18n="hero_title">Ta rentrée,<br>en kit.</h1>
       <p data-i18n="hero_sub">Catalogue choisi pour ta chambre à Césal. Compose ta liste, commande en ligne et récupère à ton arrivée. Aucun compte à créer.</p>
       <a class="hero__cta" href="#catalogue">
@@ -582,7 +582,7 @@ const GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 const I18N = {
   fr:{
-    cart:'Panier', hero_eyebrow:'BDI × IKEA · Nouveaux internationaux 2026–27',
+    cart:'Panier', hero_eyebrow:'BDI × IKEA · Nouveaux internationaux 2027–28',
     hero_title:'Ta rentrée,<br>en kit.',
     hero_sub:"Catalogue choisi pour ta chambre à Césal. Compose ta liste, commande en ligne et récupère à ton arrivée. Aucun compte à créer.",
     hero_cta:'Voir le catalogue',
@@ -685,7 +685,7 @@ const I18N = {
     faq12_a:"Une seule commande groupée livrée au campus : pas de compte IKEA, pas d'adresse française, pas de créneau de livraison à gérer. Tout t'attend à ton arrivée."
   },
   en:{
-    cart:'Cart', hero_eyebrow:'BDI × IKEA · New international students 2026–27',
+    cart:'Cart', hero_eyebrow:'BDI × IKEA · New international students 2027–28',
     hero_title:'Your move-in,<br>flat-packed.',
     hero_sub:'A catalogue picked for your room at Césal. Build your list, order online and collect on arrival. No account to create.',
     hero_cta:'Browse the catalogue',
@@ -842,7 +842,7 @@ function applyLockUI(){ document.body.classList.toggle('is-closed', isLocked());
 /* Virement details. Real IBAN set on 03 07 2026; confirm the account holder with the tresorerie. */
 const PAY_IBAN = 'FR76 3000 3027 1700 0500 5633 330';
 const PAY_BENEFICIARY = 'BDI CentraleSupélec';
-const PAY_REF_PREFIX = 'IKEA 202627';
+const PAY_REF_PREFIX = 'IKEA 202728';
 function payRef(){ return `${PAY_REF_PREFIX} ${profile ? (profile.first_name+' '+profile.last_name) : (userEmail||'')}`.trim(); }
 /* Sous-total (precios redondeados) + frais de livraison (porcentaje de settings) = total a pagar. */
 function cartSubtotal(){

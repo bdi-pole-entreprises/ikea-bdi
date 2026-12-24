@@ -1,7 +1,7 @@
 """The checks of closing a cycle and opening the next one. It only reads.
 
-    python cycle_check.py before --label 2026-27-S8 --save before.json   can this cycle be closed?
-    python cycle_check.py after  --label 2026-27-S8 --saved before.json  did the reset do exactly that?
+    python cycle_check.py before --label 2027-28-S8 --save before.json   can this cycle be closed?
+    python cycle_check.py after  --label 2027-28-S8 --saved before.json  did the reset do exactly that?
     python cycle_check.py open   [--saved before.json]                   can the site be opened?
     python cycle_check.py demo                                           self-check, touches nothing
 

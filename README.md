@@ -13,8 +13,8 @@ THIS REPOSITORY IS PUBLIC. No personal data of a student ever enters it: no expo
 The documents that this file places "one level up" (the orders reports, the notes) are private and are not here.
 A push does not publish the site.
 
-Website for the BDI's IKEA collective purchase for the new international students
-2026-27. It replaces last year's Google Form. Published on Netlify.
+Website for the BDI's IKEA collective purchase for the new international students,
+in September and in February. It replaces the old Google Form. Published on Netlify.
 
 The frontend is `index.html` (inline CSS and JS, no build or frameworks), which reads the products
 from `catalog.json`. It is connected to Supabase for OTP-code authentication and order saving. The only

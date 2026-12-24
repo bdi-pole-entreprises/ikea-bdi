@@ -116,7 +116,7 @@ order by category, id;
 -- 9) PAYMENT TRACKING: who has CONFIRMED their order (order_confirmed, the person ticks it on the
 --    site; their order locks and the amount freezes) versus who is CONFIRMED by the BDI (paid).
 --    Those who confirmed but are not yet 'paid' are the exact payments to look for in the bank:
---    total_charged is the amount they must have transferred, with the reference "IKEA 202627 Name".
+--    total_charged is the amount they must have transferred, with the reference "IKEA 202728 Name".
 select
   o.email,
   o.name,

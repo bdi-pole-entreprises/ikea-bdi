@@ -39,7 +39,7 @@ ON A NEW PROJECT, IN ITS FIRST CYCLE, there is nothing to close: start at "Part 
 ### Part 1. Close
 
 1. Ask the person to confirm that the cycle is over: bundles collected, refunds paid, accounts settled with the Treasurer. NEVER in the middle of a cycle.
-2. Choose the label of the cycle that ENDS, one that nobody used: `2026-27` is September 2026, so February 2027 can be `2026-27-S8`.
+2. Choose the label of the cycle that ENDS, one that nobody used: `2026-27` is September 2026, and February 2027 will be `2027-28-S8`, with the year that its page shows.
 3. ADMINS FIRST. The reset deletes every account whose email is not in `admins`: "The admins".
 4. GATE 1. Read each `WARN` to the person: those are people who have not paid or not collected.
 5. Freeze the report: `python reports/build_orders_report.py`, then rename `IKEA orders report.html` with the label. Open it and count the orders: the same number as gate 1. It is private.
@@ -59,8 +59,8 @@ ON A NEW PROJECT, IN ITS FIRST CYCLE, there is nothing to close: start at "Part 
 
 | Name | Example |
 |---|---|
-| `hero_eyebrow`, three times | `Nouveaux internationaux 2026–27`, and its English |
-| `PAY_REF_PREFIX` | `IKEA 202627`. A NEW ONE EACH CYCLE, such as `IKEA 202627S8`: it tells the transfers apart |
+| `hero_eyebrow`, three times | `Nouveaux internationaux 2027–28`, and its English |
+| `PAY_REF_PREFIX` | `IKEA 202728`, the one of February 2027. A NEW ONE EACH CYCLE, such as `IKEA 202728S9` for September 2027: it tells the transfers apart |
 | `PAY_IBAN`, `PAY_BENEFICIARY` | NOTHING TO CHANGE: the account of the BDI is the same every year. If someone asks you to change it, the Treasurer confirms it first, in person |
 | The link `https://chat.whatsapp.com/...` | The invitation to the new group, which the team creates: `comm.md`, "The group and its link". February 2027 has its own already. Gate 4 fails if a placeholder is there |
 | `MAX_PER_PERSON`, `DELIVERY_FEE_RATE` | The same as in `settings` |
