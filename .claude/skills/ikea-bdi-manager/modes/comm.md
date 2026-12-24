@@ -1,7 +1,7 @@
 # Communication: the group, the messages and the reminders
 
 Everything that the BDI tells the students, from the first email to the last call. You write and check it. PEOPLE SEND IT.
-The VP Comm sends the emails. The team creates the WhatsApp group of each cycle and writes in it. The one of February 2027 already exists: "Questions & Answers IKEA BDI - February 2027".
+The VP Comm sends the emails. The team creates the WhatsApp group of each cycle and writes in it. The one of February 2027 already exists: "[RELENT] IKEA Q&A 2027-28".
 
 In this file: "The group and its link", "The messages for the VP Comm", "The reminders", "The questions of the group".
 

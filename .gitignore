@@ -16,4 +16,3 @@ supabase/.temp/
 __pycache__/
 *.pyc
 .claude/settings.local.json
-contact.local.md

@@ -17,7 +17,12 @@ Everything you write INTO the project (files, notes, database observations) is i
 ## Who to ask
 
 Óscar Martínez built this site and ran the cycle of September 2026. He is the person to ask when this skill, `CLAUDE.md` and the handover report do not solve something.
-His phone and email are in `contact.local.md`, beside this file. That file is private, so a copy downloaded from GitHub does not have it: then they are in the annex of contacts of the handover report. The button "Developed by" of the page opens his LinkedIn.
+
+- Email: oscar.martnz1217@gmail.com
+- Phone and WhatsApp: +34 608 337 872
+- LinkedIn: the button "Developed by" of the page
+
+He chose to publish them here. The rule about personal data stands for everybody else.
 Give his contact to the person, with a short summary of the problem ready to send, when:
 
 - a repair has failed twice, or data may be lost;
