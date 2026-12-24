@@ -27,7 +27,7 @@ In this file: "How the site is built", "Supabase", "Publishing", "When something
 - `admin.html`: the team's page. It holds no data: everything arrives after a sign-in.
 - `images/`: product photos. `assets/`: logos and the hero photo.
 
-Outside `deploy/`, never published: `supabase/` (migrations, `queries.sql`, `reset_cycle.sql`), `reports/`, `check_catalog.py`, `start-server.bat`, `.claude/`.
+Outside `deploy/`, never published: `supabase/` (migrations, `queries.sql`, `reset_cycle.sql`, `test_rules.sql`), `reports/`, `check_catalog.py`, `start-server.bat`, `.claude/`.
 
 The only dependency is `supabase-js` v2, loaded from a CDN. Do not add a framework or a build step.
 
@@ -107,7 +107,7 @@ rollback;
 
 ### How an order moves
 
-1. The student types an email and receives a code of 6 to 8 digits. A new account gets the "Confirm signup" email, a known one the "Magic link" email.
+1. The student types an email and receives a code of 6 to 8 digits. A new account gets the "Confirm sign up" email, a known one the "Magic link or OTP" email.
 2. They fill in five mandatory fields. Those identify the order, because any email address is accepted.
 3. The basket saves itself, 0.8 seconds after each change.
 4. They tick "I confirm my order". The page locks and shows the amount, the IBAN and the reference.
@@ -206,9 +206,9 @@ Only ASCII in values that the CLI sends: it breaks emoji.
 In `Authentication`:
 
 - SMTP: the mailbox that sends the codes. Without your own SMTP, Supabase writes only to the members of the project, at 2 emails per hour.
-- TEMPLATES "Confirm signup" AND "Magic link": both must contain `{{ .Token }}`, because new and known students receive different ones. Their body is `supabase/email_templates/sign_in_code.html`: change the file first, and paste it in both.
+- TEMPLATES "Confirm sign up" AND "Magic link or OTP": both must contain `{{ .Token }}`, because new and known students receive different ones. Their body is `supabase/email_templates/sign_in_code.html`: change the file first, and paste it in both.
 - RATE LIMITS: with your own SMTP the default is 30 emails per hour. Raise it before the announcement. The mailbox has its own daily limit too.
-- By default one person can ask for one code every 60 seconds; the values that this site needs are in `install.md`, "The sign-in codes". A code lasts one hour. The page takes codes of 6 to 8 digits.
+- By default one person can ask for one code every 60 seconds; the values that this site needs are in `install.md`, "Stage 4. The sign-in codes". A code lasts one hour. The page takes codes of 6 to 8 digits.
 - WITHOUT A SAVED SMTP the templates and the limit of emails cannot be edited: the panel shows them locked.
 
 Test with an address that has NEVER signed in, in Gmail and in Outlook. Look in the spam folder.
@@ -257,7 +257,7 @@ Publish only after a change inside `deploy/`. A change in Supabase is live at on
 
 BY HAND, the usual way: `https://app.netlify.com`, the project, and drag the folder `deploy/` onto the box `Drop files to deploy`, at the left. A window shows what is going to be published: press `Publish new version`, because NOTHING IS PUBLISHED UNTIL THEN. A zip works too if `index.html` is at its root. With Claude in Chrome, make the zip in a temporary folder and upload it there.
 
-BY COMMAND, after the person has signed in once (`install.md`, "Connect the accounts"):
+BY COMMAND, after the person has signed in once (`install.md`, "Connect the accounts"). FIRST `npx netlify-cli status`: the email has to be the one of the BDI, because a computer can keep a personal session, and that one does not see this site.
 
 ```
 npx netlify-cli deploy --prod --no-build --dir deploy --site <site name or id> --message "<what changed>"
