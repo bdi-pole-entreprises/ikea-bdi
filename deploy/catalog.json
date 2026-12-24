@@ -1,5 +1,5 @@
 {
-  "version": "sept-2026-v3",
+  "version": "feb-2027-v1",
   "categories": [
     { "id": "bedroom", "fr": "Chambre", "en": "Bedroom" },
     { "id": "bathroom", "fr": "Salle de bain", "en": "Bathroom" },
@@ -147,17 +147,6 @@
       "url": "https://www.ikea.com/fr/fr/p/koppla-bloc-multiprise-6pr-interrupteur-blanc-20412024/",
       "name": { "fr": "Multiprise 6 prises", "en": "Power strip, 6 sockets" },
       "size": { "fr": "Lot de 2 · interrupteur", "en": "Pack of 2 · switch" }
-    },
-    {
-      "id": "power-strip-2-koppla",
-      "cat": "living-room",
-      "sw": "KOPPLA",
-      "ikea_price": 1.99,
-      "icon": "box",
-      "img": "images/regleta-2.webp",
-      "url": "https://www.ikea.com/fr/fr/p/koppla-multiprise-2-prises-blanc-60412022/",
-      "name": { "fr": "Multiprise 2 prises", "en": "Power strip, 2 sockets" },
-      "size": { "fr": "", "en": "" }
     },
     {
       "id": "drying-rack-frost",
@@ -426,7 +415,7 @@
       "id": "cutlery-set-mopsig",
       "cat": "kitchen",
       "sw": "MOPSIG",
-      "ikea_price": 4.99,
+      "ikea_price": 3.99,
       "icon": "kitchen",
       "img": "images/cuberteria-mopsig.webp",
       "url": "https://www.ikea.com/fr/fr/p/mopsig-menagere-16-pieces-00343003/",
@@ -514,7 +503,7 @@
       "id": "frying-pan-middagsmat",
       "cat": "kitchen",
       "sw": "MIDDAGSMAT",
-      "ikea_price": 9.99,
+      "ikea_price": 7.99,
       "icon": "kitchen",
       "img": "images/sarten-middagsmat.webp",
       "url": "https://www.ikea.com/fr/fr/p/middagsmat-poele-revetement-anti-adherent-acier-inoxydable-00545218/",
@@ -553,17 +542,6 @@
       "url": "https://www.ikea.com/fr/fr/p/stralfena-cuillere-pour-cuisiner-bouleau-massif-20603288/",
       "name": { "fr": "Cuillère en bois", "en": "Cooking spoon" },
       "size": { "fr": "29 cm", "en": "29 cm" }
-    },
-    {
-      "id": "spatula-gubbrora",
-      "cat": "kitchen",
-      "sw": "GUBBRÖRA",
-      "ikea_price": 1.49,
-      "icon": "kitchen",
-      "img": "images/espatula-gubbrora.webp",
-      "url": "https://www.ikea.com/fr/fr/p/gubbroera-spatule-en-silicone-vert-blanc-70527348/",
-      "name": { "fr": "Spatule en silicone", "en": "Silicone spatula" },
-      "size": { "fr": "25 cm · vert/blanc", "en": "25 cm · green/white" }
     },
     {
       "id": "dish-drainer-flundra",

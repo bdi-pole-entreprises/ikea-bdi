@@ -62,7 +62,7 @@ ON A NEW PROJECT, IN ITS FIRST CYCLE, there is nothing to close: start at "Part 
 | `hero_eyebrow`, three times | `Nouveaux internationaux 2026–27`, and its English |
 | `PAY_REF_PREFIX` | `IKEA 202627`. A NEW ONE EACH CYCLE, such as `IKEA 202627S8`: it tells the transfers apart |
 | `PAY_IBAN`, `PAY_BENEFICIARY` | NOTHING TO CHANGE: the account of the BDI is the same every year. If someone asks you to change it, the Treasurer confirms it first, in person |
-| `https://chat.whatsapp.com/PUT_THE_NEW_GROUP_HERE` | The invitation to the new group, which the team creates: `comm.md`, "The group and its link". Gate 4 fails while the placeholder is there |
+| The link `https://chat.whatsapp.com/...` | The invitation to the new group, which the team creates: `comm.md`, "The group and its link". February 2027 has its own already. Gate 4 fails if a placeholder is there |
 | `MAX_PER_PERSON`, `DELIVERY_FEE_RATE` | The same as in `settings` |
 
    In `deploy/catalog.json`: a new `version`, such as `feb-2027-v1`.

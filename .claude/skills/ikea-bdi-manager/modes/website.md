@@ -257,7 +257,7 @@ Publish only after a change inside `deploy/`. A change in Supabase is live at on
 
 BY HAND, the usual way: `https://app.netlify.com`, the project, and drag the folder `deploy/` onto the box `Drop files to deploy`, at the left. A window shows what is going to be published: press `Publish new version`, because NOTHING IS PUBLISHED UNTIL THEN. A zip works too if `index.html` is at its root. With Claude in Chrome, make the zip in a temporary folder and upload it there.
 
-BY COMMAND, after the person has signed in once (`install.md`, "Connect the accounts"). FIRST `npx netlify-cli status`: the email has to be the one of the BDI, because a computer can keep a personal session, and that one does not see this site.
+BY COMMAND, after the person has signed in once (`install.md`, "Connect the accounts"). FIRST `npx netlify-cli status`: the email has to be the one of the BDI, because a computer can keep a personal session, and that one does not see this site. `Your session has expired` or `Unauthorized` means signing in again: `logout`, then `login` in its own window. Publish by hand meanwhile.
 
 ```
 npx netlify-cli deploy --prod --no-build --dir deploy --site <site name or id> --message "<what changed>"

@@ -142,7 +142,7 @@ Before the push, read `supabase/.temp/project-ref`: it must be the `<ref>` of th
 `link` and `db push` may ask for the database password. The person puts it in the variable `SUPABASE_DB_PASSWORD` of their terminal, never in the chat.
 The push creates the tables, the rules, the products, the prices, the steps and the FAQ, in a few seconds. The many `NOTICE ... does not exist, skipping` are normal.
 
-Tested on 22 December 2026 on a new, empty project of the free plan: every migration applied, 51 products, 13 questions of the FAQ, 5 steps, and the site CLOSED, because the date that the files bring is in the past.
+Tested on 22 December 2026 on a new, empty project of the free plan: every migration applied, 51 products (49 since the migration of 24 December 2026), 13 questions of the FAQ, 5 steps, and the site CLOSED, because the date that the files bring is in the past.
 If a migration fails, read which one and correct the cause with a new project, because nothing is lost yet. Do not switch off a rule to get past it.
 The project can also be created by command: `npx supabase@2.109.1 projects create "<name>" --org-id <id> --region eu-west-3`, with the id that `orgs list` gives. The free plan allows two active projects.
 

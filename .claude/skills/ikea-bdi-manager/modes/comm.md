@@ -1,7 +1,7 @@
 # Communication: the group, the messages and the reminders
 
 Everything that the BDI tells the students, from the first email to the last call. You write and check it. PEOPLE SEND IT.
-The VP Comm sends the emails. The team creates the WhatsApp group and writes in it.
+The VP Comm sends the emails. The team creates the WhatsApp group of each cycle and writes in it. The one of February 2027 already exists: "Questions & Answers IKEA BDI - February 2027".
 
 In this file: "The group and its link", "The messages for the VP Comm", "The reminders", "The questions of the group".
 
@@ -22,12 +22,12 @@ Each cycle has its own group, so that nobody reads the dates of the previous one
 1. Ask the person to create the group, with the cycle in its name, and to give you its invitation link: `Invite via link` in the information of the group.
    The page is public, so anybody can read that link. Ask them to turn on the approval of new members, in the permissions of the group.
 2. Cut whatever comes after a `?` in the link. It must have the form `https://chat.whatsapp.com/<code>`.
-3. Put it in `deploy/index.html`, in the place of the old one or of `PUT_THE_NEW_GROUP_HERE`. It is there ONCE, and it serves both languages.
+3. Put it in `deploy/index.html`, in the place of the old one. It is there ONCE, and it serves both languages.
 4. Publish: `website.md`, "Publishing".
 5. PROVE IT on the live page, in French and in English: the button opens WhatsApp with the NAME of the new group. The name is the proof, because an old link opens too. Do not join.
 6. Ask the person to revoke the link of the group of the last cycle, with `Reset link`: the old one can still be read in the history of the repository.
 
-NOT TESTED with a real group.
+Done on 24 December 2026 with the group of February 2027: the button of the live page opens it by its name. Nobody has asked to join yet, so the approval of a new member is NOT TESTED.
 
 
 ## The messages for the VP Comm

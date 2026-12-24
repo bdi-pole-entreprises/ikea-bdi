@@ -22,7 +22,7 @@ dependency is `supabase-js` v2 by CDN.
 
 ## What it does
 
-- Catalogue of 51 products for the September 2026 cycle, with official IKEA photos,
+- Catalogue of 49 products for the February 2027 cycle, with official IKEA photos,
   prices rounded to 0.5 (minimum 1 €), category filters and stacking one-click kits.
   No links to the IKEA product pages (the links live in the vault note
   `IKEA catalogue for the BDI incoming students 2026-27`).
