@@ -124,7 +124,7 @@ If another product stops being delivered for good, add its number to `STORE_ONLY
 
 ### The trip to the store
 
-There is always one, because of the plates. In September 2026 they were bought this way, apart from the order. Tell the person before they pay, with the list of `BUY IN THE STORE`:
+There is always one, because of the plates. In September 2026 they were a separate Click & Collect order, collected at the store. Tell the person before they pay, with the list of `BUY IN THE STORE`:
 
 - THE SAME STORE AS THE ORDER, so that the claims go on the same trip. Reserve the plates by Click & Collect first, in an order apart from the truck's: the shelves are often empty.
 - THEY NEED A CAR. Recommend their own cars. The van of the FACS, the federation of student associations, is only for when nobody has one: it asks for a deposit, left with the person in charge of the van while it is used. The amount is NOT CONFIRMED, some 600 to 1000 EUR: they ask that person.
