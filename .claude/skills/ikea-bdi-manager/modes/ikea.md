@@ -31,11 +31,12 @@ If someone says "the cart does not match", ask first which of the two they compa
 ### 1. The final list, from Supabase
 
 ```
-python .claude/skills/ikea-bdi-manager/scripts/cart_list.py --without <ids> --minus <id=units> --out <temporary folder>/list.json
+python .claude/skills/ikea-bdi-manager/scripts/cart_list.py --minus <id=units> --out <temporary folder>/list.json
 ```
 
 - It takes the PAID orders only, and says how many confirmed orders are left out because nobody paid them. Read that number to the person.
-- `--without` and `--minus` are what is bought in another way: "The store and the channels".
+- THE OFTAST PLATES, SOUP PLATES AND BOWLS NEVER GO IN THE CART: IKEA does not deliver them. The script leaves them out by itself and marks them `BUY IN THE STORE`. Never add them by hand, also if the person says "all the products".
+- `--minus` takes out what the BDI already has or what is bought loose, and `--without <ids>` any other product that is bought in the store: "The store and the channels".
 - THE FIRST CHECK is inside: the lines against the units of each order, the list against the view `purchase_cart`, and the students' total against its parts. "The numbers agree" or it stops.
 - It needs the CLI login. Without it, run `cart_list.py --sql`, paste that in the SQL Editor, save the result as a file and use `--file`.
 - `--cycle <label>` rebuilds the list of a closed cycle.
@@ -52,7 +53,7 @@ With Claude in Chrome. It takes about a quarter of an hour for 50 products.
 4. For each product of the list: load the page again, wait some seconds, and run
 
 ```js
-eval(sessionStorage.cart); await ADD('30258913', 56)
+eval(sessionStorage.cart); await ADD('20239595', 12)
 ```
 
 - One product per call: a call dies after 45 seconds. Several products fit in one `browser_batch`, each with its own reload.
@@ -66,7 +67,7 @@ By hand it is the same list, one reference at a time, in "Ajouter par la référ
 Reload the page and give `CHECK` the content of `list.json`:
 
 ```js
-eval(sessionStorage.cart); await CHECK({ "30258913": { "id": "plate-oftast", "units": 56, "price": 0.59 }, ... })
+eval(sessionStorage.cart); await CHECK({ "20239595": { "id": "kettle-vattentat", "units": 12, "price": 19.99 }, ... })
 ```
 
 It compares, line by line and in both directions:
@@ -74,7 +75,7 @@ It compares, line by line and in both directions:
 | It says | It means | Do |
 |---|---|---|
 | `MISSING` | It is in the list and not in the cart | `ADD` it |
-| `EXTRA` | It is in the cart and nobody ordered it | Ask, then `SET(ref, 0)` |
+| `EXTRA` | It is in the cart and not in the list | A plate, a soup plate or a bowl: `SET(ref, 0)`, it is bought in the store. Any other: ask, then `SET(ref, 0)` |
 | `UNITS` | The quantity is wrong | `SET(ref, <units of the list>)`: the target, never an increment |
 | `PRICE` | IKEA charges another price today | Tell the person. `catalogue.md`, "Prices" |
 | `NO DELIVERY` | The truck cannot bring it | Take it out and collect it in the store |
@@ -113,12 +114,21 @@ Decide with the person how each product travels:
 | Channel | What | In the cart |
 |---|---|---|
 | Truck | Almost everything | Yes |
-| Click & Collect, by car | The plates and bowls OFTAST: IKEA never delivers them | No: `--without plate-oftast,soup-plate-oftast,bowl-oftast` |
+| Bought apart in the store, by car | The OFTAST plates, soup plates and bowls: IKEA never delivers them | No: `cart_list.py` leaves them out by itself |
 | Bought loose in the store | The odd FÄRGKLAR mug | No: `--minus mug-fargklar=1` |
 | Not bought | What the BDI already has in its local | No: `--minus <id>=<units>` |
 
 A product that cannot be bought anywhere is refunded: `students.md`, "Orders and payments".
 Write down everything that you leave out of the cart, with its units: the cart will not remember it.
+If another product stops being delivered for good, add its number to `STORE_ONLY` in `cart_list.py` and run `--demo`.
+
+### The trip to the store
+
+There is always one, because of the plates. In September 2026 they were bought this way, apart from the order. Tell the person before they pay, with the list of `BUY IN THE STORE`:
+
+- THE SAME STORE AS THE ORDER, so that the claims go on the same trip. Reserve the plates by Click & Collect first, in an order apart from the truck's: the shelves are often empty.
+- THEY NEED A CAR. Recommend their own cars. The van of the FACS, the federation of student associations, is only for when nobody has one: it asks for a deposit, left with the person in charge of the van while it is used. The amount is NOT CONFIRMED, some 600 to 1000 EUR: they ask that person.
+- THE PROOF: the units on the receipt are those of the list.
 
 ### Paying
 

@@ -5,7 +5,8 @@ what the BDI pays IKEA, and what the students paid the BDI. It changes nothing.
     python cart_list.py --sql                   only prints the query, for the SQL Editor
     python cart_list.py --file result.json      uses the result copied from the SQL Editor
     python cart_list.py --cycle 2026-27         a closed cycle, from orders_archive
-    python cart_list.py --without id,id         products that are bought in the store
+    python cart_list.py --without id,id         more products that are bought in the store. The OFTAST plates,
+                                                soup plates and bowls are always left out: STORE_ONLY
     python cart_list.py --minus id=2,id=1       units taken from the BDI's stock, or bought loose
     python cart_list.py --out list.json         also saves the list for ikea_cart.js
     python cart_list.py --demo                  self-check, touches nothing
@@ -24,6 +25,7 @@ from ikea_check import item_no
 
 ROOT = Path(__file__).resolve().parents[4]
 SUPABASE = "supabase@2.109.1"
+STORE_ONLY = {"30258913", "00318942", "80258915"}  # OFTAST plate, soup plate, bowl: IKEA never delivers them
 PAIRS = {"40478189"}  # sold two by two online: IKEA rounds an odd number up without a word
 # `view_units` and `view_cost` come from purchase_cart, a second path to the same figures.
 SQL = """with lines as (
@@ -92,11 +94,14 @@ def build(p, without=(), minus=None):
         if not ref or x["real_price"] is None:
             errors.append(f"{x['id']}: ordered and paid, but the table products has no link or price for it")
             continue
-        out = units if x["id"] in without else min(units, minus.get(x["id"], 0))
+        stock = min(units, minus.get(x["id"], 0))
+        store = units - stock if x["id"] in without or ref in STORE_ONLY else 0
+        out = stock + store
         if minus.get(x["id"], 0) > units:
             errors.append(f"{x['id']}: you take out {minus[x['id']]} and only {units} were ordered")
-        if out:
-            left.append((x["id"], ref, out, float(x["real_price"])))
+        for n, why in ((store, "BUY IN THE STORE"), (stock, "TAKEN OUT WITH --minus")):
+            if n:
+                left.append((x["id"], ref, why, n, float(x["real_price"])))
         if units > out:
             if ref in cart:
                 errors.append(f"{x['id']} and {cart[ref]['id']}: the same IKEA number {ref}")
@@ -126,6 +131,9 @@ def demo():
     assert not errors and not left and money(cart) == 18.95
     cart, left, errors = build(p, without=["b"], minus={"a": 1})
     assert not errors and cart == {"00000001": {"id": "a", "units": 2, "price": 0.99}} and len(left) == 2
+    plates = {**p, "products": [{**p["products"][0], "ikea_url": "https://x/oftast-30258913/"}, p["products"][1]]}
+    cart, left, errors = build(plates, minus={"a": 1})  # no --without: the plates stay out by themselves
+    assert not errors and list(cart) == ["00000002"] and [x[2:4] for x in left] == [("BUY IN THE STORE", 2), ("TAKEN OUT WITH --minus", 1)]
     assert build({**p, "units_in_orders": 6})[2] and build({**p, "view_units": 4})[2]
     assert build(p, without=["zz"])[2] and build(p, minus={"a": 9})[2]
     assert build({**p, "products": [{**p["products"][0], "ikea_url": None}, p["products"][1]]})[2]
@@ -153,8 +161,8 @@ if __name__ == "__main__":
     print(f"{'IKEA number':<13}{'product':<34}{'units':>6}{'price':>8}{'line':>10}")
     for ref, c in cart.items():
         print(f"{ref[:3]}.{ref[3:6]}.{ref[6:]:<5}{c['id']:<34}{c['units']:>6}{c['price']:>8.2f}{c['units'] * c['price']:>10.2f}")
-    for i, ref, units, price in left:
-        print(f"{ref[:3]}.{ref[3:6]}.{ref[6:]:<5}{i:<34}{units:>6}{price:>8.2f}   NOT IN THE CART")
+    for i, ref, why, units, price in left:
+        print(f"{ref[:3]}.{ref[3:6]}.{ref[6:]:<5}{i:<34}{units:>6}{price:>8.2f}   NOT IN THE CART: {why}")
     outside = round(sum(u * price for *_, u, price in left), 2)
     frozen = round(sum(float(x["ikea_frozen"]) for x in data["products"]), 2)
     cost = round(money(cart) + outside, 2)

@@ -130,6 +130,7 @@ Never invent a price, a date, a name or a total to fill a gap.
 - THE CODE REPOSITORY IS PUBLIC. Before each commit, read `git diff --staged`: no name, email, phone, room or payment of a real person, no export, no report and no secret. What is pushed once stays readable for ever, even after you delete it.
 - A STUDENT CAN READ THEIR OWN `Observations` through the API. Write nothing there about another person.
 - ONLY PAID ORDERS ARE BOUGHT, so the shopping list comes from `cart_list.py` or `purchase_cart`, and from no other place.
+- THE PLATES, SOUP PLATES AND BOWLS NEVER GO IN THE IKEA CART. IKEA does not deliver them: the team buys them apart in the store, with a car. `modes/ikea.md`, "The trip to the store".
 - TWO AMOUNTS THAT ARE NEVER MIXED: what the BDI pays IKEA, at IKEA's prices, and what the students pay the BDI, at rounded prices plus the fee. Always say which one a figure is.
 - NEVER GO PAST THE IKEA CART. Paying is done by a person, with the Treasurer beside them.
 - NEVER TICK `order_confirmed` FOR A STUDENT while the site is open. It is their own "my order is final".

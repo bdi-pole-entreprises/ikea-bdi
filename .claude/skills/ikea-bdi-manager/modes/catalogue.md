@@ -32,7 +32,7 @@ select a->>'id' as product, sum((a->>'quantity')::int) as units, count(*) as peo
 ```
 
 4. DECIDE WITH THE PERSON, in one table: the marked products and the ones that sold little, each with your recommendation, which is keep, new price, swap or remove. Then ask what they want to add.
-   What has worked: one model and one colour per product, only the essential, everything available in ONE store. Two stores are two deliveries. Plates and bowls are not delivered to a home: they are collected in the store. There are no glasses, because the welcome pack brings cups.
+   What has worked: one model and one colour per product, only the essential, everything available in ONE store. Two stores are two deliveries. Plates and bowls are not delivered: the team buys them in the store, with a car. There are no glasses, because the welcome pack brings cups.
 5. APPLY everything together, in one migration and one edit of `catalog.json`, with the sections below. Write also the stock of today in the three columns of `products`, and the new `version`.
 6. CHECK EVERY FACT of every product, not only of the ones that changed:
 

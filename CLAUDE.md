@@ -59,7 +59,7 @@ It is a static page (`deploy/index.html`, inline CSS and JS, no build) that read
 
 - ALL THE PRODUCTS COME FROM ONE STORE, because two stores are two deliveries.
 - A channel is read live, never from the `*_availability` columns, which are a photo of one day.
-- THE PLATES ARE NEVER DELIVERED: they are a separate Click & Collect.
+- THE PLATES, SOUP PLATES AND BOWLS ARE NEVER DELIVERED: they are bought apart in the store, with a car. `cart_list.py` keeps them out of the cart by itself (`STORE_ONLY`), because an option that people had to remember would be forgotten one day.
 - FÄRGKLAR IS SOLD ONLINE IN PAIRS, and the cart rounds an odd number up in silence. Order the even number below, and buy the last one in the store.
 - A delivery can be split between the truck and the post. A line that is absent from the truck's note may be in the post; a line that came incomplete is what you claim.
 - When you swap a line in the cart, add the new one first and remove the old one after. Then check the whole cart again.
