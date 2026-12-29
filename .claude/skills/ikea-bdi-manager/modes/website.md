@@ -233,7 +233,7 @@ An export holds personal data. Keep it private and delete it when it stops being
 
 A free project pauses after about a week with almost no use. Then the page shows its products but no closing date, and nobody can sign in.
 Open the dashboard, press `Resume project` and wait some minutes. Nothing is lost. It can be resumed during one year after the pause; after that, only its data can be downloaded.
-A daily read from somewhere outside prevents the pause. The one set up in December 2026 is on the personal account of who built the site, so do not count on it after a handover.
+A few reads every day from somewhere outside normally prevent the pause, but Supabase does not guarantee it. The one set up in December 2026 is on the personal account of who built the site, so do not count on it after a handover.
 Open the dashboard some days before each cycle, and look at the site every day while the orders are open.
 
 ### API, when the browser and the CLI are not enough

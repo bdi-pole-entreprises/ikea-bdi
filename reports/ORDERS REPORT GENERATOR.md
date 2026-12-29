@@ -62,7 +62,7 @@ The script shells out to the Supabase CLI:
 npx supabase@2.109.1 db query --linked -f <temp.sql>
 ```
 
-run with `cwd` set to `DEPLOYMENT FILES IKEA x BDI/`, which is the folder linked to the project (`supabase/.temp/project-ref`, ref `xinswzdzrwwnuritoyor`).
+run with `cwd` set to `DEPLOYMENT FILES IKEA x BDI/`, which is the folder linked to the project (`supabase/.temp/project-ref`, ref `rultcjiqnzhstodvzmfn`).
 
 THIS IS THE POINT OF THE DESIGN: the CLI authenticates through the Management API with the account token Óscar stored with `npx supabase login`, and runs as the `postgres` role, which sees every row and bypasses RLS. So the script needs NO database password, NO `service_role` key and NO `.env` file. There is no secret to store, to leak or to rotate. A psycopg2 or supabase-py version of this script would have needed one, which is why neither is used. It is the same mechanism CLAUDE.md documents for running SQL against the live database.
 
