@@ -40,7 +40,7 @@ It is a static page (`deploy/index.html`, inline CSS and JS, no build) that read
 
 1. The delivery of the codes. The built-in sender of Supabase is only for tests, so the project needs its own SMTP, and a higher hourly limit for the day of the announcement.
 2. The access rules, above.
-3. A free Supabase project PAUSES when nobody uses it. The page still shows the products, but nobody can sign in. Open the dashboard before each cycle.
+3. A free Supabase project PAUSES when nobody uses it. The page still shows the products, but nobody can sign in. Open the dashboard before each cycle. Since 29 12 2026 a daily task outside this repository reads the project so that it does not pause; it is on the personal account of who built the site, so a next team does not inherit it.
 4. Prices and stock move at IKEA. Check them live before opening and before buying.
 
 ## The money
