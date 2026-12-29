@@ -233,7 +233,8 @@ An export holds personal data. Keep it private and delete it when it stops being
 
 A free project pauses after about a week with almost no use. Then the page shows its products but no closing date, and nobody can sign in.
 Open the dashboard, press `Resume project` and wait some minutes. Nothing is lost. It can be resumed during one year after the pause; after that, only its data can be downloaded.
-A few reads every day from somewhere outside normally prevent the pause, but Supabase does not guarantee it. The one set up in December 2026 is on the personal account of who built the site, so do not count on it after a handover.
+A few reads every day from somewhere outside normally prevent the pause, but Supabase does not guarantee it.
+SUCH A TASK EXISTS SINCE 29 12 2026: a GitHub Action, the workflow `keepalive` of a private repository `supabase-keepalive`, on the personal GitHub account of who built the site. Every day at 05:17 UTC it reads one row of `settings` of the project `rultcjiqnzhstodvzmfn` five times, with the publishable key. It writes nothing. After a handover, do not count on it: to have one again, create a private repository with a scheduled workflow that does the same read, and check one run in its tab `Actions`. If the project changes, change the address and the key in the workflow.
 Open the dashboard some days before each cycle, and look at the site every day while the orders are open.
 
 ### API, when the browser and the CLI are not enough
