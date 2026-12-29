@@ -234,8 +234,46 @@ An export holds personal data. Keep it private and delete it when it stops being
 A free project pauses after about a week with almost no use. Then the page shows its products but no closing date, and nobody can sign in.
 Open the dashboard, press `Resume project` and wait some minutes. Nothing is lost. It can be resumed during one year after the pause; after that, only its data can be downloaded.
 A few reads every day from somewhere outside normally prevent the pause, but Supabase does not guarantee it.
-SUCH A TASK EXISTS SINCE 29 12 2026: a GitHub Action, the workflow `keepalive` of a private repository `supabase-keepalive`, on the personal GitHub account of who built the site. Every day at 05:17 UTC it reads one row of `settings` of the project `rultcjiqnzhstodvzmfn` five times, with the publishable key. It writes nothing. After a handover, do not count on it: to have one again, create a private repository with a scheduled workflow that does the same read, and check one run in its tab `Actions`. If the project changes, change the address and the key in the workflow.
+SUCH A TASK EXISTS SINCE 29 12 2026: see "The daily read that prevents the pause", below.
 Open the dashboard some days before each cycle, and look at the site every day while the orders are open.
+
+### The daily read that prevents the pause
+
+A GitHub Action is a task that GitHub runs on its own computers at a set time, so it needs no computer of ours.
+The one of this project is the workflow `keepalive` of a private repository `supabase-keepalive`, on the personal GitHub account of who built the site. Its only files are `.github/workflows/keepalive.yml` and a `README.md`.
+
+- What it does: every day at 05:17 UTC it reads the column `id` of `settings` five times, in the project `rultcjiqnzhstodvzmfn`, with the publishable key. It writes nothing and holds no secret.
+- Cost: nothing. A private repository of the free plan has 2000 minutes a month, and this uses about one a day.
+- The repository stays private: GitHub switches off the scheduled tasks of a public one after 60 days without activity.
+- Check it: tab `Actions` of the repository, or `gh run list -R <account>/supabase-keepalive`. A run by hand: `Run workflow` there, or `gh workflow run keepalive -R <account>/supabase-keepalive`.
+- A failed run, or a warning of a pause sent by Supabase: open the dashboard of Supabase. A run can be late or be skipped.
+- Stop it: disable the workflow or delete the repository.
+- If the project or its publishable key changes, change `URL` and `KEY` in the workflow. The key is `SUPABASE_ANON` of `deploy/index.html`.
+- To have one again after a handover: create a private repository with this file, run it once by hand and check that the log shows five answers. `gh` needs the permission `workflow` to push it (`gh auth refresh -s workflow`), or create the file on github.com.
+
+```yaml
+name: keepalive
+on:
+  schedule:
+    - cron: '17 5 * * *'   # every day, 05:17 UTC
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one row, five times
+        env:
+          URL: https://rultcjiqnzhstodvzmfn.supabase.co/rest/v1/settings?select=id
+          # Publishable key: public by design, the website ships it
+          KEY: sb_publishable_7Vp4trPrnxzknWNn-ZmYhQ_I3fvne1w
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -fsS --retry 3 --max-time 30 -H "apikey: $KEY" "$URL"
+            echo
+          done
+```
 
 ### API, when the browser and the CLI are not enough
 
