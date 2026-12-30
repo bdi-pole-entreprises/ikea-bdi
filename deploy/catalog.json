@@ -1,5 +1,5 @@
 {
-  "version": "feb-2027-v1",
+  "version": "feb-2027-v2",
   "categories": [
     { "id": "bedroom", "fr": "Chambre", "en": "Bedroom" },
     { "id": "bathroom", "fr": "Salle de bain", "en": "Bathroom" },
@@ -102,7 +102,7 @@
       "img": "images/lampara-tertial.webp",
       "url": "https://www.ikea.com/fr/fr/p/tertial-lampe-de-bureau-gris-fonce-50355395/",
       "name": { "fr": "Lampe de bureau", "en": "Desk lamp" },
-      "size": { "fr": "Gris foncé", "en": "Dark grey" }
+      "size": { "fr": "Gris foncé · ampoule E27 non incluse", "en": "Dark grey · E27 bulb not included" }
     },
     {
       "id": "desk-lamp-svallet",
@@ -113,7 +113,7 @@
       "img": "images/lampara-svallet.webp",
       "url": "https://www.ikea.com/fr/fr/p/svallet-lampe-de-bureau-gris-fonce-blanc-70358487/",
       "name": { "fr": "Lampe de bureau", "en": "Desk lamp" },
-      "size": { "fr": "", "en": "" }
+      "size": { "fr": "Ampoule E14 non incluse", "en": "E14 bulb not included" }
     },
     {
       "id": "led-bulb-solhetta",
@@ -124,6 +124,17 @@
       "img": "images/bombilla-solhetta.webp",
       "url": "https://www.ikea.com/fr/fr/p/solhetta-ampoule-led-e27-470-lumen-globe-opalin-50591482/",
       "name": { "fr": "Ampoule LED E27", "en": "LED bulb E27" },
+      "size": { "fr": "Lot de 2 · 470 lm", "en": "Pack of 2 · 470 lm" }
+    },
+    {
+      "id": "led-bulb-solhetta-e14",
+      "cat": "lighting",
+      "sw": "SOLHETTA",
+      "ikea_price": 4.99,
+      "icon": "lamp",
+      "img": "images/bombilla-solhetta-e14.webp",
+      "url": "https://www.ikea.com/fr/fr/p/solhetta-ampoule-a-led-e14-470-lumen-globe-opalin-70583966/",
+      "name": { "fr": "Ampoule LED E14", "en": "LED bulb E14" },
       "size": { "fr": "Lot de 2 · 470 lm", "en": "Pack of 2 · 470 lm" }
     },
     {
@@ -230,12 +241,12 @@
       "id": "bath-towel-vagsjon",
       "cat": "bathroom",
       "sw": "VÅGSJÖN",
-      "ikea_price": 7.99,
+      "ikea_price": 4.99,
       "pop": true,
       "icon": "textile",
       "img": "images/toalla.webp",
-      "url": "https://www.ikea.com/fr/fr/p/vagsjoen-drap-de-bain-gris-fonce-30609143/",
-      "name": { "fr": "Drap de bain", "en": "Bath towel" },
+      "url": "https://www.ikea.com/fr/fr/p/vagsjoen-serviette-de-bain-gris-fonce-20609134/",
+      "name": { "fr": "Serviette de bain", "en": "Bath towel" },
       "size": { "fr": "70×140 cm", "en": "70×140 cm" }
     },
     {
